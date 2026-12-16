@@ -4,8 +4,8 @@ import {uiStringsFor} from '@/lib/ui-strings';
 import type {NativeRouteProps} from './registry';
 export default function CookiesPage({config,content:c,route}:NativeRouteProps){
  const u=uiStringsFor(config.language);
- return <><SiteHeader config={config} currentPath={route.path}/><main id="main"><Container className="document reading cookie">
+ return <><SiteHeader config={config} currentPath={route.path}/><main id="main"><Container className="document clauses cookie">
  <div className="doc-title"><h1>{c.h1}</h1><p>{c.heroText}</p></div>
- <article>{c.sections.map(s=><section id={s.id} key={s.id}><h2>{s.title}</h2><div><p>{inline(s.body)}</p>{s.items?.map(i=><aside key={i.title}><h3>{i.title}</h3><p>{inline(i.body)}</p></aside>)}</div></section>)}</article><div className="doc-links"><a href="/contact/">{u.support}</a><a href="/#studio">{u.studio.editor}</a></div>
+ <article>{c.sections.map(s=><section id={s.id} key={s.id}><h2>{s.title}</h2><div className="ss-flow"><p>{inline(s.body)}</p>{s.items?.map(i=><aside key={i.title}><h3>{i.title}</h3><p>{inline(i.body)}</p></aside>)}</div></section>)}</article><div className="doc-links"><a href="/contact/">{u.support}</a><a href="/#studio">{u.studio.editor}</a></div>
  </Container></main><SiteFooter config={config}/></>
 }

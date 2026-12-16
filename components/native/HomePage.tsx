@@ -1,4 +1,4 @@
-import {inline,HeroTool,Section,Faq,Points,Closing} from '../Layout';
+import {inline,HeroTool,Section,Faq,Closing} from '../Layout';
 import {SiteHeader,SiteFooter} from '../site/SiteChrome';
 import {uiStringsFor} from '@/lib/ui-strings';
 import type {NativeRouteProps} from './registry';
@@ -10,7 +10,8 @@ export default function HomePage({config,content:c,route}:NativeRouteProps){
  {c.sections.map(s=><Section key={s.id} id={s.id} title={s.title}><p>{inline(s.body)}</p>
  {s.table&&<div className="ss-scroll"><table className="compare"><caption>{s.table.caption}{s.table.lastCheckedAt&&<> <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time></>}</caption>
  <thead><tr>{s.table.columns.map(col=><th key={col} scope="col">{col}</th>)}</tr></thead>
- <tbody>{s.table.rows.map(({cells,sourceUrl},i)=><tr key={i}><th scope="row">{sourceUrl?<a href={sourceUrl}>{cells[0]}</a>:inline(cells[0])}</th>{cells.slice(1).map((text,j)=><td key={j}>{inline(text)}</td>)}</tr>)}</tbody></table></div>}{(s.items||s.steps)&&<Points ordered={!!s.steps} items={(s.items||s.steps||[]).map(i=>({title:i.title,text:i.body}))}/>}</Section>)}
+ <tbody>{s.table.rows.map(({cells,sourceUrl},i)=><tr key={i}><th scope="row">{sourceUrl?<a href={sourceUrl}>{cells[0]}</a>:inline(cells[0])}</th>{cells.slice(1).map((text,j)=><td key={j}>{inline(text)}</td>)}</tr>)}</tbody></table></div>}{s.steps&&<Faq items={s.steps.map((i,n)=>({question:`${n+1}. ${i.title}`,answer:i.body}))}/>}
+ {s.items&&<Faq items={s.items.map(i=>({question:i.title,answer:i.body}))}/>}</Section>)}
  {c.faq?.length?<Section id="faq" title={u.faq}><Faq items={c.faq}/></Section>:null}
  <Closing title={u.studio.editor} action={<a className="ss-primary" href="#studio">{u.returnTo}</a>}/></main><SiteFooter config={config}/></>
 }
