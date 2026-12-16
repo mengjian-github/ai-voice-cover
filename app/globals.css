@@ -79,3 +79,7 @@ main .ss-faq-item>summary::after{font-size:24px;color:inherit}
 .rates h3{font-size:clamp(19px,1.7vw,24px)}
 .rates strong{display:block;margin-block:8px}
 @media(min-width:900px){.rates article:not(:first-child){display:grid;grid-row:span 2;grid-template-rows:subgrid}.rates article:first-child{grid-row:span 2}.rates article>div+div{margin-top:0}}
+@media(max-width:899px){.pricing.ss-container{inline-size:100%}}
+@media(min-width:980px){
+ main .ss-section[data-reading]:not([data-brief])>.ss-container:has(.ss-faq),main .ss-section[data-reading]:not([data-brief])>.ss-container:has(>p:last-child){inline-size:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:var(--space-l-xl);align-items:start}
+}
