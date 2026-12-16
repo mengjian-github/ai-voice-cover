@@ -8,7 +8,7 @@
     {
       "id": "method",
       "title": "From recording to mix",
-      "body": "Bring a separate vocal to the [editor](/) or sing into your microphone. Add an instrumental if you have one. The browser builds two mixes on the same timeline so you can switch between them on the same syllable.",
+      "body": "Bring a separate vocal to the [vocal editor](/) or sing into your microphone. Add an instrumental if you have one. The browser builds two mixes on the same timeline so you can switch between them on the same syllable.",
       "items": [
         {
           "title": "What stays on your device",
@@ -19,7 +19,13 @@
     {
       "id": "scope",
       "title": "Effects, not another singer",
-      "body": "Pitch moves the notes you sang. Formant changes the resonance of the vowels. Neither control supplies a new singer, trains a voice model or pulls audio from a link."
+      "body": "Pitch moves the notes you sang. Formant changes the resonance of the vowels. Neither control supplies a new singer, trains a voice model or pulls audio from a link.",
+      "items": [
+        {
+          "title": "Same note, different vowel color",
+          "body": "Try raising only the formants on a sustained “ah” sung on middle C. Shifting the vowel’s resonances can make it sound brighter without changing its pitch. You still hear middle C, and the separate backing track stays in its original key."
+        }
+      ]
     },
     {
       "id": "operator",
