@@ -2,7 +2,7 @@
   "title": "AI Voice Cover Pricing",
   "description": "See what the free vocal editor includes and compare Creator and Studio plan details before paid plans open for purchase.",
   "h1": "Pricing",
-  "heroText": "Use the free editor for a vocal take you want to reshape and mix. Paid plans are not available to buy.",
+  "heroText": "Use the free editor for a vocal take you want to reshape and mix. Creator and Studio are coming soon. Yearly billing saves 17% compared with 12 regular monthly payments, with the same limits for each plan.",
   "ctas": [
     {
       "label": "Open the free editor",
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Free and paid plans",
-      "body": "Edit one vocal at a time for $0. Record or choose audio, add a backing track, compare the original and effect, and download unlimited basic WAV mixes. No account or card required.",
+      "body": "Edit one vocal at a time for $0. Record or choose audio, add a backing track, compare the original and effect, and download your mix as a basic WAV file. No account or card required.",
       "items": [
         {
           "title": "Creator",
@@ -22,7 +22,7 @@
         },
         {
           "title": "Creator (yearly)",
-          "body": "$7.49 a month equivalent, billed $89.90 yearly. Save 17% against the regular monthly rate. Same Creator limits."
+          "body": "$7.49 a month equivalent, billed $89.90 yearly."
         },
         {
           "title": "Studio",
@@ -30,7 +30,7 @@
         },
         {
           "title": "Studio (yearly)",
-          "body": "$20.83 a month equivalent, billed $249.90 yearly. Save 17% against the regular monthly rate. Same Studio limits."
+          "body": "$20.83 a month equivalent, billed $249.90 yearly."
         }
       ]
     },

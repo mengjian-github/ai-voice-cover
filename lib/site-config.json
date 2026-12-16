@@ -6,418 +6,329 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "AI Voice Cover | Free Local Vocal Effects & WAV Export",
-    "description": "Use AI Voice Cover to edit singing for free. Record or import a vocal, adjust pitch and tone, mix an optional backing track, and export WAV locally.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Editor",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:172c0af629da88d44c7e49ce4626588fd8c40a4edb0401d0f495031d7a7d30d1",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-16"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About AI Voice Cover",
-    "description": "Who runs AI Voice Cover, what the singing editor does with your recordings, and why its voice effects do not replace the singer.",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "a7519846974c646c37b3007f85917e3e7f35debba643a231071d2aabe9dafe2a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:6f94a441aa48901d83a46f50a442621414c56d8761dde63ec0dbfa84bed3df25",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-16"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "AI Voice Cover Privacy Policy",
-    "description": "Understand what stays in your browser when you edit vocals and what you share when you send a support message.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "21ea54ff289a1f77d5b329433abd0ca703bd93b455bbe0cf23cad1478b760db0",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:138dce9b84091573038a727f04315c26b69c216e44a3defa036eb1e2fd927aee",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-16"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "AI Voice Cover Terms of Use",
-    "description": "Read the rules for using authorized vocals and backing tracks, applying voice effects and sharing your exports.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "44ce8a4edc43d2f84f4c382562997f4d345f7cecaff3b657a2cc4c7ee67b91e2",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:4bd8d423461a07f3dd29e98fbbd0cda54d8a26efe8396b5cd40a5ea834126ecc",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-16"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "AI Voice Cover Contact",
-    "description": "Send a message about an editing issue, feature request, billing question or privacy request.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "AI Voice Cover Contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "16d60c9d4f04e7e2e464f4581e66e53527a82fca3b66d1d8b05da9bcce29b1a9",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:3c7d45a2a035cb5a8ed38b030f798dbc549795814a461a7241d0994d5316a8aa",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-16"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "AI Voice Cover Pricing",
-    "description": "See what the free vocal editor includes and compare Creator and Studio plan details before paid plans open for purchase.",
-    "index": false,
-    "canonical": "/pricing/",
-    "navLabel": "AI Voice Cover Pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "0ba1607f457e833fde8fadc3a0aca2429ee9f87515a5602e047b390c81a17477",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:17de34b49b8d64f4c11a316b1ccd6e4ca1cec64ccf5adedc16e1564ee638463f",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-16"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "AI Voice Cover Cookies",
-    "description": "Learn how to manage browser site data and microphone permission when you use the vocal editor.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "AI Voice Cover Cookies",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "d20f08469c57b5c02635ffbf87bf6b5092b3165d50fe1fd465fd959cd1948324",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:a80e06a36167b2006175474f0ca765413988969da757ecc10431429424a74b53",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-16"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "AI Voice Cover Refund Policy",
-    "description": "Find out what to do if you see an unexpected charge and what information to include when asking about it.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "AI Voice Cover Refund Policy",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "7c497ac032bc72b8d21a99d114b12cfe6a95a08a538c44c428e771db0cc3452a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:8d899c0e36814d5d9632b73e1f6c4f3b332a6f9977e85f56c9532e829b30fe67",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-16"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "AI Voice Cover | Free Local Vocal Effects & WAV Export",
+      "description": "Use AI Voice Cover to edit singing for free. Record or import a vocal, adjust pitch and tone, mix an optional backing track, and export WAV locally.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Editor",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:172c0af629da88d44c7e49ce4626588fd8c40a4edb0401d0f495031d7a7d30d1",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About AI Voice Cover",
+      "description": "Who runs AI Voice Cover, what the singing editor does with your recordings, and why its voice effects do not replace the singer.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a7519846974c646c37b3007f85917e3e7f35debba643a231071d2aabe9dafe2a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:6f94a441aa48901d83a46f50a442621414c56d8761dde63ec0dbfa84bed3df25",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "AI Voice Cover Privacy Policy",
+      "description": "Understand what stays in your browser when you edit vocals and what you share when you send a support message.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "21ea54ff289a1f77d5b329433abd0ca703bd93b455bbe0cf23cad1478b760db0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:138dce9b84091573038a727f04315c26b69c216e44a3defa036eb1e2fd927aee",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "AI Voice Cover Terms of Use",
+      "description": "Read the rules for using authorized vocals and backing tracks, applying voice effects and sharing your exports.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "44ce8a4edc43d2f84f4c382562997f4d345f7cecaff3b657a2cc4c7ee67b91e2",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:4bd8d423461a07f3dd29e98fbbd0cda54d8a26efe8396b5cd40a5ea834126ecc",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "AI Voice Cover Contact",
+      "description": "Send a message about an editing issue, feature request, billing question or privacy request.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "AI Voice Cover Contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "16d60c9d4f04e7e2e464f4581e66e53527a82fca3b66d1d8b05da9bcce29b1a9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:3c7d45a2a035cb5a8ed38b030f798dbc549795814a461a7241d0994d5316a8aa",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "AI Voice Cover Pricing",
+      "description": "See what the free vocal editor includes and compare Creator and Studio plan details before paid plans open for purchase.",
+      "index": false,
+      "canonical": "/pricing/",
+      "navLabel": "AI Voice Cover Pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "0ba1607f457e833fde8fadc3a0aca2429ee9f87515a5602e047b390c81a17477",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:17de34b49b8d64f4c11a316b1ccd6e4ca1cec64ccf5adedc16e1564ee638463f",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "AI Voice Cover Cookies",
+      "description": "Learn how to manage browser site data and microphone permission when you use the vocal editor.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "AI Voice Cover Cookies",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d20f08469c57b5c02635ffbf87bf6b5092b3165d50fe1fd465fd959cd1948324",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a80e06a36167b2006175474f0ca765413988969da757ecc10431429424a74b53",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "AI Voice Cover Refund Policy",
+      "description": "Find out what to do if you see an unexpected charge and what information to include when asking about it.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "AI Voice Cover Refund Policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7c497ac032bc72b8d21a99d114b12cfe6a95a08a538c44c428e771db0cc3452a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:8d899c0e36814d5d9632b73e1f6c4f3b332a6f9977e85f56c9532e829b30fe67",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-16"
+    }
+  ],
   "nav": [
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  },
-  {
-    "label": "Editor",
-    "href": "/"
-  }
-],
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Editor",
+      "href": "/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#ff93b4",
-  "surface": "#ffeaf0",
-  "text": "#361021",
-  "accent": "#810437",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "iconLanguage": "",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.26,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 80,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#ff93b4",
     "surface": "#ffeaf0",
     "text": "#361021",
     "accent": "#810437",
-    "secondary": "#633048",
-    "gradient": {
-      "angle": 165,
-      "from": "#f082a5",
-      "to": "#d9688f"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "iconLanguage": "",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.26,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 80,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#ff93b4",
+      "surface": "#ffeaf0",
+      "text": "#361021",
+      "accent": "#810437",
+      "secondary": "#633048",
+      "gradient": {
+        "angle": 165,
+        "from": "#f082a5",
+        "to": "#d9688f"
+      },
+      "font": "'DM Sans', sans-serif",
+      "headingFont": "'Unbounded', sans-serif"
     },
-    "font": "'DM Sans', sans-serif",
-    "headingFont": "'Unbounded', sans-serif"
-  },
-  "variantDefaults": {
-    "tool": "",
-    "faq": "",
-    "cards": "",
-    "actions": "",
-    "primary": "",
-    "secondary": "",
-    "upload": "",
-    "input": "",
-    "select": "",
-    "slider": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 0.94,
-      "group": 1,
-      "section": 1
+    "variantDefaults": {
+      "tool": "",
+      "faq": "",
+      "cards": "",
+      "actions": "",
+      "primary": "",
+      "secondary": "",
+      "upload": "",
+      "input": "",
+      "select": "",
+      "slider": ""
     },
-    "headingTracking": "-0.03em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.9,
-      "distance": 1,
-      "ease": "ease-out"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Your vowels change without moving the beat",
-    "lede": "Shape a solo vocal over your own backing and hear both versions from the same syllable."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.94,
+        "group": 1,
+        "section": 1
       },
-      {
-        "type": "group",
-        "variant": "共用起音点",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "一行中轴题名"
-          },
-          {
-            "type": "tool",
-            "variant": "单井收拢后双版本共享时间针",
-            "capability": "vocal-edit",
-            "motion": "真实波形淡入"
-          },
-          {
-            "type": "prose",
-            "variant": "工具后导语"
-          }
-        ]
-      },
-      {
-        "type": "stack",
-        "variant": "四次听辨",
-        "children": [
-          {
-            "type": "steps",
-            "source": "prepare-tracks"
-          },
-          {
-            "type": "steps",
-            "source": "shape-the-vocal"
-          },
-          {
-            "type": "steps",
-            "source": "mix-levels"
-          },
-          {
-            "type": "steps",
-            "source": "listen-and-export"
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "cards",
-            "source": "recording"
-          },
-          {
-            "type": "media",
-            "source": "recording"
-          },
-          {
-            "type": "cards",
-            "source": "permissions"
-          }
-        ]
-      },
-      {
-        "type": "table",
-        "source": "workflow-fit",
-        "mobilePresentation": "cards"
-      },
-      {
-        "type": "prose",
-        "source": "site-owner"
-      },
-      {
-        "type": "faq"
-      },
-      {
-        "type": "actions",
-        "source": "return-to-editor"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.03em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 1,
+        "ease": "ease-out"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/about/": {
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your vowels change without moving the beat",
+      "lede": "Shape a solo vocal over your own backing and hear both versions from the same syllable."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -425,49 +336,68 @@
           "type": "nav"
         },
         {
-          "type": "hero"
+          "type": "group",
+          "variant": "共用起音点",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "一行中轴题名"
+            },
+            {
+              "type": "tool",
+              "variant": "单井收拢后双版本共享时间针",
+              "capability": "vocal-edit",
+              "motion": "真实波形淡入"
+            },
+            {
+              "type": "prose",
+              "variant": "工具后导语"
+            }
+          ]
+        },
+        {
+          "type": "stack",
+          "variant": "四次听辨",
+          "children": [
+            {
+              "type": "steps",
+              "source": "prepare-tracks"
+            },
+            {
+              "type": "steps",
+              "source": "shape-the-vocal"
+            },
+            {
+              "type": "steps",
+              "source": "mix-levels"
+            },
+            {
+              "type": "steps",
+              "source": "listen-and-export"
+            }
+          ]
         },
         {
           "type": "group",
           "children": [
             {
-              "type": "prose",
-              "source": "method"
+              "type": "cards",
+              "source": "recording"
+            },
+            {
+              "type": "media",
+              "source": "recording"
             },
             {
               "type": "cards",
-              "source": "scope"
+              "source": "permissions"
             }
           ]
         },
         {
-          "type": "prose",
-          "source": "operator"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "cards",
-          "variant": "同一周期选择控制全部计划",
-          "source": "plans"
-        },
-        {
           "type": "table",
-          "source": "plans"
+          "source": "workflow-fit",
+          "mobilePresentation": "cards"
         },
         {
           "type": "prose",
@@ -477,481 +407,578 @@
           "type": "faq"
         },
         {
+          "type": "actions",
+          "source": "return-to-editor"
+        },
+        {
           "type": "footer"
         }
       ]
     }
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
+  "routeCompositions": {
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "method"
+              },
+              {
+                "type": "cards",
+                "source": "scope"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "operator"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "variant": "同一周期选择控制全部计划",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "plans"
+          },
+          {
+            "type": "prose",
+            "source": "site-owner"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "actions",
+                "variant": "平台联系表单与发送状态"
+              },
+              {
+                "type": "prose",
+                "source": "editor-help"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "billing-privacy"
+          },
+          {
+            "type": "prose",
+            "source": "before-sending"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "local-audio"
+          },
+          {
+            "type": "prose",
+            "source": "support-messages"
+          },
+          {
+            "type": "prose",
+            "source": "browser-access"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "authorized-audio"
+          },
+          {
+            "type": "prose",
+            "source": "sharing-exports"
+          },
+          {
+            "type": "prose",
+            "source": "site-ownership"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "site-data"
+          },
+          {
+            "type": "prose",
+            "source": "mic-permission"
+          },
+          {
+            "type": "prose",
+            "source": "more-information"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "unexpected-charge"
+          },
+          {
+            "type": "prose",
+            "source": "payment-status"
+          },
+          {
+            "type": "prose",
+            "source": "site-owner"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "vocal-edit",
+      "title": "AI Voice Cover",
+      "jtbd": "Record or import a dry vocal, shift pitch and formants independently with timing intact, mix optional unshifted backing, switch between original and processed at the same playback position, and export a playable non-silent WAV locally.",
+      "inputs": [
         {
-          "type": "nav"
+          "id": "file",
+          "kind": "file",
+          "label": "Dry vocal",
+          "required": true,
+          "typical": {
+            "kind": "speech",
+            "profile": "30–180 seconds of authorized solo singing, mono WAV or MP3, 1–18 MB",
+            "content": "dry solo singing"
+          }
         },
         {
-          "type": "hero"
+          "id": "back",
+          "kind": "file",
+          "label": "Backing track",
+          "required": true,
+          "typical": {
+            "kind": "instrumental",
+            "profile": "1–4 minute stereo instrumental WAV or MP3, 3–45 MB"
+          }
         },
         {
-          "type": "group",
-          "children": [
+          "id": "pitch",
+          "kind": "number",
+          "label": "Pitch (semitones)"
+        },
+        {
+          "id": "form",
+          "kind": "number",
+          "label": "Formants"
+        },
+        {
+          "id": "level",
+          "kind": "number",
+          "label": "Backing level (%)"
+        },
+        {
+          "id": "vocal",
+          "kind": "number",
+          "label": "Vocal level (%)"
+        },
+        {
+          "id": "delay",
+          "kind": "number",
+          "label": "Vocal offset from backing (ms)"
+        },
+        {
+          "id": "effect",
+          "kind": "select",
+          "label": "Vocal effect",
+          "options": [
             {
-              "type": "actions",
-              "variant": "平台联系表单与发送状态"
+              "value": "velvet",
+              "label": "Velvet"
             },
             {
-              "type": "prose",
-              "source": "editor-help"
+              "value": "lift",
+              "label": "Lift"
+            },
+            {
+              "value": "neutral",
+              "label": "Neutral"
             }
           ]
         },
         {
-          "type": "prose",
-          "source": "billing-privacy"
+          "id": "mode",
+          "kind": "select",
+          "label": "Listen to",
+          "options": [
+            {
+              "value": "processed",
+              "label": "Processed"
+            },
+            {
+              "value": "original",
+              "label": "Original"
+            }
+          ]
         },
         {
-          "type": "prose",
-          "source": "before-sending"
-        },
-        {
-          "type": "footer"
+          "id": "seek",
+          "kind": "number",
+          "label": "Playback position"
         }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "local-audio"
-        },
-        {
-          "type": "prose",
-          "source": "support-messages"
-        },
-        {
-          "type": "prose",
-          "source": "browser-access"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "authorized-audio"
-        },
-        {
-          "type": "prose",
-          "source": "sharing-exports"
-        },
-        {
-          "type": "prose",
-          "source": "site-ownership"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "site-data"
-        },
-        {
-          "type": "prose",
-          "source": "mic-permission"
-        },
-        {
-          "type": "prose",
-          "source": "more-information"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "unexpected-charge"
-        },
-        {
-          "type": "prose",
-          "source": "payment-status"
-        },
-        {
-          "type": "prose",
-          "source": "site-owner"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  }
-},
-  "capabilities": [],
-  "toolSpecs": [
-  {
-    "id": "vocal-edit",
-    "title": "AI Voice Cover",
-    "jtbd": "Record or import a dry vocal, shift pitch and formants independently with timing intact, mix optional unshifted backing, switch between original and processed at the same playback position, and export a playable non-silent WAV locally.",
-    "inputs": [
-      {
-        "id": "file",
-        "kind": "file",
-        "label": "Dry vocal",
-        "required": true,
-        "typical": {
-          "kind": "speech",
-          "profile": "30–180 seconds of authorized solo singing, mono WAV or MP3, 1–18 MB",
-          "content": "dry solo singing"
-        }
+      ],
+      "output": {
+        "label": "Processed mix",
+        "description": "本机按帧报告进度，渲染等时长人声与不变调伴奏；正偏移推迟人声，负值推迟伴奏。对齐波形与时长，原声和效果同位置切换，导出最长尾部的16位 PCM WAV。"
       },
-      {
-        "id": "back",
-        "kind": "file",
-        "label": "Backing track",
-        "required": true,
-        "typical": {
-          "kind": "instrumental",
-          "profile": "1–4 minute stereo instrumental WAV or MP3, 3–45 MB"
-        }
-      },
-      {
-        "id": "pitch",
-        "kind": "number",
-        "label": "Pitch (semitones)"
-      },
-      {
-        "id": "form",
-        "kind": "number",
-        "label": "Formants"
-      },
-      {
-        "id": "level",
-        "kind": "number",
-        "label": "Backing level (%)"
-      },
-      {
-        "id": "vocal",
-        "kind": "number",
-        "label": "Vocal level (%)"
-      },
-      {
-        "id": "delay",
-        "kind": "number",
-        "label": "Vocal offset from backing (ms)"
-      },
-      {
-        "id": "effect",
-        "kind": "select",
-        "label": "Vocal effect",
-        "options": [
-          {
-            "value": "velvet",
-            "label": "Velvet"
+      "acceptance": [
+        {
+          "id": "pitch-only",
+          "given": {
+            "pitch": "2",
+            "form": "0"
           },
-          {
-            "value": "lift",
-            "label": "Lift"
-          },
-          {
-            "value": "neutral",
-            "label": "Neutral"
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "#mode",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "click",
+              "target": "Play"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "select",
+              "target": "#mode",
+              "value": "original"
+            },
+            {
+              "do": "click",
+              "target": "Pause"
+            },
+            {
+              "do": "download",
+              "target": "Export WAV",
+              "type": "wav",
+              "minSeconds": 3.99
+            }
+          ],
+          "files": {
+            "file": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
           }
-        ]
-      },
-      {
-        "id": "mode",
-        "kind": "select",
-        "label": "Listen to",
-        "options": [
-          {
-            "value": "processed",
-            "label": "Processed"
+        },
+        {
+          "id": "tone-mix",
+          "given": {
+            "pitch": "0",
+            "form": "-2",
+            "level": "45"
           },
-          {
-            "value": "original",
-            "label": "Original"
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "#mode",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "select",
+              "target": "#mode",
+              "value": "original"
+            },
+            {
+              "do": "select",
+              "target": "#mode",
+              "value": "processed"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "download",
+              "target": "Export WAV",
+              "type": "wav",
+              "minSeconds": 3.99
+            }
+          ],
+          "files": {
+            "file": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            },
+            "back": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
           }
-        ]
-      },
-      {
-        "id": "seek",
-        "kind": "number",
-        "label": "Playback position"
-      }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "同源静态加载网页音频与离线数字处理模块，不上传音频，无远程回退；关闭释放录音与缓存。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Record or import a dry vocal, shift pitch and formants independently with timing intact, mix optional unshifted backing, switch between original and processed at the same playback position, and export a playable non-silent WAV locally."
     ],
-    "output": {
-      "label": "Processed mix",
-      "description": "本机按帧报告进度，渲染等时长人声与不变调伴奏；正偏移推迟人声，负值推迟伴奏。对齐波形与时长，原声和效果同位置切换，导出最长尾部的16位 PCM WAV。"
-    },
-    "acceptance": [
-      {
-        "id": "pitch-only",
-        "given": {
-          "pitch": "2",
-          "form": "0"
-        },
-        "expect": [],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "#mode",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "click",
-            "target": "Play"
-          },
-          {
-            "do": "expect-audio"
-          },
-          {
-            "do": "select",
-            "target": "#mode",
-            "value": "original"
-          },
-          {
-            "do": "click",
-            "target": "Pause"
-          },
-          {
-            "do": "download",
-            "target": "Export WAV",
-            "type": "wav",
-            "minSeconds": 3.99
-          }
-        ],
-        "files": {
-          "file": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
-        }
-      },
-      {
-        "id": "tone-mix",
-        "given": {
-          "pitch": "0",
-          "form": "-2",
-          "level": "45"
-        },
-        "expect": [],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "#mode",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "select",
-            "target": "#mode",
-            "value": "original"
-          },
-          {
-            "do": "select",
-            "target": "#mode",
-            "value": "processed"
-          },
-          {
-            "do": "expect-audio"
-          },
-          {
-            "do": "download",
-            "target": "Export WAV",
-            "type": "wav",
-            "minSeconds": 3.99
-          }
-        ],
-        "files": {
-          "file": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          },
-          "back": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
-        }
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "同源静态加载网页音频与离线数字处理模块，不上传音频，无远程回退；关闭释放录音与缓存。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Record or import a dry vocal, shift pitch and formants independently with timing intact, mix optional unshifted backing, switch between original and processed at the same playback position, and export a playable non-silent WAV locally."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "4884b53b2212b1b98174ed60f465701fa2a9d7d61478c3bb855d2eaf2abc2d35",
   "assetPlan": [
-  {
-    "path": "/images/entities/jammable-audio-delivery.svg",
-    "subject": "Jammable",
-    "purpose": "",
-    "alt": "Jammable",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "jammable-audio-delivery",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/lacuna-audio-delivery.svg",
-    "subject": "Lacuna",
-    "purpose": "",
-    "alt": "Lacuna",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "lacuna-audio-delivery",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/voicedub-audio-delivery.svg",
-    "subject": "VoiceDub",
-    "purpose": "",
-    "alt": "VoiceDub",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "voicedub-audio-delivery",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/jammable-audio-delivery.svg",
+      "subject": "Jammable",
+      "purpose": "",
+      "alt": "Jammable",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "jammable-audio-delivery",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/lacuna-audio-delivery.svg",
+      "subject": "Lacuna",
+      "purpose": "",
+      "alt": "Lacuna",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "lacuna-audio-delivery",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/voicedub-audio-delivery.svg",
+      "subject": "VoiceDub",
+      "purpose": "",
+      "alt": "VoiceDub",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "voicedub-audio-delivery",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#ff93b4;--surface:#ffeaf0;--surface-alt:#ffd5e2;--accent:#810437;--on-accent:#fff;--text:#361021;--secondary:#633048;--line:#91435f;--radius:12px}body{background:var(--background);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6}h1,h2,h3{font-family:'Unbounded',sans-serif;font-weight:600;letter-spacing:-.03em;text-wrap:balance;line-height:1.15}.ss-hero-head{text-align:center}.ss-tool{background:var(--surface);border-radius:28px}.ss-drop{background:var(--surface-alt);border:2px dashed var(--line);border-radius:14px}.ss-drop:is(:hover,.drag-over){background:#ffc2d5;border-color:var(--accent)}.ss-drop.drag-over{border-style:solid}button,select,input,textarea,.ss-secondary,.ss-primary{font:inherit;color:inherit;accent-color:var(--accent);border-radius:12px;transition:background-color .15s,color .15s,transform .15s}button,.ss-secondary{background:transparent;border:2px solid var(--accent)}select,textarea,input:not([type=range],[type=file]){background:var(--surface);border:2px solid var(--line)}:is(button,select,input,textarea,.ss-secondary):hover{background-color:#ffbfd3;outline:2px solid var(--accent)}.ss-primary{background:var(--accent);color:white;border:2px solid var(--accent);font-weight:650}.ss-primary:hover{background:#650129}.ss-primary:active{background:#48001e}button:active,.ss-secondary:active{background-color:#ff93b4;transform:translateY(2px)}:focus-visible{outline:3px solid var(--text);outline-offset:3px}:is(button,input,select,textarea):disabled,[aria-disabled=true]{opacity:.56}output,td{font-variant-numeric:tabular-nums}a{color:var(--text);text-underline-offset:.2em}a:hover,summary:hover{color:var(--accent);text-decoration:underline}@keyframes hear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}[data-state=success] [data-wave]{animation:hear .18s ease-out}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "vocal-edit"
+    "executableCapabilityIds": [
+      "vocal-edit"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Vocal editor",
-    "links": [
-      {
-        "label": "Editor",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
+    {
+      "title": "Vocal editor",
+      "links": [
+        {
+          "label": "Editor",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "AI Voice Cover is not affiliated with the music services mentioned here.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   },
-  {
-    "title": "Policies",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund Policy",
-        "href": "/refund/"
-      }
-    ]
+  "analyticsTags": {
+    "ga4": "G-62CSG6G2DC",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "aivoicecover.net"
+    }
   }
-],
-  "footerNote": "AI Voice Cover is not affiliated with the music services mentioned here."
 }
