@@ -1,0 +1,62 @@
+{
+  "title": "AI Voice Cover Pricing",
+  "description": "See what the free vocal editor includes and compare Creator and Studio plan details before paid plans open for purchase.",
+  "h1": "Pricing",
+  "heroText": "Use the free editor for a vocal take you want to reshape and mix. Paid plans are not available to buy.",
+  "ctas": [
+    {
+      "label": "Open the free editor",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Free and paid plans",
+      "body": "The free editor costs $0 and needs no account to preview or export. A formant shift changes the tone of the voice separately from its pitch.",
+      "items": [
+        {
+          "title": "Creator",
+          "body": "$1.99 for your first month, new customers only. Then $8.99 a month. Includes 30 uses and 30 enhanced exports per month, with 10 saved projects."
+        },
+        {
+          "title": "Creator (yearly)",
+          "body": "$7.49 a month equivalent. Billed $89.90 yearly. Save 17% compared with monthly billing. Includes 30 uses and 30 enhanced exports per month, with 10 saved projects."
+        },
+        {
+          "title": "Studio",
+          "body": "$24.99 a month. Includes 120 uses and 120 enhanced exports per month, with 40 saved projects and 8 exports per batch."
+        },
+        {
+          "title": "Studio (yearly)",
+          "body": "$20.83 a month equivalent. Billed $249.90 yearly. Save 17% compared with monthly billing. Includes 120 uses and 120 enhanced exports per month, with 40 saved projects and 8 exports per batch."
+        }
+      ]
+    },
+    {
+      "id": "site-owner",
+      "title": "Who runs the site",
+      "body": "AI Voice Cover is an independent site run by its owner."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How is the monthly equivalent calculated?",
+      "answer": "Divide the annual price by twelve. The equivalent is for comparison; yearly billing is a single annual charge."
+    },
+    {
+      "question": "Do I need to cancel anything after using the free editor?",
+      "answer": "No. Free editing does not start a trial or subscription."
+    },
+    {
+      "question": "What if I see a charge I do not recognize?",
+      "answer": "See the [Refund Policy](/refund/) for how to report it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://aivoicecover.net/pricing/"
+  }
+}

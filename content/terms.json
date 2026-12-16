@@ -1,0 +1,34 @@
+{
+  "title": "AI Voice Cover Terms of Use",
+  "description": "Read the rules for using authorized vocals and backing tracks, applying voice effects and sharing your exports.",
+  "h1": "Terms of Use",
+  "heroText": "Use AI Voice Cover only with material you own or have permission to edit.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "authorized-audio",
+      "title": "Get permission first",
+      "body": "If you record vocals from another singer, get their consent to record and change the performance. Check that your permission covers the song and any backing recording you bring in."
+    },
+    {
+      "id": "sharing-exports",
+      "title": "Before you publish",
+      "body": "Editing a recording does not clear it for distribution. Do not use an effect to mislead listeners about who performed or endorsed a recording."
+    },
+    {
+      "id": "site-ownership",
+      "title": "Who runs the site",
+      "body": "AI Voice Cover is an independent site run by its owner. See the [Privacy Policy](/privacy/) for how the site handles audio and messages, or [contact the owner](/contact/) to report misuse."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use",
+    "url": "https://aivoicecover.net/terms/",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Voice Cover"
+    }
+  }
+}

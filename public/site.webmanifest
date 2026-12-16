@@ -1,0 +1,16 @@
+{
+  "name": "AI Voice Cover",
+  "short_name": "AI Voice Cover",
+  "description": "Record or import a dry vocal, shape pitch and formants without changing its timing, and mix with a backing track. Compare both versions and export WAV. No upload.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ff93b4",
+  "theme_color": "#ff93b4",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

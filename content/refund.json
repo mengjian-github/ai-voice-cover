@@ -1,0 +1,29 @@
+{
+  "title": "AI Voice Cover Refund Policy",
+  "description": "Find out what to do if you see an unexpected charge and what information to include when asking about it.",
+  "h1": "Refund Policy",
+  "heroText": "There is no charge to refund for editing or exporting with the free editor.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "unexpected-charge",
+      "title": "Report an unexpected charge",
+      "body": "If a charge appears to be from this site, [send a billing message](/contact/) with the date, amount and any receipt reference. Do not include full payment card details."
+    },
+    {
+      "id": "payment-status",
+      "title": "Plan availability",
+      "body": "See [Pricing](/pricing/) for plan availability. Nothing on the free editor starts a renewal."
+    },
+    {
+      "id": "site-owner",
+      "title": "Who handles requests",
+      "body": "AI Voice Cover is an independent site run by its owner."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://aivoicecover.net/refund/"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "title": "AI Voice Cover Cookies",
+  "description": "Learn how to manage browser site data and microphone permission when you use the vocal editor.",
+  "h1": "Cookies",
+  "heroText": "Cookies and other site data are managed in your browser. Microphone permission is a separate setting.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "site-data",
+      "title": "Clear site data",
+      "body": "Use your browser's settings for this site to remove stored site data. Clearing it does not delete WAV files you've already saved to your device."
+    },
+    {
+      "id": "mic-permission",
+      "title": "Manage microphone access",
+      "body": "Allow microphone access only if you want to record in the editor. To revoke access, find the microphone permission for this site in your browser settings and set it to block."
+    },
+    {
+      "id": "more-information",
+      "title": "Data and privacy",
+      "body": "AI Voice Cover is an independent site run by its owner. Read the [Privacy Policy](/privacy/) for information about recording and support messages."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://aivoicecover.net/cookies/"
+  }
+}

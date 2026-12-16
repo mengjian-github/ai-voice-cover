@@ -1,0 +1,34 @@
+{
+  "title": "AI Voice Cover Privacy Policy",
+  "description": "Understand what stays in your browser when you edit vocals and what you share when you send a support message.",
+  "h1": "Privacy Policy",
+  "heroText": "AI Voice Cover is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "local-audio",
+      "title": "Your audio stays local",
+      "body": "The editor processes your original vocal and backing track in your browser, with no upload. Exporting saves a WAV to your device; closing the editor ends the editing session."
+    },
+    {
+      "id": "support-messages",
+      "title": "What you send us",
+      "body": "The owner receives messages sent through the support form to handle your request. To ask about access or deletion, [send a privacy request](/contact/) without including recordings or passwords."
+    },
+    {
+      "id": "browser-access",
+      "title": "Microphone and site data",
+      "body": "See the [Cookies page](/cookies/) for how to manage site data and microphone permission in your browser."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "url": "https://aivoicecover.net/privacy/",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Voice Cover"
+    }
+  }
+}
