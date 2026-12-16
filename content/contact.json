@@ -7,24 +7,18 @@
   "sections": [
     {
       "id": "editor-help",
-      "title": "Editing help and ideas",
-      "body": "For a problem, tell us your browser, device, input format, and what happened instead of the result you expected. For a feature request, describe the edit you couldn't finish.",
-      "items": [
-        {
-          "title": "For a timing problem",
-          "body": "Tell us where the vocal timing first differs from the source and whether you hear it in playback or only in the export."
-        }
-      ]
+      "title": "Help with a vocal edit",
+      "body": "Tell us your browser, device, audio format and the last step that worked. If you saw an error, copy its wording. For a timing problem, give the playback time and say whether you heard it on both versions in the [vocal editor](/)."
     },
     {
       "id": "billing-privacy",
-      "title": "Billing and privacy",
-      "body": "For a billing question, include the charge date and receipt reference, if you have one. For a request about [information you shared](/privacy/), identify the earlier message and tell us what you want done."
+      "title": "Billing and privacy questions",
+      "body": "For an unexpected charge, include the date, amount and merchant name on the statement. For a [privacy request](/privacy/), use the email address from your earlier message and tell us what you want to review, correct or delete."
     },
     {
       "id": "before-sending",
-      "title": "Keep your message safe",
-      "body": "Leave out recordings, passwords and full card details. The owner cannot clear music rights or recover audio lost from a closed editing session."
+      "title": "Before sending",
+      "body": "Check that we can reply to the address you entered. Leave out recordings, passwords, card numbers and security codes. A description of the problem is enough to start."
     }
   ],
   "schema": {

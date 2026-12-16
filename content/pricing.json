@@ -14,44 +14,44 @@
     {
       "id": "plans",
       "title": "Free and paid plans",
-      "body": "The free editor costs $0 and needs no account to preview or export. A formant shift changes the tone of the voice separately from its pitch.",
+      "body": "Edit one vocal at a time for $0. Record or choose audio, add a backing track, compare the original and effect, and download unlimited basic WAV mixes. No account or card required.",
       "items": [
         {
           "title": "Creator",
-          "body": "$1.99 for your first month, new customers only. Then $8.99 a month. Includes 30 uses and 30 enhanced exports per month, with 10 saved projects."
+          "body": "$1.99 for the first month for new customers, then $8.99 a month. Includes 30 uses and 30 enhanced exports per month and 10 saved projects."
         },
         {
           "title": "Creator (yearly)",
-          "body": "$7.49 a month equivalent. Billed $89.90 yearly. Save 17% compared with monthly billing. Includes 30 uses and 30 enhanced exports per month, with 10 saved projects."
+          "body": "$7.49 a month equivalent, billed $89.90 yearly. Save 17% against the regular monthly rate. Same Creator limits."
         },
         {
           "title": "Studio",
-          "body": "$24.99 a month. Includes 120 uses and 120 enhanced exports per month, with 40 saved projects and 8 exports per batch."
+          "body": "$24.99 a month for 120 uses and 120 enhanced exports per month, 40 saved projects and up to 8 exports per batch."
         },
         {
           "title": "Studio (yearly)",
-          "body": "$20.83 a month equivalent. Billed $249.90 yearly. Save 17% compared with monthly billing. Includes 120 uses and 120 enhanced exports per month, with 40 saved projects and 8 exports per batch."
+          "body": "$20.83 a month equivalent, billed $249.90 yearly. Save 17% against the regular monthly rate. Same Studio limits."
         }
       ]
     },
     {
       "id": "site-owner",
       "title": "Who runs the site",
-      "body": "AI Voice Cover is an independent site run by its owner."
+      "body": "AI Voice Cover is independently run by its owner. For questions about pricing, [contact us](/contact/)."
     }
   ],
   "faq": [
     {
       "question": "How is the monthly equivalent calculated?",
-      "answer": "Divide the annual price by twelve. The equivalent is for comparison; yearly billing is a single annual charge."
+      "answer": "Divide the yearly price by twelve and round to the nearest cent. A yearly plan has one annual charge, not twelve monthly payments."
     },
     {
       "question": "Do I need to cancel anything after using the free editor?",
-      "answer": "No. Free editing does not start a trial or subscription."
+      "answer": "No. Downloading a WAV does not start a trial or subscription. Keep your source files if you want to recreate the mix after leaving the tab."
     },
     {
       "question": "What if I see a charge I do not recognize?",
-      "answer": "See the [Refund Policy](/refund/) for how to report it."
+      "answer": "Check the [Refund Policy](/refund/) and send the date and amount through the contact form. Do not include card details."
     }
   ],
   "schema": {

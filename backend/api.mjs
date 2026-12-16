@@ -16,7 +16,8 @@ export async function api(req,env){
  if(req.method==='GET')switch(path){
  case '/api/auth/config':return reply({sign_in_ready:false});
  case '/api/auth/me':return reply({user:null});
- case '/api/auth/google/start':case '/api/auth/google/callback':return go('/?sign_in=google_auth_not_connected');
+ case '/api/auth/google/start':if(!h.get('Accept')?.includes('text/html'))return fail(409,'google_auth_not_configured');
+ case '/api/auth/google/callback':return go('/?sign_in=google_auth_not_configured');
  case '/api/pay/status':return reply({keysBound:false,mode:env.SHIPSITE_ENVIRONMENT==='production'?'live':'test',project:env.SHIPSITE_PROJECT_ID,products:[]});
  case '/api/pay/checkout':case '/api/pay/portal':return h.get('Accept')?.includes('text/html')?go('/pricing/'):fail(503,'stripe_not_connected');
  case '/api/pay/return':return go('/pricing/?payment=unconfirmed');

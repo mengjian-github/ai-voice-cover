@@ -7,118 +7,118 @@
   "sections": [
     {
       "id": "prepare-tracks",
-      "title": "Prepare your tracks",
-      "body": "Start with a dry vocal: a recording of just the singer, preferably without reverb, instruments, or other voices baked in.",
+      "title": "Start with a separate vocal",
+      "body": "Choose a take where you can hear the words clearly. The effect changes every sound in that file, including any instruments that leaked into the microphone.",
       "steps": [
         {
-          "title": "Find the vocal take",
-          "body": "If you recorded in another editor, export the lead vocal by itself with any room or delay effects turned off. Keep a copy of the untouched take so you can come back to it later."
+          "title": "Bring in the singing",
+          "body": "Drop a WAV or MP3 onto the editor, or choose Record vocal. If you record, stop when the last note has faded."
         },
         {
-          "title": "Match the starting point",
-          "body": "If you plan to mix two files, export them from the same starting point in your recording software. For example, keep the empty bars before a chorus entrance in the vocal file if those bars are present in the instrumental."
+          "title": "Add the music",
+          "body": "Use Add backing track for your instrumental. You can also choose both files together. Check the filenames and use Swap tracks if the music landed in Dry vocal."
         },
         {
-          "title": "Check the file roles",
-          "body": "Bring both files in together if you have them ready. The vocal goes first and the backing track second. If they land in the wrong order, reassign them before making any changes."
+          "title": "Keep the count-in",
+          "body": "If you recorded both parts in the same session, bounce them from the same starting point. Leave the silence before the first word intact."
         }
       ]
     },
     {
       "id": "shape-the-vocal",
-      "title": "Shape the vocal",
-      "body": "The voice effects change the recording you bring in. Pitch and formants can move independently without speeding up the take or changing vocal timing.",
+      "title": "Choose a sound for the lead",
+      "body": "Try one verse before committing to a whole performance. A low note and a held vowel will tell you different things about the effect.",
       "steps": [
         {
-          "title": "Start with a reference phrase",
-          "body": "Pick a line with a held vowel and a clear consonant at the start. The vowel makes tone changes easier to hear; the consonant gives you a point of reference for where the word lands."
+          "title": "Start with Velvet",
+          "body": "The default lowers formants by two semitones and leaves pitch alone. Listen for a darker vowel on the same note."
         },
         {
-          "title": "Try a pitch shift",
-          "body": "Pitch is how high or low the notes sound. For a subtle experiment, move the vocal a semitone and listen against the chords. A global shift moves every note by the same interval; it does not correct individual notes."
+          "title": "Try Lift",
+          "body": "Lift moves the melody up two semitones and the formants up one. Try it without the backing first so you can hear the change of key."
         },
         {
-          "title": "Try a formant shift",
-          "body": "Formants help give vowels their color. Return pitch to its starting value, then adjust formants alone and listen to an open vowel such as ‘ah’. This is where to experiment with a darker or brighter character without transposing the melody."
+          "title": "Adjust by ear",
+          "body": "Open More options. Pitch moves the notes, while Formants changes the vocal resonance. Each slider runs from −12 to +12 semitones. Start with one step at a time."
         },
         {
-          "title": "Check the transitions",
-          "body": "After a sustained note, listen to the breath and the first word of the next phrase. Back off the adjustment if the effect you liked on the vowel makes the surrounding words harder to understand."
+          "title": "Keep the original key",
+          "body": "Choose Neutral to return both shifts to zero. Leave Pitch there and move only Formants if the singer already matches the accompaniment."
         }
       ]
     },
     {
       "id": "mix-levels",
-      "title": "Balance the mix",
-      "body": "Set your mix levels against the quietest line you want the listener to catch, not just the loudest note in the chorus.",
+      "title": "Fit the voice to the beat",
+      "body": "A line can sound late even when the notes are right. Check where a sharp consonant falls against a drum hit before changing the volume.",
       "steps": [
         {
-          "title": "Make room for the lyric",
-          "body": "If you can hear every word when the vocal plays alone but lose the endings of words with the instrumental, lower the instrumental first. That often gives the words room without making the lead sound too loud in sparse passages."
+          "title": "Line up the entrance",
+          "body": "With a backing track loaded, adjust Vocal offset in More options. Positive values delay the voice. Negative values delay the backing instead, so you keep the opening of each file."
         },
         {
-          "title": "Check the loudest phrase",
-          "body": "Two clean tracks can sound harsh when their loudest parts overlap. If the mix crackles, reduce both levels and listen again. If the crackle is already audible in the solo recording, use a cleaner take rather than trying to mix it away."
+          "title": "Make room for the words",
+          "body": "Start at 100% vocal and 60% backing. If the ends of words vanish in a busy chorus, turn the backing down before boosting the lead."
         },
         {
-          "title": "Listen on a second speaker",
-          "body": "Headphones make small tone changes easy to hear. For a cover you’re sharing, also check the balance on a phone speaker at a comfortable volume. Pay attention to whether the melody and words still come across when the low end is less audible."
+          "title": "Check the quieter bars",
+          "body": "Choose Apply shifts. When the mix appears, play a sparse passage as well as the chorus. If the voice jumps out too far, lower Vocal level and apply again."
         }
       ]
     },
     {
       "id": "listen-and-export",
-      "title": "Listen and export",
-      "body": "Compare the original vocal and the processed take at the same playback position. Listen through a phrase boundary before choosing the version to keep.",
+      "title": "Compare the same phrase",
+      "body": "Both waveforms use the same time scale. The playhead marks the syllable you’re hearing, so you can compare takes without finding the line twice.",
       "steps": [
         {
-          "title": "Compare like with like",
-          "body": "Keep the listening volume steady and focus on a single detail, such as whether the processed vowel suits the arrangement. A louder phrase can sound more convincing on first listen even when the smaller effect is a better fit."
+          "title": "Find a useful spot",
+          "body": "Press Play and move Playback position just before a long note. Listen through the breath and into the vowel."
         },
         {
-          "title": "Play the downloaded file",
-          "body": "WAV export gives you an audio file you can open outside the editor. Check that you can hear it, that its duration matches the mix you meant to deliver, and that the final word and any instrumental ending make it into the file."
+          "title": "Switch while playing",
+          "body": "Change Processed to Original and back. The player keeps your place. Listen for a rough edge on the note or an S that sounds too sharp."
         },
         {
-          "title": "Name the version for handoff",
-          "body": "Use a name that distinguishes the export from the source recording. Include the passage and version, such as ‘chorus-dark-tone-v2.wav’. If you send several takes to a collaborator, note which one you want them to review first."
+          "title": "Save the version you like",
+          "body": "Export WAV saves the processed mix, even when you’re listening to Original. Download it before replacing a track, adjusting the sliders or choosing Start over."
         }
       ]
     },
     {
       "id": "recording",
-      "title": "Record a clean take",
-      "body": "To record vocals on the device, allow microphone access when asked. If the prompt doesn’t appear, check the site’s microphone permission in your browser using [MDN’s microphone access notes](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia).",
+      "title": "Get a cleaner microphone take",
+      "body": "If the room is already audible in the recording, a tone shift can make it stand out even more. A second take often helps more than another adjustment.",
       "items": [
         {
-          "title": "Avoid recording the instrumental twice",
-          "body": "Use headphones if you need a guide while singing. If the guide comes from speakers, the mic may pick it up and that sound will be part of the recording you apply effects to."
+          "title": "Keep the beat out of the mic",
+          "body": "Listen to the guide track through headphones. Start recording a little early and clap on a downbeat to leave yourself a timing reference."
         },
         {
-          "title": "Leave room for a loud note",
-          "body": "Sing the loudest part of the phrase once before doing a full take. If the mic breaks up on peaks, move back a little or lower the input level on your device before recording again."
+          "title": "Test the loudest line",
+          "body": "Sing the chorus at performance volume. If the note crackles even in Original, move back from the microphone or reduce the input gain and record again."
         }
       ]
     },
     {
       "id": "permissions",
-      "title": "Check before sharing",
-      "body": "Check the rights for the recording and the song separately. The [U.S. Copyright Office’s guide for musicians](https://www.copyright.gov/engage/musicians/) explains why the two can have different owners.",
+      "title": "Before you share a cover",
+      "body": "A downloaded WAV is a copy of your mix, not permission to publish the song.",
       "items": [
         {
-          "title": "Check what the backing license allows",
-          "body": "A backing track licensed for practice might not be licensed for a public video or a release. Read the license for the use you have in mind before sending the mix beyond your own workspace."
+          "title": "Check the instrumental",
+          "body": "Read the backing track licence for the channel where you plan to post. Permission to practise with a track may not cover a monetised video."
         },
         {
-          "title": "Agree on the destination",
-          "body": "For a vocal supplied by a collaborator, ask whether they’re comfortable with an edited version and where it will be shared. See the [terms for using recordings](/terms/) before you publish."
+          "title": "Credit the performance",
+          "body": "Get permission from the singer and agree on credits. Describe the vocal edits honestly rather than implying another artist sang your version."
         }
       ]
     },
     {
       "id": "workflow-fit",
-      "title": "Choose the right workflow",
-      "body": "If you’re looking for an AI song cover generator, an AI cover song generator, or an AI singing voice changer, decide first whether you want to shape your own take or generate a performance in a different singer’s voice.",
+      "title": "Which kind of cover do you need?",
+      "body": "AI Voice Cover edits a performance you supply. It doesn’t generate a new singer or clone a voice. If you want to choose a different singer, check how a service takes your audio and which plan lets you download the result.",
       "table": {
         "caption": "What each service offers for making or downloading a cover",
         "columns": [
@@ -172,30 +172,30 @@
     {
       "id": "site-owner",
       "title": "Who runs the editor",
-      "body": "AI Voice Cover is an independent site run by its owner. Read [how the editor works](/about/) and what it leaves out."
+      "body": "AI Voice Cover is an independent site run by its owner. Read [how the editor works](/about/) or [report a problem](/contact/) without sending your recording."
     },
     {
       "id": "return-to-editor",
-      "title": "Ready to edit your vocal?",
-      "body": "[Edit a vocal](#editor)."
+      "title": "Hear your own take",
+      "body": "Choose recordings"
     }
   ],
   "faq": [
     {
-      "question": "Can I start with a finished song instead of a separate vocal?",
-      "answer": "No. The editor does not pull a singer out of a finished mix. If you have only the mixed song and no source tracks, record a new solo take or ask for the vocal track from the original session."
+      "question": "Can I use a finished song as the vocal?",
+      "answer": "You can load it, but the effect will shift the entire mix. The editor doesn’t separate voices from instruments. Ask for the isolated vocal or record your own part."
     },
     {
-      "question": "Will a vocal pitch adjustment change the key of my backing track?",
-      "answer": "No. The backing track stays in its original key. If you need the whole arrangement in a different key for your range, prepare a backing track in that key before bringing it into the editor."
+      "question": "Will Pitch also transpose my backing track?",
+      "answer": "No. Only the Dry vocal track changes key. To sing in a different key, supply an instrumental already transposed to match."
     },
     {
-      "question": "Can I finish an edit without an internet connection?",
-      "answer": "Yes, once the editor and its resources have loaded. For offline editing, keep that tab open and make sure your source files are available on your device, not waiting to download from cloud storage. See the [privacy policy](/privacy/) for how the site handles audio."
+      "question": "Can I keep editing offline?",
+      "answer": "The processing runs on your device, but the browser loads the audio engine when you apply shifts. Stay connected until the mix is ready. The downloaded WAV plays offline."
     },
     {
-      "question": "What should I do if the browser can’t read my file?",
-      "answer": "Play the original file on your device first. If it plays there but won’t open here, try exporting a fresh WAV from the app that created it. Renaming the file extension doesn’t change the audio format. If the original won’t play anywhere, get a new copy from the source."
+      "question": "What if my file won’t open?",
+      "answer": "Try playing the file outside the browser. If it works there, export a fresh PCM WAV from the recording app and use Replace. Changing the filename extension alone won’t convert the audio."
     }
   ],
   "schema": {

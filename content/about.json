@@ -8,23 +8,23 @@
     {
       "id": "method",
       "title": "From recording to mix",
-      "body": "The [editor](/) reads a microphone take or a separate vocal file and an optional instrumental. Your browser processes the audio and writes the mix as a WAV on your device.",
+      "body": "Bring a separate vocal to the [editor](/) or sing into your microphone. Add an instrumental if you have one. The browser builds two mixes on the same timeline so you can switch between them on the same syllable.",
       "items": [
         {
-          "title": "Browser limits",
-          "body": "Your browser needs to be able to decode the file you bring in. The [privacy policy](/privacy/) explains how microphone access and recordings are handled."
+          "title": "What stays on your device",
+          "body": "Your browser decodes the files, draws the waveforms and writes a 16-bit WAV at 44.1 kHz. Download it before closing the tab. See the [privacy policy](/privacy/) for how we handle information you send us."
         }
       ]
     },
     {
       "id": "scope",
       "title": "Effects, not another singer",
-      "body": "The editor uses audio effects to change the sound of a take. It doesn’t train or supply singer voices, and it doesn’t fetch recordings from third-party links."
+      "body": "Pitch moves the notes you sang. Formant changes the resonance of the vowels. Neither control supplies a new singer, trains a voice model or pulls audio from a link."
     },
     {
       "id": "operator",
       "title": "Who runs it",
-      "body": "AI Voice Cover is an independent site run by its owner and is not affiliated with the brands it names. If you run into a problem, use the [contact form](/contact/) and include your browser, device, and what you expected to hear."
+      "body": "AI Voice Cover is an independent site run by its owner, with no affiliation to the brands it names. If a mix sounds wrong, use the [contact form](/contact/) to describe what you heard and on which device."
     }
   ],
   "schema": {
