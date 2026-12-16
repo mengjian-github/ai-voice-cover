@@ -1,29 +1,25 @@
 {
-  "title": "AI Voice Cover Cookies",
-  "description": "Learn how to manage browser site data and microphone permission when you use the vocal editor.",
-  "h1": "Cookies",
-  "heroText": "Cookies and other site data are managed in your browser. Microphone permission is a separate setting.",
+  "title": "Cookie Policy — AI Voice Cover",
+  "description": "Cookie Policy for AI Voice Cover: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for AI Voice Cover. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "site-data",
-      "title": "Clear site data",
-      "body": "Use your browser's settings for this site to remove stored site data. Clearing it does not delete WAV files you've already saved to your device."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "mic-permission",
-      "title": "Manage microphone access",
-      "body": "Allow microphone access only if you want to record in the editor. To revoke access, find the microphone permission for this site in your browser settings and set it to block."
-    },
-    {
-      "id": "more-information",
-      "title": "Data and privacy",
-      "body": "AI Voice Cover is an independent site run by its owner. Read the [Privacy Policy](/privacy/) for information about recording and support messages."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "url": "https://aivoicecover.net/cookies/"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-16"
   }
 }

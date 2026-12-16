@@ -1,0 +1,57 @@
+const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
+const fail=(status,error)=>reply({error},status);
+const hex=bytes=>Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
+const id=()=>hex(crypto.getRandomValues(new Uint8Array(8)));
+const hash=async text=>hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)));
+async function allowed(db,visitor,scope,seconds,max){
+ const start=Math.floor(Date.now()/1000/seconds)*seconds;
+ const row=await db.prepare('INSERT INTO rate_limits VALUES(?,?,?,1,?) ON CONFLICT(scope,subject_hash,window_start) DO UPDATE SET hits=hits+1 RETURNING hits').bind(scope,await hash(start+':'+visitor),start,start+seconds).first();
+ if(Math.random()<.02) await db.prepare('DELETE FROM rate_limits WHERE expires_at < ?').bind(Math.floor(Date.now()/1000)).run();
+ return row.hits<=max;
+}
+export async function api(req,env){
+ const {pathname:path,origin}=new URL(req.url),h=req.headers,db=env.DB;
+ const visitor=h.get('x-shipsite-qa-visit')||h.get('CF-Connecting-IP')||'local';
+ const go=location=>new Response(null,{status:302,headers:{Location:location,'Cache-Control':'no-store'}});
+ if(req.method==='GET')switch(path){
+ case '/api/auth/config':return reply({sign_in_ready:false});
+ case '/api/auth/me':return reply({user:null});
+ case '/api/auth/google/start':case '/api/auth/google/callback':return go('/?sign_in=google_auth_not_connected');
+ case '/api/pay/status':return reply({keysBound:false,mode:env.SHIPSITE_ENVIRONMENT==='production'?'live':'test',project:env.SHIPSITE_PROJECT_ID,products:[]});
+ case '/api/pay/checkout':case '/api/pay/portal':return h.get('Accept')?.includes('text/html')?go('/pricing/'):fail(503,'stripe_not_connected');
+ case '/api/pay/return':return go('/pricing/?payment=unconfirmed');
+ case '/api/pay/plan':return reply({tier:'free',limits:{enhanced_exports:0}});
+ }
+ if(req.method!=='POST')return fail(404,'not_found');
+ if(path==='/api/pay/webhook')return fail(400,'invalid_signature');
+ if(h.has('Origin')&&h.get('Origin')!==origin||h.get('sec-fetch-site')==='cross-site')return fail(403,'invalid_origin');
+ if(path==='/api/auth/logout')return reply({});
+ if(!['/api/_site/contact','/api/_site/events'].includes(path))return fail(404,'not_found');
+ const large=()=>fail(413,'payload_too_large');
+ if(Number(h.get('Content-Length'))>20480)return large();
+ const chunks=[];let n=0;
+ if(req.body)for await(const part of req.body){n+=part.byteLength;if(n>20480)return large();chunks.push(part)}
+ const data=await new Response(new Blob(chunks)).json().catch(()=>null);
+ const now=new Date().toISOString();
+ if(path==='/api/_site/contact'){
+ const email=typeof data?.email==='string'?data.email.trim().toLowerCase():'';
+ const message=typeof data?.message==='string'?data.message.trim():'';
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254||!message||message.length>4000||Object.keys(data).length!==2)return fail(400,'invalid_contact');
+ const payload=JSON.stringify({email,message}),key=await hash(payload);
+ if(!await allowed(db,visitor,'support',600,3)||!await allowed(db,visitor,'daily',86400,10))return fail(429,'rate_limited');
+ await db.prepare(`INSERT INTO shipsite_contact_messages(id,path,payload,created_at,dedup_hash) SELECT ?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM shipsite_contact_messages WHERE dedup_hash=? AND created_at>?)`).bind('msg_'+id(),'/contact/',payload,now,key,key,new Date(Date.now()-60000).toISOString()).run();
+ return reply({ok:true},201);
+ }
+ const name=data?.name;
+ if(typeof name!=='string'||!/^[a-z][a-z0-9_]{1,39}$/.test(name)||['purchase','refund','paid_task','checkout_started','checkout_completed'].includes(name))return fail(400,'invalid_event');
+ if(!await allowed(db,visitor,'events',60,240))return fail(429,'rate_limited');
+ const props=Object.create(null);
+ for(const [key,v] of Object.entries(data.props||{})){
+ if(!/^(retry|probe|utm_source|utm_medium|utm_campaign|utm_content|tool|page|operation|capability|format|duration|stage|error|error_code|code|reason|action|where|moment|offer|plan|tier|product|variant|experiment|source|control|method|elapsed_ms|duration_ms|result|placement|target|kind|type|value|test)$/.test(key))continue;
+ if(typeof v==='boolean'||typeof v==='number'||typeof v==='string'&&/^[\w .:/+-]{1,80}$/.test(v))props[key]=v;
+ }
+ if(h.get('x-shipsite-probe')==='1'||h.has('x-shipsite-qa-visit'))props.probe=1;
+ const page=String(data.path||'/').split(/[?#]/)[0];
+ await db.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)').bind('evt_'+id(),name,/^\/(?:[a-z-]+\/?)?$/.test(page)?page:'/',JSON.stringify(props),now,'').run();
+ return reply({ok:true});
+}
