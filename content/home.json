@@ -6,9 +6,14 @@
   "ctas": [],
   "sections": [
     {
+      "id": "own-voice",
+      "title": "Can I make a cover with my own voice?",
+      "body": "Yes. To make an AI cover with your own voice, sing the part yourself or provide a recording of your singing. This local effect does not sing from a speaking sample or replace your performance with another singer. Add optional backing, compare the two versions, and export the audio on your device."
+    },
+    {
       "id": "prepare-tracks",
       "title": "Prepare your tracks",
-      "body": "Start with a dry vocal: a recording of just the singer, preferably without reverb, instruments, or other voices baked in.",
+      "body": "Start with a dry vocal: a recording of just the singer, preferably without reverb, instruments, or other voices baked in. If you only have the instrumental, use Record vocal to record yourself singing the melody first. If you already have a dry vocal, use Choose recordings to add that vocal and an optional backing track.",
       "steps": [
         {
           "title": "Find the vocal take",
@@ -27,7 +32,7 @@
     {
       "id": "shape-the-vocal",
       "title": "Shape the vocal",
-      "body": "The voice effects change the recording you bring in. Pitch and formants can move independently without speeding up the take or changing vocal timing.",
+      "body": "The voice effects change the recording you bring in. Pitch and formants can move independently without speeding up the take or changing vocal timing. To compare tone alone, use the same chorus line, keep Pitch at 0 semitones, and move Formants only slightly. Play Original and Processed from the same position, listening for the vowel's tone and how the words land with the backing. Reset both controls to 0 and compare once more to check what actually changed.",
       "steps": [
         {
           "title": "Start with a reference phrase",

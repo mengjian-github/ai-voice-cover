@@ -337,7 +337,7 @@
         },
         {
           "type": "group",
-          "variant": "共用起音点",
+          "variant": "Shared onset",
           "children": [
             {
               "type": "hero",

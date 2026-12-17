@@ -1,1 +1,28 @@
-{}
+{
+  "/images/closed-listen.png": {
+    "width": 1200,
+    "height": 560,
+    "variants": [
+      {
+        "src": "/images/derived/closed-listen.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/closed-listen.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/closed-listen.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/closed-listen.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  }
+}
