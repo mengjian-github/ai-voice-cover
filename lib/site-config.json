@@ -967,6 +967,7 @@
     }
   ],
   "footerNote": "AI Voice Cover is not affiliated with the music services mentioned here.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -976,6 +977,8 @@
   },
   "analyticsTags": {
     "ga4": "G-62CSG6G2DC",
+    "clarity": "zu87zib9yl",
+    "gtm": "GTM-59Z5HSGR",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "aivoicecover.net"
