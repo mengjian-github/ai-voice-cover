@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Creator",
-          "body": "$1.99 for the first month for new customers, then $8.99 a month. Includes 30 uses and 30 enhanced exports per month and 10 saved projects."
+          "body": "$1.99 for the first month for first-time customers, then $8.99/month. Both billing options include 30 uses and 30 enhanced 24-bit WAV exports per month, plus 10 local project slots."
         },
         {
           "title": "Creator (yearly)",
@@ -26,7 +26,7 @@
         },
         {
           "title": "Studio",
-          "body": "$24.99 a month for 120 uses and 120 enhanced exports per month, 40 saved projects and up to 8 exports per batch."
+          "body": "$24.99/month. Save 40 projects locally and batch up to 8 exports at once. Monthly limits on either billing option: 120 uses and 120 enhanced 24-bit WAV exports."
         },
         {
           "title": "Studio (yearly)",

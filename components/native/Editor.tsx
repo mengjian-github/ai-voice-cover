@@ -1,4 +1,5 @@
 'use client';
+import {track as trackEvent} from '../../lib/shipsite-events';
 import {useState,useRef,useEffect} from 'react';
 import {ToolFrame,Dropzone,PrimaryAction} from '../Layout';
 import type {uiStringsFor} from '../../lib/ui-strings';
@@ -18,13 +19,14 @@ function Listen({mix,u}:{mix:Mix;u:UiStrings}){
  return <div className="listen" data-tool-output="" data-state="result" ref={box}>
  <div className="transport"><strong>{u.mix}</strong><select id="mode" data-tool-input="mode" aria-label={u.mode} value={side?'processed':'original'} onChange={e=>change(+(e.target.value==='processed'))}><option value="processed">{u.processed}</option><option value="original">{u.original}</option></select>
  <button className="play" data-playing={playing} onClick={()=>playing?active().pause():start(active())}>{playing?u.pause:u.play}</button>
- <a className="ss-primary export" download="vocal-mix.wav" href={mix.urls[1]}>{u.download}</a></div>
+ <a data-shipsite-export="wav" className="ss-primary export" download="vocal-mix.wav" href={mix.urls[1]}>{u.download}</a></div>
  {error&&<p role="alert">{u.audioFail}</p>}
  <div className="waves">{mix.paths.map((d,i)=><div key={i} data-listening={i===side}>
  <audio ref={el=>{audio.current[i]=el}} preload="auto" src={mix.urls[i]} onPlay={()=>play(true)} onPause={e=>{if(e.currentTarget===active()){play(false);position(e.currentTarget.currentTime)}}} onEnded={()=>{position(0);active().currentTime=0;play(false)}}/>
  <span>{i?u.processed:u.original}</span><svg viewBox="0 0 960 92" preserveAspectRatio="none" aria-hidden="true"><path d={d} stroke="currentColor" strokeWidth="2"/></svg></div>)}<i style={{left:`${percent}%`}}/></div>
  <label className="scrub" htmlFor="seek">{u.seek} <output>{time(pos)} / {time(mix.duration)}</output></label>
  <input type="range" id="seek" data-tool-input="seek" value={Math.min(pos,mix.duration)} min={0} max={mix.duration} step={0.01} aria-valuetext={time(pos)} onChange={e=>{position(active().currentTime=+e.target.value)}}/>
+ <p>How did the same note sound? <a href="/contact/" target="_blank" rel="noopener">Send optional feedback (new tab)</a>. Your message does not grant permission to publish it.</p>
  </div>
 }
 export default function Editor({u}:{u:UiStrings}){
@@ -58,11 +60,13 @@ export default function Editor({u}:{u:UiStrings}){
  function cancel(){runId.current++;worker.current?.terminate();progress(null)}
  async function apply(){
   if(!voice||locked)return;
+  document.getElementById("editor")?.setAttribute("data-shipsite-manual-tasks", "");
   clear();if(options.current)options.current.open=false;progress(0);
   const id=++runId.current;
-  function abort(message:string){if(id===runId.current){cancel();fail(message)}}
+  function abort(message:string){if(id===runId.current){cancel();trackEvent("task_error",{tool:"vocal-edit"});fail(message)}}
   let track:string=u.file;
   try{
+   trackEvent("task_start",{tool:"vocal-edit"});
    const a=await decode(voice);track=u.back;const b=back?await decode(back):[];
    if(id!==runId.current)return;
    progress(4);track='';const w=new Worker('/dsp/render.js');worker.current=w;
@@ -71,7 +75,7 @@ export default function Editor({u}:{u:UiStrings}){
     if(id!==runId.current)return;
     if(data.error)return abort(data.error==='silence'?u.silent:u.badRender);
     if(!data.result)return progress(4+data.progress);
-    try{result(mixResult(data.result));cancel()}catch{abort(u.badRender)}
+    try{result(mixResult(data.result));cancel();trackEvent("task_complete",{tool:"vocal-edit"})}catch{abort(u.badRender)}
    };
    w.postMessage({voice:a,back:b,rate,...settings},[...a,...b].map(x=>x.buffer));
   }catch{abort(track?`${track}: ${u.badFile}`:u.badRender)}
@@ -79,7 +83,7 @@ export default function Editor({u}:{u:UiStrings}){
  const picker=(bed=false)=><input type="file" accept="audio/*,.wav,.mp3" multiple={!bed} id={bed?'back':'file'} data-tool-input={bed?'back':'file'} aria-label={bed?u.back:u.file} disabled={locked} onChange={e=>{choose(e.target.files,bed);e.target.value=''}}/>;
  function slider(key:keyof typeof defaults,min:number,max:number,unit:string){return <label className="fader" key={key}>{u[key]} <output>{settings[key]>0&&min<0?'+':''}{settings[key]} {unit}</output><input id={key} data-tool-input={key} type="range" min={min} max={max} step={1} value={settings[key]} onChange={e=>{clear();set({...settings,[key]:+e.target.value})}}/></label>}
  const stage=busy===0?u.decode:busy!<89?u.shift:busy!<98?u.mixing:u.encoding;
- return <div data-capability="vocal-edit" data-operation="vocal-edit" data-state={state} data-error={error?'audio_error':undefined}>
+ return <div data-shipsite-manual-tasks="" data-capability="vocal-edit" data-operation="vocal-edit" data-state={state} data-error={error?'audio_error':undefined}>
  <ToolFrame id="editor" label={u.editor} className={voice?'loaded':'empty'} state={state} error={error?'audio_error':undefined}>
  <div onDragOver={e=>{e.preventDefault();if(!locked)drag(true)}} onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))drag(false)}} onDrop={e=>{e.preventDefault();drag(false);choose(e.dataTransfer.files)}}>
  {!voice?<Dropzone className={over?'drag-over':''} over={over}>

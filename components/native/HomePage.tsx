@@ -8,6 +8,12 @@ export default function HomePage({config,content:c,route}:NativeRouteProps){
  const guides=c.sections.filter(s=>s.steps?.length);
  return <><SiteHeader config={config} currentPath={route.path}/><main id="main">
  <HeroTool title={c.h1} id="studio" intro={c.heroText}><Editor u={u.studio}/></HeroTool>
+ <Section title="Compare one held note">
+ <ol className="ss-stack">
+ <li>Record yourself singing “Stay with me” for five seconds without backing. Hold “Stay” for two seconds.</li>
+ <li>Choose Lift (Pitch +2 st, Formants +1 st), then Apply shifts.</li>
+ <li>Pause and set Playback position to 0:01. Play Original, then return to 0:01 and play Processed. Listen for a higher vowel and check whether the final consonant lands on the same beat.</li>
+ </ol></Section>
  {guides.map((guide,index)=>index%2===0?<Section key={guide.id}>
  <Cards>{guides.slice(index,index+2).map(s=><section key={s.id} id={s.id} className="ss-stack">
  <h2>{s.title}</h2><p>{inline(s.body)}</p>
