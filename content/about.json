@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "Same note, different vowel color",
-          "body": "Try raising only the formants on a sustained “ah” sung on middle C. Shifting the vowel’s resonances can make it sound brighter without changing its pitch. You still hear middle C, and the separate backing track stays in its original key."
+          "body": "Sing a long “ah” on middle C. Under More options, set Pitch to 0 and Formants to +2, then select Apply shifts. Choose Original and press Play. Switch to Processed mid-syllable and listen for a brighter vowel on the same note. The backing track stays in its original key."
         }
       ]
     },
