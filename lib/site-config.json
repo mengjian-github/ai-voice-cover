@@ -968,6 +968,7 @@
   ],
   "footerNote": "AI Voice Cover is not affiliated with the music services mentioned here.",
   "attribution": false,
+  "contactEmail": "hello@aivoicecover.net",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
