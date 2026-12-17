@@ -34,5 +34,5 @@ export default function HomePage({config,content:c,route}:NativeRouteProps){
  <Faq items={s.steps!.map((i,n)=>({question:`${n+1}. ${i.title}`,answer:i.body}))}/>
  </section>)}</Cards></Section>:null)}
  {c.faq?.length?<Section id="faq" title={u.faq}><Faq items={c.faq}/></Section>:null}
- <Closing title={u.studio.editor} action={<a className="ss-primary" href="#studio">{u.returnTo}</a>}/></main><SiteFooter config={config}/></>
+ <div id="return-to-editor"><Closing title={u.studio.editor} action={<a className="ss-primary" href="#studio">{u.returnTo}</a>}/></div></main><SiteFooter config={config}/></>
 }
