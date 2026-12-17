@@ -8,7 +8,7 @@
     {
       "id": "method",
       "title": "From recording to mix",
-      "body": "Import a separate vocal track or sing into your microphone. Add an instrumental if you have one. The browser builds two mixes on the same timeline so you can switch between them on the same syllable.",
+      "body": "Import or record your singing alone. If the recording includes accompaniment, pitch and tone effects change it too. Add the accompaniment as a separate track to keep it unchanged. Switch between the original and edited mixes on the same syllable.",
       "items": [
         {
           "title": "What stays on your device",
