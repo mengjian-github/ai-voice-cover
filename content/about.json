@@ -2,13 +2,13 @@
   "title": "About AI Voice Cover",
   "description": "Who runs AI Voice Cover, what the singing editor does with your recordings, and why its voice effects do not replace the singer.",
   "h1": "About AI Voice Cover",
-  "heroText": "AI Voice Cover is a singing editor for people making covers and demos with their own or authorized performances.",
+  "heroText": "Use the [vocal editor](/) to adjust pitch and tone on your own vocals or recordings you have permission to edit. AI Voice Cover keeps the original singer’s voice rather than replacing it.",
   "ctas": [],
   "sections": [
     {
       "id": "method",
       "title": "From recording to mix",
-      "body": "Bring a separate vocal to the [vocal editor](/) or sing into your microphone. Add an instrumental if you have one. The browser builds two mixes on the same timeline so you can switch between them on the same syllable.",
+      "body": "Import a separate vocal track or sing into your microphone. Add an instrumental if you have one. The browser builds two mixes on the same timeline so you can switch between them on the same syllable.",
       "items": [
         {
           "title": "What stays on your device",
