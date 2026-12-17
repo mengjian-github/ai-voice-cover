@@ -1,4 +1,5 @@
 import {auth} from './google.mjs';
+import {pay} from './payments.mjs';
 const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 const fail=(status,error)=>reply({error},status);
 const hex=bytes=>Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
@@ -13,16 +14,9 @@ async function allowed(db,visitor,scope,seconds,max){
 export async function api(req,env){
  const {pathname:path,origin}=new URL(req.url),h=req.headers,db=env.DB;
  const visitor=h.get('x-shipsite-qa-visit')||h.get('CF-Connecting-IP')||'local';
- const go=location=>new Response(null,{status:302,headers:{Location:location,'Cache-Control':'no-store'}});
  if(['/api/auth/config','/api/auth/me','/api/auth/google/start','/api/auth/google/callback','/api/auth/logout'].includes(path))return auth(req,env);
- if(req.method==='GET')switch(path){
- case '/api/pay/status':return reply({keysBound:false,mode:env.SHIPSITE_ENVIRONMENT==='production'?'live':'test',project:env.SHIPSITE_PROJECT_ID,products:[]});
- case '/api/pay/checkout':case '/api/pay/portal':return h.get('Accept')?.includes('text/html')?go('/pricing/'):fail(503,'stripe_not_connected');
- case '/api/pay/return':return go('/pricing/?payment=unconfirmed');
- case '/api/pay/plan':return reply({tier:'free',limits:{enhanced_exports:0}});
- }
+ if(path.startsWith('/api/pay/'))return pay(req,env);
  if(req.method!=='POST')return fail(404,'not_found');
- if(path==='/api/pay/webhook')return fail(400,'invalid_signature');
  if(h.has('Origin')&&h.get('Origin')!==origin||h.get('sec-fetch-site')==='cross-site')return fail(403,'invalid_origin');
  if(!['/api/_site/contact','/api/_site/events'].includes(path))return fail(404,'not_found');
  const large=()=>fail(413,'payload_too_large');

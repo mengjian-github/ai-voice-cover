@@ -80,9 +80,10 @@ export async function auth(req, env) {
   if (!code || q.has('error')) return fail();
   try {
     const response = await fetch('https://oauth2.googleapis.com/token', {
-      method: 'POST', redirect: 'error',
+      method: 'POST', redirect: 'manual',
       body: new URLSearchParams({ client_id: client, client_secret: secret, code, redirect_uri: redirectUri, grant_type: 'authorization_code', code_verifier: flow.pkce_verifier }),
     });
+    if (response.status >= 300 && response.status < 400) return fail(); // never follow a redirect with credentials
     if (!response.ok) return fail();
     const { id_token: idToken } = await response.json();
     const { payload: p } = await jwtVerify(idToken, keys, {
