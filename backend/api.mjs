@@ -45,6 +45,7 @@ export async function api(req,env){
  if(!await allowed(db,visitor,'events',60,240))return fail(429,'rate_limited');
  const props=Object.create(null);
  for(const [key,v] of Object.entries(data.props||{})){
+ if(key==='entrance'&&name==='page_view'&&v===true)props.entrance=true;
  if(!/^(retry|probe|utm_source|utm_medium|utm_campaign|utm_content|tool|page|operation|capability|format|duration|stage|error|error_code|code|reason|action|where|moment|offer|plan|tier|product|variant|experiment|source|control|method|elapsed_ms|duration_ms|result|placement|target|kind|type|value|test)$/.test(key))continue;
  if(typeof v==='boolean'||typeof v==='number'||typeof v==='string'&&/^[\w .:/+-]{1,80}$/.test(v))props[key]=v;
  }
