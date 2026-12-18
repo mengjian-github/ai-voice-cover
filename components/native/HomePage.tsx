@@ -26,7 +26,12 @@ export default function HomePage({config,content:c,route}:NativeRouteProps){
  <li>Record yourself singing “Stay with me” for five seconds without backing. Hold “Stay” for two seconds.</li>
  <li>Choose Lift (Pitch +2 st, Formants +1 st), then Apply shifts.</li>
  <li>Pause and set Playback position to 0:01. Play Original, then return to 0:01 and play Processed. Listen for a higher vowel and check whether the final consonant lands on the same beat.</li>
- </ol></Section>
+ </ol>
+ <section className="ss-stack">
+ <h3>Does the note still fit the backing?</h3>
+ <p>Import your dry vocal and add the optional backing track. Apply Lift (+2 semitones), then compare the same phrase in Original and Processed with the backing unchanged.</p>
+ <p>Does the “t” in “Stay” land on the beat in both versions, but the held “ay” clash with the chord only after Lift? Set Pitch back to 0 and apply again to check whether the clash disappears.</p>
+ </section></Section>
  {practical.map(renderSection)}
  {guides.map((guide,index)=>index%2===0?<Section key={guide.id}>
  <Cards>{guides.slice(index,index+2).map(s=><section key={s.id} id={s.id} className="ss-stack">
