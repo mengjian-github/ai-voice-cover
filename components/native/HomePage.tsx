@@ -15,7 +15,7 @@ export default function HomePage({config,content:c,route}:NativeRouteProps){
  <tbody>{s.table.rows.map(({cells,sourceUrl},i)=><tr key={i}><th scope="row">{sourceUrl?<a href={sourceUrl}>{cells[0]}</a>:inline(cells[0])}</th>{cells.slice(1).map((text,j)=><td key={j}>{inline(text)}</td>)}</tr>)}</tbody></table></div>}
  {s.items&&<Faq items={s.items.map(i=>({question:i.title,answer:i.body}))}/>}</Section>;
  return <><SiteHeader config={config} currentPath={route.path}/><main id="main">
- <HeroTool title={c.h1} id="studio" intro={c.heroText}><Editor u={u.studio}/></HeroTool>
+ <HeroTool title={c.h1} id="studio" intro={c.heroText} lead={<a className="ss-primary" href="#editor">{u.editVocal}</a>}><Editor u={u.studio}/></HeroTool>
  <Section id={intro.id} title={intro.title}><p>{inline(intro.body)}</p></Section>
  <Section title="Compare one held note">
  <figure className="listen-check">
