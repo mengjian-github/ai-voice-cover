@@ -236,6 +236,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-16"
+    },
+    {
+      "path": "/formant-shifter/",
+      "contentKey": "formant-shifter",
+      "role": "tool_adjacent",
+      "title": "Formant Shifter: Change Tone, Keep Pitch | AI Voice Cover",
+      "description": "Change a vocal's vowel color, brighter or darker, without touching pitch or timing, then export the WAV locally. Includes an 'ah' test and what to listen for.",
+      "index": true,
+      "navLabel": "Formant shifter",
+      "lastModified": "2026-09-15",
+      "canonical": "/formant-shifter/"
     }
   ],
   "nav": [
@@ -246,6 +257,10 @@
     {
       "label": "Editor",
       "href": "/"
+    },
+    {
+      "label": "Formant shifter",
+      "href": "/formant-shifter/"
     }
   ],
   "navGroups": [],
@@ -933,6 +948,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Formant shifter",
+          "href": "/formant-shifter/"
         },
         {
           "label": "About",

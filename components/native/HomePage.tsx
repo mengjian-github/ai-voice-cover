@@ -25,6 +25,7 @@ export default function HomePage({config,content:c,route}:NativeRouteProps){
  <ol className="ss-stack">
  <li>Record yourself singing “Stay with me” for five seconds without backing. Hold “Stay” for two seconds.</li>
  <li>Choose Lift (Pitch +2 st, Formants +1 st), then Apply shifts.</li>
+      <li>For a vowel change only, hold Pitch at 0 st and shift Formants — the <a href="/formant-shifter/">formant shifter guide</a> walks through it.</li>
  <li>Pause and set Playback position to 0:01. Play Original, then return to 0:01 and play Processed. Listen for a higher vowel and check whether the final consonant lands on the same beat.</li>
  </ol>
  <section className="ss-stack">

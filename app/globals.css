@@ -57,7 +57,8 @@ a.ss-primary:hover{color:var(--on-accent)}.skip:not(:focus){position:absolute;le
 .document p{max-width:78ch;text-wrap:pretty}
 .document :is(h1,h2,h3){text-wrap:balance;margin-bottom:14px}
 .document :is(section,.indexed,.doc-links){margin-top:clamp(36px,5vw,72px)}
-.document aside,.rates a{margin-top:24px}
+.document aside,.rates a,.doc-more{margin-top:24px}
+.document .doc-more a{min-height:0}
 .document a:not(.ss-primary){text-decoration:underline;font-weight:650;display:inline-block;min-height:28px}
 .indexed,.doc-links{display:grid;gap:24px}
 .indexed section:first-child{margin-top:0}

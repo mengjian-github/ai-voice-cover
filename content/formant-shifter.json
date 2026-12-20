@@ -1,0 +1,63 @@
+{
+  "title": "Formant Shifter: Change Tone, Keep Pitch | AI Voice Cover",
+  "description": "Change a vocal's vowel color, brighter or darker, without touching pitch or timing, then export the WAV locally. Includes an 'ah' test and what to listen for.",
+  "h1": "Formant shifter: change the vowel tone, keep the pitch",
+  "heroText": "Formants are the resonances that give each vowel its color. Move them and the sung tone turns brighter or darker while the pitch, melody and timing stay exactly as you performed them. This is a voice effect on your own take, not a change of singer — the [vocal editor](/) on this page runs it on your device.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "setup",
+      "title": "Start from a dry vocal",
+      "body": "Record or import the take you have permission to edit, with the singing alone in the file. If you also have a backing track, add it as its own file. It stays out of the effect branch, so only its mix level ever changes — never its pitch or timing. That is what lets you judge the tone change against the accompaniment you will actually deliver."
+    },
+    {
+      "id": "test",
+      "title": "The quick 'ah' test",
+      "body": "One sustained open vowel is all you need to hear what the formant control does:",
+      "items": [
+        {
+          "title": "1. Pick the line",
+          "body": "Choose a line with a sustained open vowel like 'ah', where the vowel color is easiest to hear."
+        },
+        {
+          "title": "2. Hold pitch still",
+          "body": "Keep Pitch at 0 semitones so the notes you sang never move."
+        },
+        {
+          "title": "3. Move formants a little",
+          "body": "Shift Formants by a small amount first. Then the only audible change is the vowel color going brighter or darker."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Hear it against the original",
+      "body": "Switch between Original and Processed from the same timestamp. Both play on the shared playback clock, so you hear the tone change against the identical backing with the timing intact — not two passes you have to align by ear."
+    },
+    {
+      "id": "listen-for",
+      "title": "What to listen for after the vowel",
+      "body": "The vowel shows the effect fastest, but it is not where the mix is won or lost. After the 'ah', check the consonants, the breath, and the first word of the next phrase. If words smear, back the formant amount off and keep the new vowel color only where clarity survives."
+    },
+    {
+      "id": "export",
+      "title": "Take the result with you",
+      "body": "Set the mix levels, then export the WAV locally in the browser — no upload, and it works offline once the page has loaded. Reopen the exported file to confirm it plays in full, with the backing track's pitch and timing untouched."
+    },
+    {
+      "id": "run-it",
+      "title": "Run the test on your own take",
+      "body": "Load a take below, hold Pitch at 0, and move Formants on a sustained 'ah' to hear your vowel tone change without the notes moving."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a formant shift change the key of the song?",
+      "answer": "No. Formants are vowel resonances, not notes. With Pitch held at 0 semitones, the melody and the backing track's key stay exactly as performed."
+    },
+    {
+      "question": "Can I run it on a finished mix instead of a dry vocal?",
+      "answer": "The effect branch processes the singing track. Add the backing as its own file so it stays out of the effect; a full mix with singing and accompaniment in one file is not what this test is built for."
+    }
+  ]
+}
