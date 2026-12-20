@@ -26,7 +26,7 @@ export default function FormantShifterPage({config,content:c,route}:NativeRouteP
  </section>)}</Cards></Section>:null)}
  <Section id="how-it-works" title="How it works" lead="Three moves get the vowel change, the compare and the export.">
  <ol className="ss-stack">
- <li><strong>Choose recordings.</strong> Upload a dry vocal first, then an optional backing track. One drop accepts both files.</li>
+ <li><strong>Choose recordings.</strong> One drop accepts both files: the dry vocal and the optional backing.</li>
  <li><strong>Set Formants.</strong> Keep Pitch at 0 st, move Formants (−24 to +24 st), and press Apply shifts.</li>
  <li><strong>Compare at the same position.</strong> Pause, set Playback position, then play Original and Processed from that exact position.</li>
  <li><strong>Export.</strong> Press Export WAV to save a 16-bit WAV on this device.</li>

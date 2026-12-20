@@ -30,7 +30,7 @@ export default function HomePage({config,content:c,route}:NativeRouteProps){
  </ol>
  <section className="ss-stack">
  <h3>Does the note still fit the backing?</h3>
- <p>Import your dry vocal and add the optional backing track. Apply Lift (+2 semitones), then compare the same phrase in Original and Processed with the backing unchanged.</p>
+ <p>Apply Lift (+2 semitones), then compare the same phrase in Original and Processed with the backing unchanged.</p>
  <p>Does the “t” in “Stay” land on the beat in both versions, but the held “ay” clash with the chord only after Lift? Set Pitch back to 0 and apply again to check whether the clash disappears.</p>
  </section></Section>
  {practical.map(renderSection)}
