@@ -30,18 +30,21 @@ export function formBody(params) {
  * price, checkout session and webhook it touches; never a literal and never an
  * empty fallback.
  */
-export async function stripeRequest(env, path, params, { project, fetchImpl = fetch } = {}) {
+export async function stripeRequest(env, path, params, { project, fetchImpl = fetch, method = "POST" } = {}) {
   const key = env?.PAYMENT_TEST_SECRET_KEY || env?.PAYMENT_SECRET_KEY || "";
   if (!key) return { ok: false, error: "stripe_not_connected" };
   if (!project) return { ok: false, error: "stripe_site_not_found" };
-  const response = await fetchImpl(`${API}${path}`, {
-    method: "POST",
+  const url = method === "GET" && params && Object.keys(params).length
+    ? `${API}${path}?${formBody(params)}`
+    : `${API}${path}`;
+  const response = await fetchImpl(url, {
+    method,
     headers: {
       Authorization: `Bearer ${key}`,
-      "Content-Type": "application/x-www-form-urlencoded",
+      ...(method === "POST" ? { "Content-Type": "application/x-www-form-urlencoded" } : {}),
       "Stripe-Version": "2024-06-20",
     },
-    body: formBody(params),
+    ...(method === "POST" ? { body: formBody(params) } : {}),
   });
   const body = await response.json().catch(() => null);
   if (!response.ok) return { ok: false, error: body?.error?.code || body?.error?.type || `stripe_${response.status}`, status: response.status };
@@ -87,19 +90,70 @@ async function TIERS_LIST() {
   return TIERS;
 }
 
-/** Create a hosted checkout session tagged with this project and its tier. */
-export async function createCheckoutSession(env, { project, planId, tier, interval, amount, successUrl, cancelUrl, mode = "subscription", fetchImpl }) {
-  const price = await stripeRequest(env, "/checkout/sessions", {
+import { priceForPlan } from "./plan-contract.mjs";
+
+/**
+ * The page's intro (first-period) price, the platform's own way: a one-time
+ * coupon worth (amount − intro) applied at checkout through a promotion code
+ * restricted to a customer's first transaction, so a buyer who cancels cannot
+ * reclaim it. Created lazily and looked up by its metadata, so repeats are
+ * idempotent. Only a monthly plan with an intro gets it.
+ */
+export async function firstTimeIntroDiscount(env, { project, planId, amount, intro, fetchImpl } = {}) {
+  if (!(intro > 0 && intro < amount)) return { ok: true, params: {}, intro: false };
+  const off = Math.round((amount - intro) * 100);
+  const lookup = await stripeRequest(env, "/coupons", {
+    limit: 50,
+    "metadata[shipsite_intro_plan]": planId,
+    "metadata[shipsite_project_id]": project,
+  }, { project, fetchImpl, method: "GET" });
+  let code = lookup.ok ? (lookup.data?.data ?? []).find((c) => c.amount_off === off && c.currency === "usd") : null;
+  if (!code) {
+    const coupon = await stripeRequest(env, "/coupons", {
+      amount_off: off,
+      currency: "usd",
+      duration: "once",
+      name: "First-month intro",
+      metadata: {
+        ...projectMeta(project, planId.split("-")[0]),
+        shipsite_intro_plan: planId,
+      },
+    }, { project, fetchImpl });
+    if (!coupon.ok) return coupon;
+    const promo = await stripeRequest(env, "/promotion_codes", {
+      coupon: coupon.data.id,
+      restrictions: { first_time_transaction: true },
+      metadata: projectMeta(project, planId),
+    }, { project, fetchImpl });
+    if (!promo.ok) return promo;
+    code = promo.data;
+  }
+  return { ok: true, params: { "discounts[0][promotion_code]": code.id }, intro: true };
+}
+
+/** Create a hosted checkout session tagged with this project, its tier and its order. */
+export async function createCheckoutSession(env, { project, planId, tier, interval, amount, intro, successUrl, cancelUrl, orderId, mode = "subscription", fetchImpl }) {
+  const priced = priceForPlan(env, planId);
+  if (!priced.price) return { ok: false, error: priced.code };
+  const introDiscount = await firstTimeIntroDiscount(env, { project, planId, amount, intro, fetchImpl });
+  if (!introDiscount.ok) return introDiscount;
+  const meta = { ...projectMeta(project, tier), ...(orderId ? { shipsite_order_id: orderId } : {}) };
+  const params = {
     // One-time packs charge in `payment` mode; recurring plans in `subscription`.
     mode,
     "line_items[0][quantity]": 1,
-    "line_items[0][price]": priceForPlan(env, planId).price,
+    "line_items[0][price]": priced.price,
     success_url: successUrl,
     cancel_url: cancelUrl,
-    metadata: projectMeta(project, tier),
-    "subscription_data[metadata]": projectMeta(project, tier),
-    "allow_promotion_codes": true,
-  }, { project, fetchImpl });
-  if (!price.ok) return price;
-  return { ok: true, data: price.data, amountUsd: amount, interval };
+    metadata: meta,
+    "payment_intent_data[metadata]": meta,
+    "subscription_data[metadata]": meta,
+    ...(orderId ? { client_reference_id: orderId } : {}),
+    ...introDiscount.params,
+  };
+  // The buyer may still use an owner coupon of their own when no intro applies.
+  if (!introDiscount.intro) params["allow_promotion_codes"] = true;
+  const session = await stripeRequest(env, "/checkout/sessions", params, { project, fetchImpl });
+  if (!session.ok) return session;
+  return { ok: true, data: session.data, amountUsd: introDiscount.intro ? intro : amount, interval, intro: introDiscount.intro };
 }

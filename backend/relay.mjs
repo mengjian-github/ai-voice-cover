@@ -139,6 +139,48 @@ async function fulfill(event, env) {
     );
 }
 
+/**
+ * The atomic idempotent grant for one verified paid checkout, shared by the
+ * signed webhook/relay path and the server-side return path. It verifies the
+ * provider object against the durable order (project, currency, amount,
+ * client reference) and then flips the order to `paid` conditionally, so
+ * whichever path runs first grants and a replay grants once.
+ */
+export async function grantCheckout(order, obj, env, eventId = "") {
+  const db = env.DB;
+  const project = env?.SHIPSITE_PROJECT_ID;
+  const now = Math.floor(Date.now() / 1000);
+  const meta = obj.metadata ?? {};
+  if (meta.shipsite_project_id && meta.shipsite_project_id !== project)
+    return reply({ error: "project_mismatch" }, 403);
+  const currency = String(obj.currency ?? order.currency ?? "").toLowerCase();
+  if (currency !== String(order.currency).toLowerCase()) return reply({ error: "currency_mismatch" }, 403);
+  const amount = typeof obj.amount_total === "number" ? obj.amount_total : null;
+  if (amount !== null && amount !== order.amount_cents) return reply({ error: "amount_mismatch" }, 403);
+  if (typeof obj.client_reference_id === "string" && obj.client_reference_id !== order.id)
+    return reply({ error: "order_mismatch" }, 403);
+  if (obj.payment_status && obj.payment_status !== "paid") return reply({ ok: true, granted: false }, 200);
+  // Purchaser: the durable order already binds the buyer (user_id / customer).
+  const customer = typeof obj.customer === "string" ? obj.customer : order.customer_id;
+  const subscription = typeof obj.subscription === "string" ? obj.subscription : order.subscription_id;
+  const paymentIntent = typeof obj.payment_intent === "string" ? obj.payment_intent : order.payment_intent;
+  const periodEnd = now + (order.tier.endsWith("-year") ? 365 : 30) * 86400;
+  const paid = await db
+    .prepare(
+      "UPDATE orders SET status='paid',customer_id=COALESCE(?,customer_id),subscription_id=COALESCE(?,subscription_id),payment_intent=COALESCE(?,payment_intent),verified_at=?,last_event_at=?,event_ids=? WHERE id=? AND status!='paid' RETURNING id",
+    )
+    .bind(customer, subscription, paymentIntent, now, now, appendEvent(order.event_ids, eventId), order.id)
+    .first();
+  if (!paid) return reply({ ok: true, granted: false, already: true }, 200);
+  await db
+    .prepare(
+      "INSERT INTO plans(user_id,order_id,customer_id,subscription_id,tier,status,period_start,period_end,cancel_at_period_end,last_event_at,verified_at) VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET order_id=excluded.order_id,status='active',period_end=excluded.period_end,last_event_at=excluded.last_event_at,verified_at=excluded.verified_at",
+    )
+    .bind(order.user_id, order.id, customer || `cus_${order.id}`, subscription || `sub_${order.id}`, order.tier, "active", now, periodEnd, 0, now, now)
+    .run();
+  return reply({ ok: true, granted: true }, 200);
+}
+
 /** Every gate is checked before the first write; grants are conditional. */
 async function fulfillInTxn(event, env, project, type, obj, eventId, now) {
   const db = env.DB;
@@ -149,42 +191,18 @@ async function fulfillInTxn(event, env, project, type, obj, eventId, now) {
       .run();
 
   if (type === "checkout.session.completed") {
-    const order = await db.prepare("SELECT * FROM orders WHERE checkout_id=?").bind(obj.id).first();
+    const order = await db.prepare("SELECT * FROM orders WHERE checkout_id=?").bind(obj.id).first()
+      // Same session via the durable order reference, when checkout_id was not
+      // stamped (older pending orders): still verified by client_reference_id
+      // inside grantCheckout.
+      ?? (typeof obj.client_reference_id === "string"
+        ? await db.prepare("SELECT * FROM orders WHERE id=? AND status!='paid'").bind(obj.client_reference_id).first()
+        : null);
     // No durable order for this checkout: acknowledge without side effects.
     if (!order) return reply({ ok: true, granted: false }, 200);
     if (order.status === "paid") return reply({ ok: true, granted: false, already: true }, 200);
     if (alreadyProcessed(order.event_ids, eventId)) return reply({ ok: true, granted: false, replay: true }, 200);
-    const meta = obj.metadata ?? {};
-    if (obj.metadata?.shipsite_project_id && obj.metadata.shipsite_project_id !== project)
-    return reply({ error: "project_mismatch" }, 403);
-    const currency = String(obj.currency ?? order.currency ?? "").toLowerCase();
-    if (currency !== String(order.currency).toLowerCase()) return reply({ error: "currency_mismatch" }, 403);
-    const amount = typeof obj.amount_total === "number" ? obj.amount_total : null;
-    if (amount !== null && amount !== order.amount_cents) return reply({ error: "amount_mismatch" }, 403);
-    if (obj.payment_status && obj.payment_status !== "paid") return reply({ ok: true, granted: false }, 200);
-    // Purchaser: the durable order already binds the buyer (user_id / customer).
-    const customer = typeof obj.customer === "string" ? obj.customer : order.customer_id;
-    const subscription = typeof obj.subscription === "string" ? obj.subscription : order.subscription_id;
-    const sub = subscription
-      ? await db.prepare("SELECT * FROM subscriptions WHERE id=?").bind(subscription).first()
-      : null;
-    const periodEnd = sub?.current_period_end
-      ? sub.current_period_end
-      : now + (order.tier.endsWith("-year") ? 365 : 30) * 86400;
-    const paid = await db
-      .prepare(
-        "UPDATE orders SET status='paid',customer_id=COALESCE(?,customer_id),subscription_id=COALESCE(?,subscription_id),verified_at=?,last_event_at=?,event_ids=? WHERE id=? AND status!='paid' RETURNING id",
-      )
-      .bind(customer, subscription, now, now, appendEvent(order.event_ids, eventId), order.id)
-      .first();
-    if (!paid) return reply({ ok: true, granted: false, already: true }, 200);
-    await db
-      .prepare(
-        "INSERT INTO plans(user_id,order_id,customer_id,subscription_id,tier,status,period_start,period_end,cancel_at_period_end,last_event_at,verified_at) VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET order_id=excluded.order_id,status='active',period_end=excluded.period_end,last_event_at=excluded.last_event_at,verified_at=excluded.verified_at",
-      )
-      .bind(order.user_id, order.id, customer || `cus_${order.id}`, subscription || `sub_${order.id}`, order.tier, "active", now, periodEnd, 0, now, now)
-      .run();
-    return reply({ ok: true, granted: true }, 200);
+    return grantCheckout(order, obj, env, eventId);
   }
 
   if (type === "invoice.paid") {

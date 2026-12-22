@@ -857,9 +857,9 @@
       "Record or import a dry vocal, shift pitch and formants independently with timing intact, mix optional unshifted backing, switch between original and processed at the same playback position, and export a playable non-silent WAV locally."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -988,13 +988,6 @@
   "footerNote": "AI Voice Cover is not affiliated with the music services mentioned here.",
   "attribution": false,
   "contactEmail": "hello@aivoicecover.net",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-62CSG6G2DC",
     "clarity": "zu87zib9yl",
