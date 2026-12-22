@@ -130,13 +130,11 @@ async function fulfill(event, env) {
     if (seen) return reply({ ok: true, granted: false, replay: true }, 200);
   }
 
-  // Fulfillment itself is transactional (every check before its first write,
-  // the event recorded in the same transaction as the grant).
-  return db
-    .transaction(
-      () => fulfillInTxn(event, env, project, type, obj, eventId, now),
-      { idempotencyKey: eventId ? `pay:${eventId}` : undefined },
-    );
+  // Fulfillment: every check before its first write; the grant itself is the
+  // conditional UPDATE ... WHERE status!='paid' RETURNING below, so a replay
+  // (direct or relay) grants once even without an interactive transaction
+  // (D1 has none).
+  return fulfillInTxn(event, env, project, type, obj, eventId, now);
 }
 
 /** Every gate is checked before the first write; grants are conditional. */
@@ -165,11 +163,8 @@ async function fulfillInTxn(event, env, project, type, obj, eventId, now) {
     // Purchaser: the durable order already binds the buyer (user_id / customer).
     const customer = typeof obj.customer === "string" ? obj.customer : order.customer_id;
     const subscription = typeof obj.subscription === "string" ? obj.subscription : order.subscription_id;
-    const sub = subscription
-      ? await db.prepare("SELECT * FROM subscriptions WHERE id=?").bind(subscription).first()
-      : null;
-    const periodEnd = sub?.current_period_end
-      ? sub.current_period_end
+    const periodEnd = typeof obj.current_period_end === "number"
+      ? obj.current_period_end
       : now + (order.tier.endsWith("-year") ? 365 : 30) * 86400;
     const paid = await db
       .prepare(
@@ -270,7 +265,7 @@ async function handleSigned(rawBody, header, secret, env) {
     const src = event.data?.object ?? event.data ?? event;
     const project = typeof src.project === "string" ? src.project : typeof event.project === "string" ? event.project : null;
     const host = typeof src.host === "string" ? src.host : typeof event.host === "string" ? event.host : null;
-    const expectedProject = env.SHIPSITE_PROJECT_ID || "prj_8160eac3-d3d";
+    const expectedProject = env.SHIPSITE_PROJECT_ID;
     if (project === expectedProject && host === EXPECTED_HOST) {
       // Probe never mutates business data: answer only.
       return new Response(null, {

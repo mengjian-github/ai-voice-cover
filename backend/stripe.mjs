@@ -30,18 +30,18 @@ export function formBody(params) {
  * price, checkout session and webhook it touches; never a literal and never an
  * empty fallback.
  */
-export async function stripeRequest(env, path, params, { project, fetchImpl = fetch } = {}) {
+export async function stripeRequest(env, path, params, { project, method = "POST", fetchImpl = fetch } = {}) {
   const key = env?.PAYMENT_TEST_SECRET_KEY || env?.PAYMENT_SECRET_KEY || "";
   if (!key) return { ok: false, error: "stripe_not_connected" };
   if (!project) return { ok: false, error: "stripe_site_not_found" };
   const response = await fetchImpl(`${API}${path}`, {
-    method: "POST",
+    method,
     headers: {
       Authorization: `Bearer ${key}`,
-      "Content-Type": "application/x-www-form-urlencoded",
+      ...(method === "POST" ? { "Content-Type": "application/x-www-form-urlencoded" } : {}),
       "Stripe-Version": "2024-06-20",
     },
-    body: formBody(params),
+    ...(method === "POST" ? { body: formBody(params) } : {}),
   });
   const body = await response.json().catch(() => null);
   if (!response.ok) return { ok: false, error: body?.error?.code || body?.error?.type || `stripe_${response.status}`, status: response.status };
@@ -88,18 +88,28 @@ async function TIERS_LIST() {
 }
 
 /** Create a hosted checkout session tagged with this project and its tier. */
-export async function createCheckoutSession(env, { project, planId, tier, interval, amount, successUrl, cancelUrl, mode = "subscription", fetchImpl }) {
-  const price = await stripeRequest(env, "/checkout/sessions", {
-    // One-time packs charge in `payment` mode; recurring plans in `subscription`.
+export async function createCheckoutSession(env, { project, planId, tier, interval, amount, priceId, introCouponId, successUrl, cancelUrl, mode = "subscription", fetchImpl }) {
+  if (!priceId) return { ok: false, error: "missing_price" };
+  // One-time packs charge in `payment` mode; recurring plans in `subscription`.
+  const params = {
     mode,
     "line_items[0][quantity]": 1,
-    "line_items[0][price]": priceForPlan(env, planId).price,
+    "line_items[0][price]": priceId,
     success_url: successUrl,
     cancel_url: cancelUrl,
-    metadata: projectMeta(project, tier),
-    "subscription_data[metadata]": projectMeta(project, tier),
-    "allow_promotion_codes": true,
-  }, { project, fetchImpl });
-  if (!price.ok) return price;
-  return { ok: true, data: price.data, amountUsd: amount, interval };
+    // The project and the durable order ride on the session and, per mode, on
+    // the subscription or the PaymentIntent, so any later webhook can be
+    // matched back to this site's own order without trusting the redirect.
+    metadata: { ...projectMeta(project, tier), shipsite_plan_id: planId },
+  };
+  if (mode === "subscription") params["subscription_data[metadata]"] = { ...projectMeta(project, tier), shipsite_plan_id: planId };
+  else params["payment_intent_data[metadata]"] = { ...projectMeta(project, tier), shipsite_plan_id: planId };
+  // A tier's intro offer (Creator's $1.99 first month) is a first-time coupon
+  // applied at checkout, made on the platform with
+  // restrictions.first_time_transaction so a cancelled buyer cannot reuse it.
+  if (introCouponId) params["discounts[0][coupon]"] = introCouponId;
+  else params["allow_promotion_codes"] = true;
+  const created = await stripeRequest(env, "/checkout/sessions", params, { project, fetchImpl });
+  if (!created.ok) return created;
+  return { ok: true, data: created.data, amountUsd: amount, interval };
 }

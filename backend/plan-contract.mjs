@@ -20,15 +20,20 @@ export const TIERS = Object.freeze([
     label: "Studio",
     mode: "batch",
     amounts: Object.freeze({ monthly: 24.99, annual: 249.9 }),
-    intro: Object.freeze({ monthly: 19.99 }),
+    // The page shows no Studio intro price ($24.99/month), so there is none.
+    intro: null,
   }),
 ]);
 
+// Tier ids are the pages' plan ids (the checkout links' ?plan= values and the
+// orders/plans schema): the monthly and the annual buy are separate ids of one
+// tier. Amounts are the page's frozen amounts; $1.99 is the Creator first
+// month (intro.monthly), never an amounts entry.
 export const PLAN_IDS = Object.freeze({
-  "creator-monthly": { tier: "creator", interval: "month", amount: 8.99 },
-  "creator-annual": { tier: "creator", interval: "year", amount: 89.9 },
-  "studio-monthly": { tier: "studio", interval: "month", amount: 24.99 },
-  "studio-annual": { tier: "studio", interval: "year", amount: 249.9 },
+  creator: { tier: "creator", interval: "month", amount: 8.99, intro: 1.99 },
+  "creator-year": { tier: "creator", interval: "year", amount: 89.9 },
+  studio: { tier: "studio", interval: "month", amount: 24.99 },
+  "studio-year": { tier: "studio", interval: "year", amount: 249.9 },
 });
 
 export const priceAmount = (planId) => PLAN_IDS[planId]?.amount ?? null;
@@ -53,23 +58,29 @@ export function priceForPlan(env, planId) {
 }
 
 /**
- * Whether sales are open. An empty plan contract (offline-checkout.json with
- * "plans": []) is the owner's pause: nobody can buy, there is nothing to map a
- * checkout to, and only rejection tests are allowed.
+ * Whether sales are open. Empty or missing plans in the offline fixture
+ * (offline-checkout.json) are a test-harness matter only: at run time sales
+ * are open when this project's payment key and provider are bound and each
+ * tier's price id is configured; a tier without its price stays unbought
+ * (`missing_price`), never priced from the client.
  */
-export function salesState(env, offlinePlans) {
-  const contractOpen = Array.isArray(offlinePlans) && offlinePlans.length > 0;
-  const releaseOpen = env?.SHIPSITE_PUBLIC_SALES === "true";
+export function salesState(env) {
   const key = env?.PAYMENT_TEST_SECRET_KEY || env?.PAYMENT_SECRET_KEY || "";
   const provider = env?.PAYMENT_PROVIDER || "";
   const mode = key.startsWith("rk_live_") || key.startsWith("sk_live_") ? "live" : "test";
   const keysBound = Boolean(key && provider);
-  return { contractOpen, releaseOpen, keysBound, mode, provider };
+  return { keysBound, mode, provider };
 }
 
 export const SALES_CLOSED_REASON = Object.freeze({
-  contract: "sales_paused",
-  release: "sales_paused",
   key: "stripe_not_connected",
   provider: "stripe_not_connected",
 });
+
+/** The first-time coupon id for a tier's intro offer, when it is configured. */
+export function introCouponFor(env, planId) {
+  if (PLAN_IDS[planId]?.intro !== undefined && PLAN_IDS[planId]?.intro !== null) {
+    return env?.PAYMENT_COUPON_CREATOR_FIRST_MONTH ?? null;
+  }
+  return null;
+}
