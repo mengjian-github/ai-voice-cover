@@ -7,13 +7,20 @@ import Editor from './Editor';
 
 /** The standalone guide: intro, the four steps as one ordered walkthrough, then its questions and fixes. */
 function GuideSection({section}:{section:PageSection}){
+ const items=section.items||[];
+ const steps=items.filter(i=>/^Step \d/.test(i.title));
+ const rest=items.filter(i=>!/^Step \d/.test(i.title));
  return <Section id={section.id} title={section.title}>
  {section.body&&<p>{inline(section.body)}</p>}
- <ol className="ss-stack">
- {section.steps?.map(step=><li key={step.title}><h3>{step.title}</h3><p>{inline(step.body)}</p></li>)}
+ <ol className="ss-steps">
+ {steps.map(step=><li key={step.title}><h3>{step.title}</h3><p>{inline(step.body)}</p></li>)}
  </ol>
+ <Faq items={rest.map(i=>({question:i.title,answer:i.body}))}/>
  </Section>;
 }
+
+/** Split a body into its sentences for a scannable list; copy stays whole. */
+const sentences=(t:string)=>t.split(/(?<=[.!?])\s+/).filter(Boolean);
 
 export default function HomePage({config,content:c,route}:NativeRouteProps){
  const u=uiStringsFor(config.language);
@@ -40,6 +47,11 @@ export default function HomePage({config,content:c,route}:NativeRouteProps){
       <li>For a vowel change only, hold Pitch at 0 st and shift Formants — the <a href="/formant-shifter/">formant shifter guide</a> walks through it.</li>
  <li>Pause and set Playback position to 0:01. Play Original, then return to 0:01 and play Processed. Listen for a higher vowel and check whether the final consonant lands on the same beat.</li>
  </ol>
+ <figure className="ss-ab-check">
+ <div className="ss-ab-row"><b>Original</b><span className="ss-ab-bar"><i className="ss-ab-beat" style={{left:'18%'}}/><i className="ss-ab-head" style={{left:'46%'}}/></span></div>
+ <div className="ss-ab-row"><b>Processed</b><span className="ss-ab-bar"><i className="ss-ab-beat" style={{left:'18%'}}/><i className="ss-ab-head ss-ab-diff" style={{left:'46%'}}/></span></div>
+ <figcaption>The same playhead at 0:01 on both takes: the “t” of “Stay” keeps its beat, the raised vowel is the only place the two differ.</figcaption>
+ </figure>
  <section className="ss-stack">
  <h3>Does the note still fit the backing?</h3>
  <p>Apply Lift (+2 semitones), then compare the same phrase in Original and Processed with the backing unchanged.</p>
@@ -49,7 +61,7 @@ export default function HomePage({config,content:c,route}:NativeRouteProps){
  <GuideSection section={section('own-voice-guide')}/>
  {guides.map((guide,index)=>index%2===0?<Section key={guide.id}>
  <Cards>{guides.slice(index,index+2).map(s=><section key={s.id} id={s.id} className="ss-stack">
- <h2>{s.title}</h2><p>{inline(s.body)}</p>
+ <h2>{s.title}</h2>{s.id==='shape-the-vocal'?<ul className="ss-scan">{sentences(s.body).map(x=><li key={x.slice(0,20)}>{inline(x)}</li>)}</ul>:<p>{inline(s.body)}</p>}
  <Faq items={s.steps!.map((i,n)=>({question:`${n+1}. ${i.title}`,answer:i.body}))}/>
  </section>)}</Cards></Section>:null)}
  {c.faq?.length?<Section id="faq" title={u.faq}><Faq items={c.faq}/></Section>:null}
