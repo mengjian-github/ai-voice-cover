@@ -1,3 +1,4 @@
+import type {ReactNode} from 'react';
 import {Cards,inline,HeroTool,Section,Faq,Closing} from '../Layout';
 import type {PageSection} from '@/lib/content';
 import {SiteHeader,SiteFooter} from '../site/SiteChrome';
@@ -11,9 +12,9 @@ function GuideSection({section}:{section:PageSection}){
  const steps=items.filter(i=>/^Step \d/.test(i.title));
  const rest=items.filter(i=>!/^Step \d/.test(i.title));
  return <Section id={section.id} title={section.title}>
- {section.body&&<p>{inline(section.body)}</p>}
+ {section.body&&<p>{rich(section.body)}</p>}
  <ol className="ss-steps">
- {steps.map(step=><li key={step.title}><h3>{step.title}</h3><p>{inline(step.body)}</p></li>)}
+ {steps.map(step=><li key={step.title}><h3>{step.title}</h3><p>{rich(step.body)}</p></li>)}
  </ol>
  <Faq items={rest.map(i=>({question:i.title,answer:i.body}))}/>
  </Section>;
@@ -22,20 +23,34 @@ function GuideSection({section}:{section:PageSection}){
 /** Split a body into its sentences for a scannable list; copy stays whole. */
 const sentences=(t:string)=>t.split(/(?<=[.!?])\s+/).filter(Boolean);
 
+/** Copy as written: markdown links live via the kit's inline(); `**bold**` runs as <strong> (the kit's inline() reads links only). */
+const BOLD=/\*\*([^*\n]+)\*\*/g;
+function rich(node:ReactNode):ReactNode{
+ if(typeof node!=="string"||!node.includes("**"))return inline(node);
+ const parts:ReactNode[]=[];let last=0;
+ for(const m of node.matchAll(BOLD)){
+  if(m.index>last)parts.push(inline(node.slice(last,m.index)));
+  parts.push(<strong key={m.index}>{inline(m[1])}</strong>);
+  last=m.index+m[0].length;
+ }
+ if(last<node.length)parts.push(inline(node.slice(last)));
+ return parts;
+}
+
 export default function HomePage({config,content:c,route}:NativeRouteProps){
  const u=uiStringsFor(config.language);
  const section=(id:string)=>c.sections.find(s=>s.id===id)!;
  const intro=section('own-voice');
  const practical=['recording','permissions','workflow-fit','site-owner'].map(section);
  const guides=['prepare-tracks','shape-the-vocal','mix-levels','listen-and-export'].map(section);
- const renderSection=(s:typeof intro)=><Section key={s.id} id={s.id} title={s.title}><p>{inline(s.body)}</p>
+ const renderSection=(s:typeof intro)=><Section key={s.id} id={s.id} title={s.title}><p>{rich(s.body)}</p>
  {s.table&&<div className="ss-scroll"><table className="compare"><caption>{s.table.caption}{s.table.lastCheckedAt&&<> <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time></>}</caption>
  <thead><tr>{s.table.columns.map(col=><th key={col} scope="col">{col}</th>)}</tr></thead>
- <tbody>{s.table.rows.map(({cells,sourceUrl},i)=><tr key={i}><th scope="row">{sourceUrl?<a href={sourceUrl}>{cells[0]}</a>:inline(cells[0])}</th>{cells.slice(1).map((text,j)=><td key={j}>{inline(text)}</td>)}</tr>)}</tbody></table></div>}
+ <tbody>{s.table.rows.map(({cells,sourceUrl},i)=><tr key={i}><th scope="row">{sourceUrl?<a href={sourceUrl}>{cells[0]}</a>:rich(cells[0])}</th>{cells.slice(1).map((text,j)=><td key={j}>{rich(text)}</td>)}</tr>)}</tbody></table></div>}
  {s.items&&<Faq items={s.items.map(i=>({question:i.title,answer:i.body}))}/>}</Section>;
  return <><SiteHeader config={config} currentPath={route.path}/><main id="main">
  <HeroTool title={c.h1} id="studio" intro={c.heroText} lead={<a className="ss-primary" href="#editor">{u.editVocal}</a>}><Editor u={u.studio}/></HeroTool>
- <Section id={intro.id} title={intro.title}><p>{inline(intro.body)}</p></Section>
+ <Section id={intro.id} title={intro.title}><p>{rich(intro.body)}</p></Section>
  <Section title="Compare one held note">
  <figure className="listen-check">
  <img src="/images/closed-listen.png" width="1200" height="560" loading="lazy" decoding="async" alt="Original and processed waveforms share one playhead at 0:01, with checks for vowel tone, timing, low-volume clarity and full-mix balance."/>
@@ -61,7 +76,7 @@ export default function HomePage({config,content:c,route}:NativeRouteProps){
  <GuideSection section={section('own-voice-guide')}/>
  {guides.map((guide,index)=>index%2===0?<Section key={guide.id}>
  <Cards>{guides.slice(index,index+2).map(s=><section key={s.id} id={s.id} className="ss-stack">
- <h2>{s.title}</h2>{s.id==='shape-the-vocal'?<ul className="ss-scan">{sentences(s.body).map(x=><li key={x.slice(0,20)}>{inline(x)}</li>)}</ul>:<p>{inline(s.body)}</p>}
+ <h2>{s.title}</h2>{s.id==='shape-the-vocal'?<ul className="ss-scan">{sentences(s.body).map(x=><li key={x.slice(0,20)}>{rich(x)}</li>)}</ul>:<p>{rich(s.body)}</p>}
  <Faq items={s.steps!.map((i,n)=>({question:`${n+1}. ${i.title}`,answer:i.body}))}/>
  </section>)}</Cards></Section>:null)}
  {c.faq?.length?<Section id="faq" title={u.faq}><Faq items={c.faq}/></Section>:null}
