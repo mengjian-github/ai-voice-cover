@@ -12,7 +12,39 @@ import { shareCard } from "../lib/share-card";
 import { nativeRoutes } from "./native/registry";
 
 // One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+// One recovery reload when a hashed chunk from the page's deploy is gone.
+// The next deploy keeps those files; this covers the open tab. Capture
+// listeners run before the page's handlers: interaction is recorded before
+// any handler sees it, so a reload is offered only while the visitor has
+// not yet worked with the tool (files, edits and results stay untouched).
+// After that, both error paths show a visible error in the affected tool
+// and a retry that runs in place instead of reloading.
+const CHUNK_RELOAD_SCRIPT = `<script>(function(){try{var st=null;try{st={chunk:location.pathname,done:"shipsite-chunk-done:"+location.pathname,engaged:"shipsite-chunk-engaged",retried:"shipsite-chunk-retried:"+location.pathname}}catch(e){}function read(k){try{return st?sessionStorage.getItem(k):null}catch(e){return null}}function write(k,v){try{if(st)sessionStorage.setItem(k,v)}catch(e){}}
+var K="shipsite-chunk-reload:"+location.pathname,done="shipsite-chunk-done:"+location.pathname;
+var engaged=false,reloaded=read(K)==="1";
+try{engaged=sessionStorage.getItem("shipsite-chunk-engaged")==="1"}catch(e){}
+function mark(){if(engaged)return;engaged=true;try{sessionStorage.setItem("shipsite-chunk-engaged","1")}catch(e){}}
+function tool(el){while(el&&el.nodeType===1){if(el.matches("[data-capability],[data-operation],.ss-tool"))return el;if(el.id==="editor")return el;el=el.parentNode}return null}
+function inTool(el){return !!tool(el)}
+var INTERACT="click pointerdown mousedown keydown touchstart";
+["input","change","paste","drop"].forEach(function(type){addEventListener(type,function(e){var t=e.target;if(t&&t.nodeType===1&&(t.matches("[data-tool-input],[data-tool-primary],input,select,textarea")||inTool(t)))mark()},true)});
+addEventListener(INTERACT,function(e){var t=e.target;if(t&&t.nodeType===1&&inTool(t))mark()},true);
+function fail(){try{if(read(done))return;write(done,"1")}catch(e){return}
+var host=null;
+try{host=document.querySelector("#editor [data-tool-primary]")||document.querySelector("#editor .ss-primary")||document.querySelector(".ss-primary")||document.querySelector("[data-tool-primary]")||null}catch(e){}
+if(!host)return;
+var scope=host.closest(".ss-tool")||document.querySelector(".ss-tool")||host;
+var wrap=document.createElement("div");
+wrap.className="shipsite-chunk-error";wrap.setAttribute("role","alert");wrap.setAttribute("data-shipsite-chunk-error","");
+var msg=document.createElement("p");msg.className="shipsite-chunk-error-text";
+msg.textContent="This tool could not finish loading the page update. Your files, settings and results are still here.";
+var retry=document.createElement("button");retry.type="button";retry.className="ss-primary shipsite-chunk-retry";
+retry.setAttribute("data-shipsite-chunk-retry","");retry.textContent="Retry";
+retry.addEventListener("click",function(ev){ev.preventDefault();mark();var k="shipsite-chunk-retried:"+location.pathname;var first=false;try{first=read(k)!=="1";write(k,"1")}catch(e){first=true}if(first){try{write(K,"1")}catch(e){}location.reload()}else{retry.disabled=true;retry.textContent="Reload the page to retry"}});
+wrap.appendChild(msg);wrap.appendChild(retry);var anchor=(scope&&scope.lastElementChild)||host.parentNode;anchor.parentNode.insertBefore(wrap,anchor.nextSibling)}
+addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")<0)return;if(!engaged&&!reloaded){reloaded=true;try{write(K,"1")}catch(err){}location.reload();return}fail()},true);
+addEventListener("unhandledrejection",function(e){var r=e.reason;if(!(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r)))))return;if(!engaged&&!reloaded){reloaded=true;try{write(K,"1")}catch(err){}location.reload();return}fail()});
+}catch(e){}})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -378,6 +410,11 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   return (
     <html lang={pageLanguage}>
       <head>
+        {/* The recovery script carries the error banner's stylesheet ahead of
+            the page's own stylesheets, so the banner is visible even when the
+            stylesheet that would have loaded with the failed chunk never
+            arrives, and then the script itself, both emitted raw here. */}
+        <link rel="stylesheet" href="/shipsite-chunk-error.css" precedence="high" />
         <script dangerouslySetInnerHTML={{ __html: CHUNK_RELOAD_SCRIPT }} />
         {/* charset, viewport, title and description come from Next metadata
             (generateMetadata, same fallback chain as pageTitle/pageDescription);

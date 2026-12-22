@@ -1,0 +1,25 @@
+/* The chunk-recovery error banner this stylesheet styles is shown by the
+   inline recovery script in components/PageRenderer.tsx when a /_next/static/
+   chunk fails to load. It lives here, before the page's own stylesheets, so
+   the banner is visible even when the stylesheet that would have loaded with
+   the failed chunk never arrives. */
+.shipsite-chunk-error {
+  display: block;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 2px solid var(--bad-line, #c2410c);
+  border-radius: 14px;
+  background: var(--bad-soft, #fff7ed);
+  color: var(--bad-ink, #7c2d12);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.shipsite-chunk-error-text {
+  margin: 0 0 10px;
+  max-width: none;
+  font-size: 16px;
+  color: inherit;
+}
+.shipsite-chunk-retry {
+  display: inline-flex;
+}
