@@ -1,75 +1,167 @@
-// The frozen pricing contract (.shipsite/plan/pricing.md) and its plan-state
-// gate, shared by the Worker's payment routes and the offline checkout harness
-// (.cache/offline-checkout.test.mjs). No file under .shipsite/ is read at run
-// time: the contract is duplicated here from the plan and asserted against it
-// by the harness.
+// The site's approved plan contract: one source for every tier, amount and
+// price id the Worker and the pricing page use.
 //
-// Tier ids and USD amounts/intervals are the PRD's frozen amounts. $1.99 is a
-// promotion: it lives in `intro` and never in `amounts` (pricing.md).
+// The amounts are exactly what the owner's pricing page shows ($8.99/mo,
+// $89.90/yr, $24.99/mo, $249.90/yr, Creator's $1.99 first month, Free $0).
+// Nothing here reprices anything; a price id is always read from the
+// environment (never a literal, never a fallback).
 
-export const TIERS = Object.freeze([
-  Object.freeze({
+/** Every tier the pages show. */
+export const TIERS = [
+  {
     id: "creator",
-    label: "Creator",
-    mode: "single",
-    amounts: Object.freeze({ monthly: 8.99, annual: 89.9 }),
-    intro: Object.freeze({ monthly: 1.99 }),
-  }),
-  Object.freeze({
+    name: "Creator",
+    amounts: { month: 8.99, year: 89.9 },
+    intro: { monthly: 1.99 },
+    limits: {
+      enhanced_exports_per_month: 30,
+      metered_units_per_month: 30,
+      saved_projects: 10,
+      basic_export_unlimited: true,
+    },
+  },
+  {
     id: "studio",
-    label: "Studio",
-    mode: "batch",
-    amounts: Object.freeze({ monthly: 24.99, annual: 249.9 }),
-    intro: Object.freeze({ monthly: 19.99 }),
-  }),
-]);
+    name: "Studio",
+    amounts: { month: 24.99, year: 249.9 },
+    intro: {},
+    limits: {
+      enhanced_exports_per_month: 120,
+      metered_units_per_month: 120,
+      saved_projects: 40,
+      batch_exports: 8,
+      basic_export_unlimited: true,
+    },
+  },
+];
 
-export const PLAN_IDS = Object.freeze({
-  "creator-monthly": { tier: "creator", interval: "month", amount: 8.99 },
-  "creator-annual": { tier: "creator", interval: "year", amount: 89.9 },
-  "studio-monthly": { tier: "studio", interval: "month", amount: 24.99 },
-  "studio-annual": { tier: "studio", interval: "year", amount: 249.9 },
-});
+/** The plan ids the pages link to (the checkout link's ?plan= value). */
+export const PLAN_IDS = {
+  "creator-monthly": { tier: "creator", interval: "month" },
+  "creator-annual": { tier: "creator", interval: "year" },
+  "studio-monthly": { tier: "studio", interval: "month" },
+  "studio-annual": { tier: "studio", interval: "year" },
+};
 
-export const priceAmount = (planId) => PLAN_IDS[planId]?.amount ?? null;
+/** The plan ids with no charge: the free tier. */
+export const FREE_PLAN_IDS = new Set(["free"]);
 
-// The exact price ids checkout charges with, and the tier each one grants.
-// null until PAYMENT_TEST_SECRET_KEY (preview) / PAYMENT_SECRET_KEY
-// (production) is on the Worker: a tier with no price cannot be bought, and
-// the Worker answers checkout with `missing_price` rather than guessing.
-export function configuredPrices(env) {
-  return {
-    creator: { monthly: env?.PAYMENT_PRICE_CREATOR_MONTHLY ?? null, annual: env?.PAYMENT_PRICE_CREATOR_ANNUAL ?? null },
-    studio: { monthly: env?.PAYMENT_PRICE_STUDIO_MONTHLY ?? null, annual: env?.PAYMENT_PRICE_STUDIO_ANNUAL ?? null },
-  };
+/** The amount (USD) a plan id charges; null when it is not a paid plan. */
+export function priceAmount(planId) {
+  const plan = PLAN_IDS[planId];
+  if (!plan) return null;
+  const tier = TIERS.find((t) => t.id === plan.tier);
+  if (!tier) return null;
+  const amount = tier.amounts[plan.interval];
+  return typeof amount === "number" ? amount : null;
 }
 
-export function priceForPlan(env, planId) {
+/** The intro (first-period) amount for a paid plan id; null when there is none. */
+export function introAmount(planId) {
   const plan = PLAN_IDS[planId];
-  if (!plan) return { code: "unknown_plan" };
-  const price = configuredPrices(env)[plan.tier]?.[plan.interval === "year" ? "annual" : "monthly"];
-  if (!price) return { code: "missing_price", plan };
-  return { price, plan };
+  if (!plan || plan.interval !== "month") return null;
+  const tier = TIERS.find((t) => t.id === plan.tier);
+  const intro = tier?.intro?.monthly;
+  return typeof intro === "number" ? intro : null;
+}
+
+/** How a plan id is billed: subscription for recurring, payment for one-time. */
+export function planMode(planId) {
+  return FREE_PLAN_IDS.has(planId) ? "payment" : "subscription";
+}
+
+/** Which env var holds each tier's price id (monthly and annual). */
+const PRICE_VARS = {
+  creator: { month: "PAYMENT_PRICE_CREATOR_MONTHLY", year: "PAYMENT_PRICE_CREATOR_ANNUAL" },
+  studio: { month: "PAYMENT_PRICE_STUDIO_MONTHLY", year: "PAYMENT_PRICE_STUDIO_ANNUAL" },
+};
+
+/** Every price id the Worker reads, by tier. */
+export function configuredPrices(env) {
+  const out = {};
+  for (const tier of TIERS) {
+    const vars = PRICE_VARS[tier.id] ?? { month: "", year: "" };
+    out[tier.id] = {
+      monthly: env?.[vars.month] || "",
+      annual: env?.[vars.year] || "",
+    };
+  }
+  return out;
 }
 
 /**
- * Whether sales are open. An empty plan contract (offline-checkout.json with
- * "plans": []) is the owner's pause: nobody can buy, there is nothing to map a
- * checkout to, and only rejection tests are allowed.
+ * Map a plan id to its price id. Rejects (never guesses): unknown_plan,
+ * missing_price, wrong_interval.
  */
-export function salesState(env, offlinePlans) {
-  const contractOpen = Array.isArray(offlinePlans) && offlinePlans.length > 0;
-  const releaseOpen = env?.SHIPSITE_PUBLIC_SALES === "true";
-  const key = env?.PAYMENT_TEST_SECRET_KEY || env?.PAYMENT_SECRET_KEY || "";
-  const provider = env?.PAYMENT_PROVIDER || "";
-  const mode = key.startsWith("rk_live_") || key.startsWith("sk_live_") ? "live" : "test";
-  const keysBound = Boolean(key && provider);
-  return { contractOpen, releaseOpen, keysBound, mode, provider };
+export function priceForPlan(env, planId) {
+  const plan = PLAN_IDS[planId];
+  if (!plan) return { ok: false, code: "unknown_plan", error: "unknown_plan" };
+  const tier = TIERS.find((t) => t.id === plan.tier);
+  if (!tier) return { ok: false, code: "unknown_plan", error: "unknown_plan" };
+  if (!["month", "year"].includes(plan.interval))
+    return { ok: false, code: "wrong_interval", error: "wrong_interval" };
+  const prices = configuredPrices(env)[tier.id] ?? {};
+  const price = plan.interval === "month" ? prices.monthly : prices.annual;
+  if (!price) return { ok: false, code: "missing_price", error: "missing_price" };
+  return { ok: true, price, plan, tier, amount: priceAmount(planId) };
 }
 
-export const SALES_CLOSED_REASON = Object.freeze({
-  contract: "sales_paused",
-  release: "sales_paused",
-  key: "stripe_not_connected",
-  provider: "stripe_not_connected",
-});
+/**
+ * Is the site selling right now?
+ *
+ * - `releaseOpen` — the site's own release flag (SHIPSITE_PUBLIC_SALES).
+ * - `publicSalesAllowed` — the owner's release authority, as the platform's
+ *   own rules read it (the root `publicSalesAllowed` key, or the nested
+ *   `releaseAuthority.public_sales`). Missing means "not paused".
+ * - `keysBound` / `mode` — the key checkout would charge with.
+ */
+export function salesState(env, approvedPlans = []) {
+  const key = env?.PAYMENT_SECRET_KEY || env?.PAYMENT_TEST_SECRET_KEY || "";
+  const keysBound = Boolean(key);
+  const mode = key.startsWith("sk_live_") || key.startsWith("rk_live_") ? "live" : "test";
+  const approved = Array.isArray(approvedPlans) ? approvedPlans : [];
+  const hasApprovedPlans = approved.length > 0;
+  const releaseOpen = env?.SHIPSITE_PUBLIC_SALES === "true" && hasApprovedPlans;
+  const root = typeof env?.publicSalesAllowed === "boolean" ? env.publicSalesAllowed : undefined;
+  const nested =
+    typeof env?.releaseAuthority?.public_sales === "boolean"
+      ? env.releaseAuthority.public_sales
+      : undefined;
+  const publicSalesAllowed = nested ?? root ?? true;
+  return {
+    keysBound,
+    mode,
+    project: env?.SHIPSITE_PROJECT_ID || "",
+    products: Object.fromEntries(
+      TIERS.map((t) => {
+        const p = configuredPrices(env)[t.id] ?? {};
+        return [t.id, { monthly: p.monthly || "", annual: p.annual || "" }];
+      }),
+    ),
+    releaseOpen,
+    publicSalesAllowed,
+    approvedPlans: approved,
+    canSell: releaseOpen && publicSalesAllowed && keysBound,
+  };
+}
+
+/** The env var names this Worker reads for its payment and sign-in keys. */
+export const PAYMENT_ENV_NAMES = [
+  "PAYMENT_PROVIDER",
+  "PAYMENT_SECRET_KEY",
+  "PAYMENT_TEST_SECRET_KEY",
+  "PAYMENT_PRICE_CREATOR_MONTHLY",
+  "PAYMENT_PRICE_CREATOR_ANNUAL",
+  "PAYMENT_PRICE_STUDIO_MONTHLY",
+  "PAYMENT_PRICE_STUDIO_ANNUAL",
+  "PAYMENT_PAYPAL_CLIENT_ID",
+  "PAYMENT_PAYPAL_CLIENT_SECRET",
+  "PAYMENT_WEBHOOK_SECRET",
+  "STRIPE_WEBHOOK_SECRET",
+  "OWNER_RELAY_SECRET",
+  "SHIPSITE_PUBLIC_SALES",
+  "SHIPSITE_PROJECT_ID",
+  "GOOGLE_CLIENT_ID",
+  "GOOGLE_CLIENT_SECRET",
+  "GOOGLE_REDIRECT_URI",
+];

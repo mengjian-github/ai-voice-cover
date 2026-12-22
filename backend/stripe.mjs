@@ -89,11 +89,20 @@ async function TIERS_LIST() {
 
 /** Create a hosted checkout session tagged with this project and its tier. */
 export async function createCheckoutSession(env, { project, planId, tier, interval, amount, successUrl, cancelUrl, mode = "subscription", fetchImpl }) {
+  // Map the plan through the contract first: an unknown plan, a wrong
+  // interval or a tier with no configured price can never reach the provider.
+  const { priceForPlan, planMode } = await import("./plan-contract.mjs");
+  const mapped = priceForPlan(env, planId);
+  if (!mapped || !mapped.price) return { ok: false, error: mapped?.code || "missing_price" };
+  // One-time packs charge in `payment` mode; recurring plans in `subscription`.
+  // A wrong mode for a recurring plan is rejected, never reinterpreted.
+  const contractMode = planMode(planId);
+  if (mode !== contractMode) return { ok: false, error: mode === "payment" ? "wrong_interval" : "subscription_for_one_time" };
   const price = await stripeRequest(env, "/checkout/sessions", {
     // One-time packs charge in `payment` mode; recurring plans in `subscription`.
     mode,
     "line_items[0][quantity]": 1,
-    "line_items[0][price]": priceForPlan(env, planId).price,
+    "line_items[0][price]": price.id,
     success_url: successUrl,
     cancel_url: cancelUrl,
     metadata: projectMeta(project, tier),
@@ -101,5 +110,8 @@ export async function createCheckoutSession(env, { project, planId, tier, interv
     "allow_promotion_codes": true,
   }, { project, fetchImpl });
   if (!price.ok) return price;
-  return { ok: true, data: price.data, amountUsd: amount, interval };
+  // The approved amount and currency must equal the page's price before any
+  // redirect: a mismatch is never fulfilled.
+  if (typeof amount === "number" && amount !== mapped.amount) return { ok: false, error: "amount_mismatch" };
+  return { ok: true, data: price.data, amountUsd: mapped.amount, interval: mapped.interval };
 }

@@ -1,5 +1,6 @@
 import {auth} from './google.mjs';
 import {handleRelay,handleWebhook} from './relay.mjs';
+import {salesState,PLAN_IDS,priceAmount,introAmount,priceForPlan,configuredPrices,priceEnvName} from './plan-contract.mjs';
 const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 const fail=(status,error)=>reply({error},status);
 const hex=bytes=>Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
@@ -17,7 +18,7 @@ export async function api(req,env){
  const go=location=>new Response(null,{status:302,headers:{Location:location,'Cache-Control':'no-store'}});
  if(['/api/auth/config','/api/auth/me','/api/auth/google/start','/api/auth/google/callback','/api/auth/logout'].includes(path))return auth(req,env);
  if(req.method==='GET')switch(path){
- case '/api/pay/status':return reply({keysBound:false,mode:env.SHIPSITE_ENVIRONMENT==='production'?'live':'test',project:env.SHIPSITE_PROJECT_ID,products:[]});
+ case '/api/pay/status':{const s=salesState(env,PLAN_IDS);return reply({keysBound:s.keysBound,mode:s.mode,project:s.project,products:s.products});}
  case '/api/pay/checkout':case '/api/pay/portal':return h.get('Accept')?.includes('text/html')?go('/pricing/'):fail(503,'stripe_not_connected');
  case '/api/pay/return':return go('/pricing/?payment=unconfirmed');
  case '/api/pay/plan':return reply({tier:'free',limits:{enhanced_exports:0}});
