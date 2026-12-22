@@ -1,4 +1,5 @@
 import {auth} from './google.mjs';
+import {handleRelay,handleWebhook} from './relay.mjs';
 const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 const fail=(status,error)=>reply({error},status);
 const hex=bytes=>Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
@@ -22,8 +23,12 @@ export async function api(req,env){
  case '/api/pay/plan':return reply({tier:'free',limits:{enhanced_exports:0}});
  }
  if(req.method!=='POST')return fail(404,'not_found');
- if(path==='/api/pay/webhook')return fail(400,'invalid_signature');
- if(h.has('Origin')&&h.get('Origin')!==origin||h.get('sec-fetch-site')==='cross-site')return fail(403,'invalid_origin');
+ // Signed payment notifications arrive without an Origin header, so they are
+// dispatched above the cross-site guard; both paths verify the signature over
+// the raw body and fail closed when their secret is not bound.
+if(path==='/api/pay/relay')return handleRelay(req,env);
+if(path==='/api/pay/webhook')return handleWebhook(req,env);
+if(h.has('Origin')&&h.get('Origin')!==origin||h.get('sec-fetch-site')==='cross-site')return fail(403,'invalid_origin');
  if(!['/api/_site/contact','/api/_site/events'].includes(path))return fail(404,'not_found');
  const large=()=>fail(413,'payload_too_large');
  if(Number(h.get('Content-Length'))>20480)return large();

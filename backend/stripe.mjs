@@ -88,9 +88,10 @@ async function TIERS_LIST() {
 }
 
 /** Create a hosted checkout session tagged with this project and its tier. */
-export async function createCheckoutSession(env, { project, planId, tier, interval, amount, successUrl, cancelUrl, fetchImpl }) {
+export async function createCheckoutSession(env, { project, planId, tier, interval, amount, successUrl, cancelUrl, mode = "subscription", fetchImpl }) {
   const price = await stripeRequest(env, "/checkout/sessions", {
-    mode: "subscription",
+    // One-time packs charge in `payment` mode; recurring plans in `subscription`.
+    mode,
     "line_items[0][quantity]": 1,
     "line_items[0][price]": priceForPlan(env, planId).price,
     success_url: successUrl,
