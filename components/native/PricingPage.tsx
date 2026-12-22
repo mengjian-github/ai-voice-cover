@@ -34,7 +34,7 @@ export default function PricingPage({config,content:c,route}:NativeRouteProps){
  const ladder=isCreditLadderPage(plansSection);
  return <><SiteHeader config={config} currentPath={route.path}/><main id="main"><Container className="document pricing">
  <div className="doc-title"><h1>{c.h1}</h1><p>{c.heroText}</p></div>
- {c.sections.map(s=><section key={s.id} id={s.id}><h2>{s.title}</h2>
+ {c.sections.map(s=><section key={s.id} id={s.id} {...(s.id===plansSection?.id?{'data-section-anchor':s.id}:{})}><h2>{s.title}</h2>
  {s.items?.length?(
   ladder
     ? <div className="rates ss-stack">{/* a credit-ladder page shows sizes as selectable rows of one column */}
