@@ -1,8 +1,20 @@
 import {Cards,inline,HeroTool,Section,Faq,Closing} from '../Layout';
+import type {PageSection} from '@/lib/content';
 import {SiteHeader,SiteFooter} from '../site/SiteChrome';
 import {uiStringsFor} from '@/lib/ui-strings';
 import type {NativeRouteProps} from './registry';
 import Editor from './Editor';
+
+/** The standalone guide: intro, the four steps as one ordered walkthrough, then its questions and fixes. */
+function GuideSection({section}:{section:PageSection}){
+ return <Section id={section.id} title={section.title}>
+ {section.body&&<p>{inline(section.body)}</p>}
+ <ol className="ss-stack">
+ {section.steps?.map(step=><li key={step.title}><h3>{step.title}</h3><p>{inline(step.body)}</p></li>)}
+ </ol>
+ </Section>;
+}
+
 export default function HomePage({config,content:c,route}:NativeRouteProps){
  const u=uiStringsFor(config.language);
  const section=(id:string)=>c.sections.find(s=>s.id===id)!;
@@ -33,7 +45,8 @@ export default function HomePage({config,content:c,route}:NativeRouteProps){
  <p>Apply Lift (+2 semitones), then compare the same phrase in Original and Processed with the backing unchanged.</p>
  <p>Does the “t” in “Stay” land on the beat in both versions, but the held “ay” clash with the chord only after Lift? Set Pitch back to 0 and apply again to check whether the clash disappears.</p>
  </section></Section>
- {practical.map(renderSection)}
+        {practical.map(renderSection)}
+ <GuideSection section={section('own-voice-guide')}/>
  {guides.map((guide,index)=>index%2===0?<Section key={guide.id}>
  <Cards>{guides.slice(index,index+2).map(s=><section key={s.id} id={s.id} className="ss-stack">
  <h2>{s.title}</h2><p>{inline(s.body)}</p>

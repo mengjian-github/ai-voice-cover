@@ -183,6 +183,58 @@
       "id": "return-to-editor",
       "title": "Ready to edit your vocal?",
       "body": "[Edit a vocal](#editor)."
+    },
+    {
+      "id": "own-voice-guide",
+      "title": "How to make an AI cover with your own voice (four steps)",
+      "body": "A four-step walkthrough for the cover with your own voice: turn a singing recording of yourself into the target timbre, hear it against the original and export the WAV.",
+      "items": [
+        {
+          "title": "Direct answer: turning your own recording into an AI cover",
+          "body": "Four moves: record or import your own singing, pick the target timbre, convert and compare it against your original, then export the WAV — the short version of how to make an AI cover with your own voice. This site converts a singing recording you already have — it does not generate singing from a spoken sample, and it does not write a melody for you. Your recorded notes and timing are the input, and the result keeps the melody and rhythm unchanged while the timbre changes. Everything runs on this device: the singing never leaves your browser. Start in the [vocal editor above](#editor) — the empty editor takes your file as soon as you arrive, with no account to create and nothing to pay."
+        },
+        {
+          "title": "What you need: a recording of your own singing",
+          "body": "One recording of yourself singing, with the words you want and the timing you want — the [dry vocal checklist](#recording) in Record a clean take is the short checklist. A phone memo is fine if the room is quiet; what you do not need is a microphone you do not have, a vocal booth, or a spoken clip to read into, because the melody and rhythm you sang are what the conversion carries."
+        },
+        {
+          "title": "Step 1: record or import the dry vocal",
+          "body": "In the editor, press the [record mic button](#editor) to sing straight into the tool, or drop the take you already have — one drop accepts it, and a backing track can be its own file. This is the step where you make an AI cover of yourself singing: the take you record here is the singing the whole conversion is made from. Sing the line dry: singing alone, no accompaniment, no reverb. The [dry vocal checklist](#recording) in Record a clean take covers it in one place."
+        },
+        {
+          "title": "Step 2: choose the target timbre",
+          "body": "Pick the voice the result should sound like from the **Voice style** menu: Default, **Female**, or **Male** — that choice is the only voice setting, and it is one select. The tool stays on the same track throughout: your own recorded singing becomes the target timbre, so it is an AI cover made from your own voice rather than from speech samples. Nothing else is needed before you convert — and there is more in the [formant shifter guide](/formant-shifter/) if you want to push the vowel colour further on the same take."
+        },
+        {
+          "title": "Step 3: convert and listen against your original",
+          "body": "Press **Apply shifts** and watch the four steps tick off. This is how an ai song cover from your own singing works here: the take itself is converted, not a new part sung for you. When the result is back, use **Original** and **Processed** in the same **Listening from** menu to switch between them at the same position: both play on one clock, so you hear the timbre change against your own take without re-aligning anything. Nothing was transcribed, re-timed or re-written."
+        },
+        {
+          "title": "Step 4: export your cover",
+          "body": "Press **Export WAV** to save a 16-bit WAV file on this device, then reopen it to confirm it plays end to end. The export keeps your melody and rhythm exactly as you performed them; open it in any player. That is the finished cover with your own voice — and it is how to make an ai cover of yourself singing without a studio: no upload, no account, no copy left anywhere but your download."
+        },
+        {
+          "title": "A reproducible comparison example",
+          "body": "No claim is made about a published track, because there is no licensed sample shipped with this page to quote: run the same check on your own take, three times: convert it once with the Voice style set to Female, once with it set to Male, and once with Formants held at 0 st as the control. All three runs start from the same file, so the original you hear in the Listening from menu is identical across them and any difference you notice comes from the conversion, not from a new recording. Listen from the same position each time and note what changed and what stayed: the melody and rhythm should be unchanged in all three runs, while the timbre follows the setting you picked. Every run is on this device, so you can repeat the comparison as many times as you like."
+        },
+        {
+          "title": "Common questions and fixes",
+          "items": [
+            {
+              "title": "What happens when the conversion ends?",
+              "body": "The result loads into the editor in under a second at the current settings, and the four-step progress list shows each stage. Nothing is uploaded, so there is no wait for a server and no queue — the same settings produce the same conversion on the same take."
+            },
+            {
+              "title": "Can I convert a song made by someone else?",
+              "body": "No. The editor takes a take you recorded and have permission to edit. A cover made from your own voice means your own singing is the input — that is also what keeps melody and rhythm unchanged in the result."
+            },
+            {
+              "title": "What do I do if the result sounds off?",
+              "body": "Check the three causes in order: the source should be singing alone with no accompaniment; the **Voice style** should be the timbre you actually want; and the **Formants** and **Pitch** controls should sit near the default before you convert. Then press **Apply shifts** again and compare at the same position with your original. The [dry vocal checklist](#recording) has the short version."
+            }
+          ]
+        }
+      ]
     }
   ],
   "faq": [
