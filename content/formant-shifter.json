@@ -2,7 +2,8 @@
   "title": "Formant Shifter: Change Tone, Keep Pitch | AI Voice Cover",
   "description": "Change a vocal's vowel color, brighter or darker, without touching pitch or timing, then export the WAV locally. Includes an 'ah' test and what to listen for.",
   "h1": "Formant shifter: change the vowel tone, keep the pitch",
-  "heroText": "Formants are the resonances that give each vowel its color. Move them and the sung tone turns brighter or darker while the pitch, melody and timing stay exactly as you performed them. This is a voice effect on your own take, not a change of singer — the [vocal editor](/) on this page runs it on your device.",
+  "dateModified": "2026-12-20",
+  "heroText": "Formants are the resonances that give each vowel its [color](https://en.wikipedia.org/wiki/Formant). Move them and the sung tone turns brighter or darker while the pitch, melody and timing stay exactly as you performed them. This is a voice effect on your own take, not a change of singer — the [vocal editor](/) on this page runs it on your device.",
   "ctas": [],
   "sections": [
     {
@@ -37,7 +38,7 @@
     {
       "id": "listen-for",
       "title": "What to listen for after the vowel",
-      "body": "The vowel shows the effect fastest, but it is not where the mix is won or lost. After the 'ah', check the consonants, the breath, and the first word of the next phrase. If words smear, back the formant amount off and keep the new vowel color only where clarity survives."
+      "body": "The vowel shows the effect fastest, but it is not where the mix is won or lost. After the 'ah', check the consonants, the breath, and the first word of the next phrase. If words smear, back the formant amount off and keep the new vowel color only where clarity survives. The [sibilance range](https://en.wikipedia.org/wiki/Sibilance) is where that clarity is usually lost first."
     },
     {
       "id": "export",
