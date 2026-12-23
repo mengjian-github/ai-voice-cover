@@ -2,6 +2,7 @@ import {auth} from './google.mjs';
 import {handleRelay,handleWebhook} from './relay.mjs';
 import {handleCheckout,handleReturn,handlePlan} from './checkout.mjs';
 import {PLAN_IDS,PLAN_IDS_LIST,configuredPrices} from './plan-contract.mjs';
+import {resolvePrices} from './stripe.mjs';
 
 /** The price ids checkout charges with, per plan, so /api/pay/status reports what is sellable. */
 function statusProducts(env){
@@ -32,8 +33,20 @@ export async function api(req,env){
  if(req.method==='GET')switch(path){
  case '/api/pay/status':{
   const key=env.PAYMENT_TEST_SECRET_KEY||env.PAYMENT_SECRET_KEY||'';
-  const keysBound=Boolean(key&&env.PAYMENT_PROVIDER);
+  // The platform binds the payment key without PAYMENT_PROVIDER: a bound key
+  // alone is a bound provider (the site only speaks Stripe).
+  const keysBound=Boolean(key);
   const mode=key.startsWith('rk_live_')||key.startsWith('sk_live_')?'live':'test';
+  // Best effort, bounded: resolve configured prices, reusing this project's
+  // active Stripe prices when none are configured. Never hangs and never 5xxs.
+  if(keysBound){
+    try{
+      await Promise.race([
+        resolvePrices(env),
+        new Promise((_,reject)=>setTimeout(()=>reject(new Error('pay_status_timeout')),2000)),
+      ]);
+    }catch{ /* whatever resolved so far stands */ }
+  }
   return reply({keysBound,mode,project:env.SHIPSITE_PROJECT_ID,products:statusProducts(env)});
  }
  case '/api/pay/checkout':return handleCheckout(req,env);

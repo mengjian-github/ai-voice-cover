@@ -65,13 +65,25 @@ export function priceForPlan(env, planId) {
  * "plans": []) is the owner's pause: nobody can buy, there is nothing to map a
  * checkout to, and only rejection tests are allowed.
  */
+/**
+ * The provider the checkout charges with. The platform binds the payment key
+ * (PAYMENT_TEST_SECRET_KEY / PAYMENT_SECRET_KEY) without setting
+ * PAYMENT_PROVIDER, so a bound key alone is a bound provider: the site only
+ * ever speaks Stripe. Returns "" when no key is bound.
+ */
+export function paymentProvider(env) {
+  const key = env?.PAYMENT_TEST_SECRET_KEY || env?.PAYMENT_SECRET_KEY || "";
+  if (!env?.PAYMENT_PROVIDER) return key ? "stripe" : "";
+  return env.PAYMENT_PROVIDER;
+}
+
 export function salesState(env, offlinePlans) {
   const contractOpen = Array.isArray(offlinePlans) && offlinePlans.length > 0;
   const releaseOpen = env?.SHIPSITE_PUBLIC_SALES === "true";
   const key = env?.PAYMENT_TEST_SECRET_KEY || env?.PAYMENT_SECRET_KEY || "";
-  const provider = env?.PAYMENT_PROVIDER || "";
+  const provider = paymentProvider(env);
   const mode = key.startsWith("rk_live_") || key.startsWith("sk_live_") ? "live" : "test";
-  const keysBound = Boolean(key && provider);
+  const keysBound = Boolean(key);
   return { contractOpen, releaseOpen, keysBound, mode, provider };
 }
 

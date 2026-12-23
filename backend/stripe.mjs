@@ -55,38 +55,152 @@ export function projectMeta(project, tierId) {
   return { shipsite_project_id: project, ...(tierId ? { shipsite_tier_id: tierId } : {}) };
 }
 
-/** Make sure one tier's product and its prices exist, tagged for this site. */
-export async function ensureTierProducts(env, { project, fetchImpl } = {}) {
+// Price resolution for one request: configured price ids first, then whatever
+// this project's tagged products already hold in the account, then the
+// approved amounts (pricing.md) created on demand — reusing anything that
+// matches. Never throws: an unresolvable slot stays empty and checkout says
+// `missing_price`. Results land on `env` so priceForPlan succeeds afterwards.
+
+const priceEnvKey = (tierId, interval) =>
+  `PAYMENT_PRICE_${tierId === "creator" ? "CREATOR" : "STUDIO"}_${interval === "month" ? "MONTHLY" : "ANNUAL"}`;
+
+const tierInterval = (interval) => (interval === "year" ? "annual" : "monthly");
+
+export async function resolvePrices(env, fetchImpl) {
+  const configured = configuredPrices(env) || {};
+  const out = {};
+  const missing = [];
+  for (const tier of TIERS) {
+    for (const interval of ["month", "year"]) {
+      const slot = `${tier.id}:${interval}`;
+      const configuredId = configured[tier.id]?.[tierInterval(interval)];
+      out[slot] = configuredId || "";
+      if (!configuredId) missing.push([slot, tier, interval]);
+    }
+  }
+  const key = env?.PAYMENT_TEST_SECRET_KEY || env?.PAYMENT_SECRET_KEY || "";
+  if (missing.length && key) {
+    // 1) Reuse this project's matching active prices (never another site's).
+    try {
+      const found = await listProjectPrices(env, fetchImpl);
+      const foundMap = new Map(found);
+      for (const [slot] of missing) {
+        const id = foundMap.get(slot);
+        if (id) out[slot] = id;
+      }
+    } catch { /* no listing: fall through to provisioning */ }
+    // 2) Create only the slots still missing, at the contract's own amounts.
+    const stillMissing = missing.filter(([slot]) => !out[slot]);
+    if (stillMissing.length) {
+      try {
+        const created = await ensureTierProducts(env, { fetchImpl });
+        for (const [slot] of stillMissing) {
+          const id = created?.prices?.[slot];
+          if (id) out[slot] = id;
+        }
+      } catch { /* the slot stays empty */ }
+    }
+  }
+  // 3) Publish onto this env so priceForPlan reads real ids from here on.
+  for (const tier of TIERS) {
+    for (const interval of ["month", "year"]) {
+      const slot = `${tier.id}:${interval}`;
+      if (out[slot]) env[priceEnvKey(tier.id, interval)] = out[slot];
+    }
+  }
+  return out;
+}
+
+// Every active price of this project's own tagged products, keyed by
+// "tierId:interval", read before anything is created so provisioning reuses
+// what the account already holds instead of duplicating it.
+
+export async function listProjectPrices(env, fetchImpl) {
+  const key = env?.PAYMENT_TEST_SECRET_KEY || env?.PAYMENT_SECRET_KEY || "";
+  const project = env?.SHIPSITE_PROJECT_ID || "";
+  if (!key || !project) return [];
+  const res = await stripeRequest(env, "/prices?active=true&limit=100&expand[]=data.product", {}, {
+    project, method: "GET", fetchImpl,
+  });
+  if (!res.ok) throw new Error(res.error || "stripe_list_failed");
+  const out = [];
+  for (const price of res.data?.data || []) {
+    const product = price.product && typeof price.product === "object" ? price.product : null;
+    const meta = product?.metadata || {};
+    if (meta.shipsite_project_id !== project) continue;
+    const tierId = meta.shipsite_tier_id;
+    const tier = TIERS.find((t) => t.id === tierId);
+    if (!tier) continue;
+    const interval = price.recurring?.interval === "year" ? "year" : "month";
+    const expected = Math.round((tier.amounts[interval === "year" ? "annual" : "monthly"] || 0) * 100);
+    if (typeof price.unit_amount !== "number" || price.unit_amount !== expected) continue;
+    out.push([`${tierId}:${interval}`, price.id]);
+  }
+  return out;
+}
+
+// One product per tier, one price per tier amount and interval (pricing.md).
+
+/**
+ * Ensure this project's approved catalog exists at Stripe and return it:
+ * `{ ok, products: {tierId: productId}, prices: {"tierId:interval": priceId} }`.
+ * Idempotent and non-duplicating — it first reuses any active price this
+ * project already owns at the contract's amount and interval, and only creates
+ * what is missing (one product per tier, one price per tier/interval). A slot
+ * whose creation fails stays empty instead of failing the whole call. Never
+ * throws: a Stripe failure answers `{ ok: false, error }`.
+ */
+export async function ensureTierProducts(env, { fetchImpl } = {}) {
   const products = {};
   const prices = {};
-  for (const tier of TIERS_LIST()) {
-    const created = await stripeRequest(env, "/products", {
-      name: `AI Voice Cover — ${tier.label}`,
-      metadata: projectMeta(project, tier.id),
-    }, { project, fetchImpl });
-    if (!created.ok) return { ok: false, error: created.error };
-    products[tier.id] = created.data.id;
-    prices[tier.id] = {};
-    for (const [interval, amount] of Object.entries(tier.amounts)) {
-      const unit = Math.round(amount * 100);
-      const price = await stripeRequest(env, "/prices", {
-        product: created.data.id,
-        unit_amount: unit,
-        currency: "usd",
-        recurring: { interval: interval === "annual" ? "year" : "month" },
-        metadata: projectMeta(project, tier.id),
-      }, { project, fetchImpl });
-      if (!price.ok) return { ok: false, error: price.error };
-      prices[tier.id][interval] = price.data.id;
+  const key = env?.PAYMENT_TEST_SECRET_KEY || env?.PAYMENT_SECRET_KEY || "";
+  const project = env?.SHIPSITE_PROJECT_ID || "";
+  if (!key) return { ok: false, error: "stripe_not_connected", products, prices };
+  if (!project) return { ok: false, error: "stripe_site_not_found", products, prices };
+  // 1) Reuse this project's own active prices before creating anything.
+  const have = new Map();
+  try {
+    for (const [slot, priceId] of await listProjectPrices(env, fetchImpl)) have.set(slot, priceId);
+  } catch { /* no listing: everything is treated as missing and created below */ }
+  // 2) Create only the slots the account does not already hold.
+  for (const tier of TIERS) {
+    for (const interval of ["month", "year"]) {
+      const slot = `${tier.id}:${interval}`;
+      if (have.has(slot)) {
+        prices[slot] = have.get(slot);
+        continue;
+      }
+      try {
+        let productId = "";
+        // One product per tier: find the one this project already made for it.
+        const listed = await stripeRequest(env, "/products?active=true&limit=100", {}, { project, method: "GET", fetchImpl });
+        for (const p of listed?.data?.data || []) {
+          const meta = p?.metadata || {};
+          if (meta.shipsite_project_id === project && meta.shipsite_tier_id === tier.id) { productId = p.id; break; }
+        }
+        if (!productId) {
+          const made = await stripeRequest(env, "/products", {
+            name: `AI Voice Cover — ${tier.label}`,
+            metadata: projectMeta(project, tier.id),
+          }, { project, fetchImpl });
+          if (!made.ok) continue; // slot stays empty
+          productId = made.data.id;
+          products[tier.id] = productId;
+        }
+        const amount = Math.round((tier.amounts[interval === "year" ? "annual" : "monthly"]) * 100);
+        const made = await stripeRequest(env, "/prices", {
+          product: productId,
+          unit_amount: amount,
+          currency: "usd",
+          "recurring[interval]": interval,
+          "metadata[shipsite_project_id]": project,
+          "metadata[shipsite_tier_id]": tier.id,
+        }, { project, fetchImpl });
+        if (made.ok) prices[slot] = made.data.id;
+      } catch { /* this slot stays empty; the rest still resolve */ }
     }
   }
   return { ok: true, products, prices };
-}
-
-/** The tier list, imported lazily so this module stays dependency-free. */
-async function TIERS_LIST() {
-  const { TIERS } = await import("./plan-contract.mjs");
-  return TIERS;
 }
 
 /** Create a hosted checkout session tagged with this project and its tier. */

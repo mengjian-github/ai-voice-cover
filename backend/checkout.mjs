@@ -8,8 +8,8 @@
 // first-month prices: applied as a first-time-customer coupon for one billing
 // period, never as the plan's own price.
 
-import { PLAN_IDS, priceForPlan, configuredPrices } from './plan-contract.mjs';
-import { projectMeta, stripeRequest, ensureTierProducts } from './stripe.mjs';
+import { PLAN_IDS, priceForPlan, configuredPrices, paymentProvider } from './plan-contract.mjs';
+import { projectMeta, stripeRequest, resolvePrices } from './stripe.mjs';
 
 const reply = (value, status = 200) =>
   Response.json(value, { status, headers: { 'Cache-Control': 'private, no-store' } });
@@ -40,19 +40,21 @@ export async function sessionUser(env, req) {
 
 export function saleOpen(env) {
   const key = env?.PAYMENT_TEST_SECRET_KEY || env?.PAYMENT_SECRET_KEY || '';
-  return Boolean(Object.keys(PLAN_IDS).length > 0 && env?.SHIPSITE_PUBLIC_SALES === 'true' && key && env?.PAYMENT_PROVIDER);
+  // A bound key is a bound provider (the platform never sets PAYMENT_PROVIDER):
+  // the site's checkout only speaks Stripe.
+  return Boolean(Object.keys(PLAN_IDS).length > 0 && env?.SHIPSITE_PUBLIC_SALES === 'true' && key);
 }
 export function salesState(env) {
   const key = env?.PAYMENT_TEST_SECRET_KEY || env?.PAYMENT_SECRET_KEY || '';
-  const provider = env?.PAYMENT_PROVIDER || '';
+  const provider = paymentProvider(env);
   const mode = key.startsWith('rk_live_') || key.startsWith('sk_live_') ? 'live' : 'test';
   const prices = configuredPrices(env);
   const products = Object.entries(prices).flatMap(([tier, by]) =>
     Object.entries(by).filter(([, id]) => id).map(([interval, id]) => `${tier}-${interval === 'annual' ? 'annual' : 'monthly'}:${id}`),
   );
   return {
-    keysBound: Boolean(key && provider),
-    ready: Boolean(key && provider && env?.SHIPSITE_PUBLIC_SALES === 'true'),
+    keysBound: Boolean(key),
+    ready: Boolean(key && env?.SHIPSITE_PUBLIC_SALES === 'true'),
     mode,
     provider: provider || null,
     project: env?.SHIPSITE_PROJECT_ID ?? null,
@@ -127,9 +129,12 @@ async function stripeCheckout(env, { planId, amount, origin, cancelUrl, fetchImp
   let price = priceForPlan(env, planId);
   if (price.code === 'missing_price') {
     // The owner's test-mode key is bound but no price id is configured yet:
-    // make this site's own product and prices (tagged with the project id).
-    const made = await ensureTierProducts(env, { project: env?.SHIPSITE_PROJECT_ID, fetchImpl });
-    if (!made.ok) return { ok: false, error: made.error };
+    // resolve this project's own prices (reuse the ones Stripe already has,
+    // create only the missing approved ones) and apply them to the env so
+    // priceForPlan reads a real price id.
+    // resolvePrices also writes the resolved ids onto `env`, so priceForPlan
+    // reads real price ids on the retry.
+    await resolvePrices(env, fetchImpl);
     price = priceForPlan(env, planId);
   }
   if (price.code) return { ok: false, error: price.code };
