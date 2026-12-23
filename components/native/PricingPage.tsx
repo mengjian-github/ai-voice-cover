@@ -32,8 +32,17 @@ export default function PricingPage({config, content: c, route}: NativeRouteProp
                       <article key={start}>
                         {s.items?.slice(start, start + 2).map((i) => (
                           <div key={i.title}>
-                            <h3>{i.title} · Coming soon</h3>
-                            <p><strong>{i.body.split(' ')[0]}</strong>{i.body.slice(i.body.indexOf(' '))}</p>
+                            <h3>{i.title}</h3>
+                            <p>{inline(i.body)}</p>
+                            {(() => {
+                              const plan = i.title.toLowerCase().replace(/\s*\((yearly|annual)\)/, (m, k) => k === 'yearly' ? '-year' : '-year').replace(/[^a-z-]/g, '');
+                              const tier = plan === 'creator' || plan === 'creator-year' || plan === 'studio' || plan === 'studio-year' ? plan : null;
+                              const href = `/api/pay/checkout?plan=${tier ?? plan}`;
+                              const label = `Get ${i.title.split(' ')[0]} — ${i.body.split('.')[0]}`;
+                              return tier
+                                ? <a className="ss-primary" href={href} data-shipsite-checkout data-product={tier} data-plan={tier} data-period={tier.endsWith('-year') ? 'year' : 'month'} data-amount={tier === 'creator' ? '8.99' : tier === 'creator-year' ? '89.90' : tier === 'studio' ? '24.99' : '249.90'}>{label}</a>
+                                : <a className="ss-primary" href={href} data-shipsite-checkout data-product={plan}>{label}</a>;
+                            })()}
                           </div>
                         ))}
                       </article>
