@@ -31,6 +31,8 @@ export const PLAN_IDS = Object.freeze({
   "studio-annual": { tier: "studio", interval: "year", amount: 249.9 },
 });
 
+export const PLAN_IDS_LIST = Object.freeze(Object.keys(PLAN_IDS));
+
 export const priceAmount = (planId) => PLAN_IDS[planId]?.amount ?? null;
 
 // The exact price ids checkout charges with, and the tier each one grants.
