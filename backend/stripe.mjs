@@ -10,6 +10,7 @@
 // fetch and asserts this client's exact mapping.
 
 const API = "https://api.stripe.com/v1";
+import { TIERS, configuredPrices } from "./plan-contract.mjs";
 
 /** Form encoding for Stripe's flat keys: {a: {b: 1}} -> a[b]=1. */
 export function formBody(params) {
