@@ -20,7 +20,7 @@ export const TIERS = Object.freeze([
     label: "Studio",
     mode: "batch",
     amounts: Object.freeze({ monthly: 24.99, annual: 249.9 }),
-    intro: Object.freeze({ monthly: 19.99 }),
+    // The page offers no Studio intro price; Studio sells at $24.99 from month one.
   }),
 ]);
 

@@ -293,5 +293,5 @@ export async function handleRelay(req, env) {
 /** POST /api/pay/webhook — the direct path, its own signing secret. */
 export async function handleWebhook(req, env) {
   const rawBody = await readRawBody(req);
-  return handleSigned(rawBody, req.headers.get("Stripe-Signature"), env.STRIPE_WEBHOOK_SECRET, env);
+  return handleSigned(rawBody, req.headers.get("Stripe-Signature"), env.PAYMENT_WEBHOOK_SECRET || env.STRIPE_WEBHOOK_SECRET, env);
 }

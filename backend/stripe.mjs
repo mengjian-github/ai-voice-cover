@@ -30,18 +30,19 @@ export function formBody(params) {
  * price, checkout session and webhook it touches; never a literal and never an
  * empty fallback.
  */
-export async function stripeRequest(env, path, params, { project, fetchImpl = fetch } = {}) {
+export async function stripeRequest(env, path, params, { project, method = "POST", fetchImpl = fetch } = {}) {
   const key = env?.PAYMENT_TEST_SECRET_KEY || env?.PAYMENT_SECRET_KEY || "";
   if (!key) return { ok: false, error: "stripe_not_connected" };
   if (!project) return { ok: false, error: "stripe_site_not_found" };
+  // Only retrieval uses GET; everything that writes or creates POSTs form-encoded.
   const response = await fetchImpl(`${API}${path}`, {
-    method: "POST",
+    method,
     headers: {
       Authorization: `Bearer ${key}`,
       "Content-Type": "application/x-www-form-urlencoded",
       "Stripe-Version": "2024-06-20",
     },
-    body: formBody(params),
+    ...(method === "GET" ? {} : { body: formBody(params) }),
   });
   const body = await response.json().catch(() => null);
   if (!response.ok) return { ok: false, error: body?.error?.code || body?.error?.type || `stripe_${response.status}`, status: response.status };

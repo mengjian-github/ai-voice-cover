@@ -1,0 +1,264 @@
+// The site's checkout, order record and grant path. One order row is written
+// before the buyer is redirected to Stripe; the same verified webhook (or a
+// server-side readback of that exact session through the signed return route)
+// may grant it, once, with the same idempotency. A redirect never grants.
+//
+// Pricing comes from backend/plan-contract.mjs (the owner's frozen contract):
+// it names the tier ids and the approved amounts. $1.99 / $19.99 are intro
+// first-month prices: applied as a first-time-customer coupon for one billing
+// period, never as the plan's own price.
+
+import { PLAN_IDS, priceForPlan, configuredPrices } from './plan-contract.mjs';
+import { projectMeta, stripeRequest, ensureTierProducts } from './stripe.mjs';
+
+const reply = (value, status = 200) =>
+  Response.json(value, { status, headers: { 'Cache-Control': 'private, no-store' } });
+const go = (location) => new Response(null, { status: 303, headers: { Location: location, 'Cache-Control': 'private, no-store' } });
+const digest = async (s) => {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(h)).map((b) => b.toString(16).padStart(2, '0')).join('');
+};
+const random = () => crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '');
+
+// ---- session / buyer -------------------------------------------------------
+
+/** The signed-in user, or null. Reads the `session` cookie written by the Google flow. */
+export async function sessionUser(env, req) {
+  const cookie = req.headers.get('Cookie') || '';
+  const m = /(?:^|;\s*)session=([A-Za-z0-9_-]+)/.exec(cookie);
+  if (!m || !env?.DB) return null;
+  try {
+    const row = await env.DB.prepare(
+      `SELECT u.id, u.email FROM sessions s JOIN users u ON u.id = s.user_id
+       WHERE s.token_hash = ? AND s.kind = 'session' AND s.expires_at > ?`,
+    ).bind(await digest(m[1]), Math.floor(Date.now() / 1000)).first();
+    return row ? { id: row.id, email: row.email } : null;
+  } catch { return null; }
+}
+
+// ---- sales state -----------------------------------------------------------
+
+export function saleOpen(env) {
+  const key = env?.PAYMENT_TEST_SECRET_KEY || env?.PAYMENT_SECRET_KEY || '';
+  return Boolean(Object.keys(PLAN_IDS).length > 0 && env?.SHIPSITE_PUBLIC_SALES === 'true' && key && env?.PAYMENT_PROVIDER);
+}
+export function salesState(env) {
+  const key = env?.PAYMENT_TEST_SECRET_KEY || env?.PAYMENT_SECRET_KEY || '';
+  const provider = env?.PAYMENT_PROVIDER || '';
+  const mode = key.startsWith('rk_live_') || key.startsWith('sk_live_') ? 'live' : 'test';
+  const prices = configuredPrices(env);
+  const products = Object.entries(prices).flatMap(([tier, by]) =>
+    Object.entries(by).filter(([, id]) => id).map(([interval, id]) => `${tier}-${interval === 'annual' ? 'annual' : 'monthly'}:${id}`),
+  );
+  return {
+    keysBound: Boolean(key && provider),
+    ready: Boolean(key && provider && env?.SHIPSITE_PUBLIC_SALES === 'true'),
+    mode,
+    provider: provider || null,
+    project: env?.SHIPSITE_PROJECT_ID ?? null,
+    products,
+  };
+}
+
+// ---- events ----------------------------------------------------------------
+
+export async function recordEvent(env, name, path, props, sid) {
+  if (!env?.DB) return;
+  try {
+    await env.DB.prepare(
+      'INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)',
+    ).bind(random(), name, path ?? null, props ? JSON.stringify(props) : null, new Date().toISOString(), sid ?? null).run();
+  } catch { /* analytics never blocks payment */ }
+}
+
+// ---- orders ----------------------------------------------------------------
+
+/** The `orders.tier` value for a plan id (schema CHECK: creator|creator-year|studio|studio-year). */
+const tierColumn = (planId) => {
+  const p = PLAN_IDS[planId];
+  return p.interval === 'year' ? `${p.tier}-year` : p.tier;
+};
+const periodSeconds = (planId) => (PLAN_IDS[planId].interval === 'year' ? 365 * 86400 : 30 * 86400);
+
+async function saveOrder(env, order) {
+  await env.DB.prepare(
+    `INSERT INTO orders(id,user_id,tier,amount_cents,currency,intro,status,checkout_id,customer_id,subscription_id,return_to,created_at,event_ids)
+     VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+  ).bind(
+    order.id, order.userId ?? null, order.tier, order.amountCents, order.currency,
+    order.intro ? 1 : 0, 'pending', order.checkoutId ?? null, null, null,
+    order.returnTo, Math.floor(Date.now() / 1000), '[]',
+  ).run();
+}
+
+// ---- Stripe session --------------------------------------------------------
+
+/** The intro first-month discount for a plan, as a first-time-customer coupon (created once, reused). */
+async function introCoupon(env, planId, fetchImpl) {
+  const plan = PLAN_IDS[planId];
+  const tier = TIERS_BY_ID()[plan.tier];
+  const intro = tier?.intro?.[plan.interval === 'year' ? 'annual' : 'monthly'];
+  if (!intro) return null;
+  const amountOff = Math.round((plan.amount - intro) * 100);
+  if (amountOff <= 0) return null;
+  const project = env?.SHIPSITE_PROJECT_ID ?? '';
+  const couponId = `intro-${plan.tier}-${String(project).replace(/[^a-z0-9]/gi, '').slice(0, 14)}`.toLowerCase();
+  const found = await stripeRequest(env, `/coupons/${couponId}`, {}, { project, fetchImpl, method: 'GET' });
+  if (found.ok) return couponId;
+  if (found.error !== 'resource_missing') return null;
+  const made = await stripeRequest(env, '/coupons', {
+    id: couponId,
+    amount_off: amountOff,
+    currency: 'usd',
+    duration: 'once',
+    name: `${tier.label} — first month intro`,
+    metadata: projectMeta(project, plan.tier),
+  }, { project, fetchImpl });
+  return made.ok ? couponId : null;
+}
+
+const TIERS_BY_ID = () => ({
+  creator: { label: 'Creator', intro: { monthly: 1.99 } },
+  // The page states no Studio intro price, so Studio sells at $24.99 from month one.
+  studio: { label: 'Studio' },
+});
+
+async function stripeCheckout(env, { planId, amount, origin, cancelUrl, fetchImpl }) {
+  let price = priceForPlan(env, planId);
+  if (price.code === 'missing_price') {
+    // The owner's test-mode key is bound but no price id is configured yet:
+    // make this site's own product and prices (tagged with the project id).
+    const made = await ensureTierProducts(env, { project: env?.SHIPSITE_PROJECT_ID, fetchImpl });
+    if (!made.ok) return { ok: false, error: made.error };
+    price = priceForPlan(env, planId);
+  }
+  if (price.code) return { ok: false, error: price.code };
+  const project = env?.SHIPSITE_PROJECT_ID;
+  const orderId = 'ord_' + random();
+  const meta = { ...projectMeta(project, planId), shipsite_order_id: orderId };
+  const params = {
+    mode: 'subscription',
+    'line_items[0][quantity]': 1,
+    'line_items[0][price]': price.price,
+    success_url: `${origin}/api/pay/return?order=${orderId}&session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: cancelUrl,
+    client_reference_id: orderId,
+    metadata: meta,
+    'subscription_data[metadata]': meta,
+  };
+  const coupon = await introCoupon(env, planId, fetchImpl);
+  if (coupon) params['discounts[0][coupon]'] = coupon;
+  const made = await stripeRequest(env, '/checkout/sessions', params, { project, fetchImpl });
+  if (!made.ok) return { ok: false, error: made.error };
+  return { ok: true, data: made.data, orderId };
+}
+
+// ---- grant -----------------------------------------------------------------
+
+/**
+ * Grant `order` once. Returns true only when this call flipped the row from
+ * pending to paid (webhook retries and the return readback both come here).
+ */
+async function grantOrder(env, order, extra) {
+  if (!env?.DB || !order?.userId) return false;
+  const now = Math.floor(Date.now() / 1000);
+  const flipped = await env.DB.prepare(
+    `UPDATE orders SET status='paid', verified_at=?, customer_id=COALESCE(?,customer_id),
+       subscription_id=COALESCE(?,subscription_id), payment_intent=COALESCE(?,payment_intent)
+     WHERE id=? AND status='pending'`,
+  ).bind(now, extra.customerId ?? null, extra.subscriptionId ?? null, extra.paymentIntent ?? null, order.id).run();
+  if (!flipped.meta?.changes) return false;
+  const periodEnd = extra.periodEnd ?? now + periodSeconds(order.planId);
+  const periodStart = extra.periodStart ?? now;
+  await env.DB.prepare(
+    `INSERT INTO plans(user_id,order_id,customer_id,subscription_id,tier,status,period_start,period_end,cancel_at_period_end,last_event_at,verified_at)
+     VALUES(?,?,?,?,?,?,?,?,0,?,?)
+     ON CONFLICT(user_id) DO UPDATE SET order_id=excluded.order_id, customer_id=excluded.customer_id,
+       subscription_id=excluded.subscription_id, tier=excluded.tier, status=excluded.status,
+       period_start=excluded.period_start, period_end=excluded.period_end,
+       last_event_at=excluded.last_event_at, verified_at=excluded.verified_at`,
+  ).bind(order.userId, order.id, extra.customerId ?? '', extra.subscriptionId ?? '', tierColumn(order.planId), 'active', periodStart, periodEnd, now, now).run();
+  await recordEvent(env, 'purchase', '/pricing/', { tier: tierColumn(order.planId), amount_usd: order.amountCents / 100, provider: 'stripe', order_id: order.id }, order.userId);
+  return true;
+}
+
+// ---- routes ----------------------------------------------------------------
+
+/** GET /api/pay/checkout?plan=<id>&product=<id> — a hosted Stripe checkout, or an explicit refusal. */
+export async function handleCheckout(req, env, ctx) {
+  const url = new URL(req.url);
+  const planId = url.searchParams.get('plan');
+  const product = url.searchParams.get('product');
+  if (req.method !== 'GET') return reply({ error: 'method_not_allowed' }, 405);
+  if (!saleOpen(env)) return reply({ error: 'sales_closed' }, 403);
+  const plan = PLAN_IDS[planId];
+  if (!plan) return reply({ error: 'unknown_plan' }, 400);
+  if (product && product !== planId) return reply({ error: 'unknown_plan' }, 400);
+  const user = await sessionUser(env, req);
+  if (!user) {
+    const back = encodeURIComponent(`/api/pay/checkout?plan=${encodeURIComponent(planId)}${product ? `&product=${encodeURIComponent(product)}` : ''}`);
+    return go(`/api/auth/google/start?return_to=${back}`);
+  }
+  const origin = env?.NEXT_PUBLIC_SITE_URL || url.origin;
+  const made = await stripeCheckout(env, {
+    planId,
+    amount: plan.amount,
+    origin,
+    cancelUrl: `${origin}/pricing/?checkout=cancelled`,
+    fetchImpl: (...a) => (env?.__payment_fetch ? env.__payment_fetch(...a) : fetch(...a)),
+  });
+  if (!made.ok) return reply({ error: made.error || 'stripe_error' }, made.error === 'missing_price' || made.error === 'unknown_plan' ? 400 : 503);
+  const planAmountCents = Math.round(plan.amount * 100);
+  const intro = Boolean(made.data?.total_details?.amount_discount);
+  await saveOrder(env, {
+    id: made.orderId, userId: user.id, tier: tierColumn(planId),
+    // The order holds what this first charge actually takes (intro coupon included),
+    // so both the readback and the webhook verify against the same number.
+    amountCents: planAmountCents - (made.data?.total_details?.amount_discount ?? 0), currency: 'usd', intro,
+    checkoutId: made.data.id, returnTo: '/account/',
+  });
+  await recordEvent(env, 'checkout_started', '/pricing/', { tier: tierColumn(planId), plan_id: planId, order_id: made.orderId, provider: 'stripe', order_id_digest: await digest(made.orderId) }, user.id);
+  return go(made.data.url);
+}
+
+/** GET /api/pay/return?order=<id>&session_id=... — server-side readback of the original session. Never grants from the redirect itself. */
+export async function handleReturn(req, env, ctx) {
+  const url = new URL(req.url);
+  const orderId = url.searchParams.get('order');
+  const sessionId = url.searchParams.get('session_id');
+  if (!orderId || !sessionId) return reply({ error: 'bad_request' }, 400);
+  if (!env?.DB) return reply({ error: 'not_available' }, 503);
+  const order = await env.DB.prepare('SELECT * FROM orders WHERE id=?').bind(orderId).first();
+  if (!order || order.checkout_id !== sessionId) return reply({ error: 'order_mismatch' }, 403);
+  const user = await sessionUser(env, req);
+  if (!user || user.id !== order.user_id) return reply({ error: 'order_mismatch' }, 403);
+  const project = env?.SHIPSITE_PROJECT_ID;
+  const got = await stripeRequest(env, `/checkout/sessions/${sessionId}?expand[]=subscription`, {}, { project, fetchImpl: (...a) => (env?.__payment_fetch ? env.__payment_fetch(...a) : fetch(...a)), method: 'GET' });
+  if (!got.ok) return reply({ error: got.error }, 503);
+  const s = got.data;
+  const meta = s?.metadata ?? {};
+  if (meta.shipsite_project_id !== project || meta.shipsite_order_id !== order.id || s?.client_reference_id !== order.id) {
+    return reply({ error: 'project_mismatch' }, 403);
+  }
+  if (s?.payment_status !== 'paid' || s?.amount_total !== order.amount_cents || s?.currency !== order.currency) {
+    return reply({ error: 'payment_not_settled' }, 402);
+  }
+  await grantOrder(env, order, {
+    subscriptionId: typeof s.subscription === 'object' ? s.subscription?.id : s.subscription,
+    customerId: s.customer,
+    paymentIntent: s.payment_intent,
+  });
+  return go('/account/?checkout=success');
+}
+
+/** GET /api/pay/plan — the signed-in buyer's current entitlement. */
+export async function handlePlan(req, env, ctx) {
+  const user = await sessionUser(env, req);
+  if (!user) return reply({ plan: null });
+  if (!env?.DB) return reply({ plan: null });
+  const row = await env.DB.prepare(
+    `SELECT tier, status, period_end, cancel_at_period_end FROM plans
+     WHERE user_id=? AND status='active' AND period_end > ? ORDER BY period_end DESC LIMIT 1`,
+  ).bind(user.id, Math.floor(Date.now() / 1000)).first();
+  return reply(row ? { plan: { tier: row.tier, status: row.status, renews_at: row.period_end, cancel_at_period_end: Boolean(row.cancel_at_period_end) } } : { plan: null });
+}

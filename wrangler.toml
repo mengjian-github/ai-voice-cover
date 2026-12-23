@@ -22,6 +22,7 @@ binding = "CF_VERSION_METADATA"
 SHIPSITE_PROJECT_ID = "prj_8160eac3-d3d"
 NEXT_PUBLIC_SITE_URL = "https://prj-8160eac3-d3d-ai-voice-cover.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PUBLIC_SALES = "true"
 
 [env.preview]
 name = "aivoicecover-net-preview"
@@ -43,6 +44,7 @@ binding = "CF_VERSION_METADATA"
 SHIPSITE_PROJECT_ID = "prj_8160eac3-d3d"
 NEXT_PUBLIC_SITE_URL = "https://prj-8160eac3-d3d-ai-voice-cover.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PUBLIC_SALES = "true"
 
 [env.production]
 name = "aivoicecover-net"

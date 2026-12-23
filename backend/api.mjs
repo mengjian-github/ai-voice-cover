@@ -1,5 +1,22 @@
 import {auth} from './google.mjs';
 import {handleRelay,handleWebhook} from './relay.mjs';
+import {handleCheckout,handleReturn,handlePlan} from './checkout.mjs';
+import {PLAN_IDS_LIST,configuredPrices} from './plan-contract.mjs';
+
+/** The price ids checkout charges with, per plan, so /api/pay/status reports what is sellable. */
+function statusProducts(env){
+  const prices=configuredPrices(env);
+  return PLAN_IDS_LIST.map((planId)=>{
+    const price=prices[PLAN_IDS_LIST.planTier?.(planId)]??null;
+    return {plan:planId,price:priceFor(env,planId)};
+  }).filter((p)=>p.price);
+}
+function priceFor(env,planId){
+  const map=configuredPrices(env);
+  const tier=planId.split('-')[0];
+  const interval=planId.endsWith('-annual')?'annual':'monthly';
+  return map[tier]?.[interval]||null;
+}
 const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 const fail=(status,error)=>reply({error},status);
 const hex=bytes=>Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
@@ -17,10 +34,16 @@ export async function api(req,env){
  const go=location=>new Response(null,{status:302,headers:{Location:location,'Cache-Control':'no-store'}});
  if(['/api/auth/config','/api/auth/me','/api/auth/google/start','/api/auth/google/callback','/api/auth/logout'].includes(path))return auth(req,env);
  if(req.method==='GET')switch(path){
- case '/api/pay/status':return reply({keysBound:false,mode:env.SHIPSITE_ENVIRONMENT==='production'?'live':'test',project:env.SHIPSITE_PROJECT_ID,products:[]});
- case '/api/pay/checkout':case '/api/pay/portal':return h.get('Accept')?.includes('text/html')?go('/pricing/'):fail(503,'stripe_not_connected');
- case '/api/pay/return':return go('/pricing/?payment=unconfirmed');
- case '/api/pay/plan':return reply({tier:'free',limits:{enhanced_exports:0}});
+ case '/api/pay/status':{
+  const key=env.PAYMENT_TEST_SECRET_KEY||env.PAYMENT_SECRET_KEY||'';
+  const keysBound=Boolean(key&&env.PAYMENT_PROVIDER);
+  const mode=key.startsWith('rk_live_')||key.startsWith('sk_live_')?'live':'test';
+  return reply({keysBound,mode,project:env.SHIPSITE_PROJECT_ID,products:statusProducts(env)});
+ }
+ case '/api/pay/checkout':return handleCheckout(req,env);
+ case '/api/pay/portal':return h.get('Accept')?.includes('text/html')?go('/account/'):reply({portal:'/account/'});
+ case '/api/pay/return':return handleReturn(req,env);
+ case '/api/pay/plan':return handlePlan(req,env);
  }
  if(req.method!=='POST')return fail(404,'not_found');
  // Signed payment notifications arrive without an Origin header, so they are
