@@ -37,7 +37,7 @@ export default function PricingPage({config, content: c, route}: NativeRouteProp
                   period=""
                   billing={undefined}
                   terms={null}
-                  features={['One vocal edit at a time', 'Record or upload with a backing track', 'Compare original and effect', 'Basic WAV download', 'No account or card']}
+                  features={['One vocal edit at a time', 'Record or upload with a backing track', 'No account or card']}
                   action={<a className="ss-primary" href="/">{c.ctas?.[0]?.label ?? 'Open the free editor'}</a>}
                 />
                 <PlanCard
