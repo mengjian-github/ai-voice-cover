@@ -6,7 +6,7 @@ import type {uiStringsFor} from '../../lib/ui-strings';
 import {rate,time,decode,mixResult,release,type Mix} from './sound';
 type UiStrings=ReturnType<typeof uiStringsFor>['studio'];
 const defaults={pitch:0,form:-2,vocal:100,level:60,delay:0};
-const presets={velvet:[0,-2],lift:[2,1],neutral:[0,0]};
+const presets={singing:[0,-3],velvet:[0,-2],lift:[2,1],neutral:[0,0]};
 function Listen({mix,u}:{mix:Mix;u:UiStrings}){
  const [side,setSide]=useState(1),[pos,position]=useState(0),[playing,play]=useState(false),[error,fail]=useState(false);
  const audio=useRef<(HTMLAudioElement|null)[]>([]),box=useRef<HTMLDivElement>(null);
@@ -29,9 +29,9 @@ function Listen({mix,u}:{mix:Mix;u:UiStrings}){
  <p>How did the same note sound? <a href="/contact/" target="_blank" rel="noopener">Send optional feedback (new tab)</a>. Your message does not grant permission to publish it.</p>
  </div>
 }
-export default function Editor({u}:{u:UiStrings}){
+export default function Editor({u,defaultPreset='velvet'}:{u:UiStrings;defaultPreset?:keyof typeof presets}){
  const [voice,setVoice]=useState<File>(),[back,setBack]=useState<File>(),[over,drag]=useState(false);
- const [settings,set]=useState(defaults),[effect,preset]=useState<keyof typeof presets>('velvet');
+ const [settings,set]=useState(defaults),[effect,preset]=useState<keyof typeof presets>(defaultPreset);
  const [busy,progress]=useState<number|null>(null),[mix,result]=useState<Mix>(),[error,fail]=useState('');
  const [mic,record]=useState<number|null>(null),rec=useRef<MediaRecorder|null>(null);
  const worker=useRef<Worker|null>(null),runId=useRef(0),options=useRef<HTMLDetailsElement>(null);
@@ -94,7 +94,7 @@ export default function Editor({u}:{u:UiStrings}){
  </Dropzone>:<div className={'tracks'+(over?' drag-over':'')}>
  <div><b>{u.file}</b><span>{voice.name}</span><label className="ss-file quiet">{u.replace}{picker()}</label></div>
  <div><b>{u.back}</b>{back&&<span>{back.name}</span>}<label className="ss-file quiet">{back?u.replace:u.addBack}{picker(true)}</label></div>
- <div className="utilities">{back&&<><button className="quiet" disabled={locked} onClick={()=>{clear();setBack(voice);setVoice(back)}}>{u.swap}</button><button className="quiet" disabled={locked} onClick={()=>{clear();setBack(undefined)}}>{u.remove}</button></>}<button className="quiet" disabled={locked} onClick={()=>{clear();setBack(undefined);setVoice(undefined);set(defaults);preset('velvet')}}>{u.reset}</button></div>
+ <div className="utilities">{back&&<><button className="quiet" disabled={locked} onClick={()=>{clear();setBack(voice);setVoice(back)}}>{u.swap}</button><button className="quiet" disabled={locked} onClick={()=>{clear();setBack(undefined)}}>{u.remove}</button></>}<button className="quiet" disabled={locked} onClick={()=>{clear();setBack(undefined);setVoice(undefined);set(defaults);preset(defaultPreset)}}>{u.reset}</button></div>
  </div>}
  </div>
  {error&&<p role="alert">{error}</p>}

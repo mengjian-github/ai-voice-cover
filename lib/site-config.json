@@ -247,6 +247,17 @@
       "navLabel": "Formant shifter",
       "lastModified": "2026-09-15",
       "canonical": "/formant-shifter/"
+    },
+    {
+      "path": "/ai-singing-voice-changer/",
+      "contentKey": "ai-singing-voice-changer",
+      "role": "tool_variant",
+      "title": "AI Singing Voice Changer | Local Tone, Pitch & WAV Export",
+      "description": "Change a sung take's tone or pitch with a singing preset. Compare original and processed vocals at the same second over a backing track. Export WAV locally.",
+      "index": true,
+      "navLabel": "Singing Voice Changer",
+      "lastModified": "2026-12-23",
+      "canonical": "/ai-singing-voice-changer/"
     }
   ],
   "nav": [
@@ -261,6 +272,10 @@
     {
       "label": "Formant shifter",
       "href": "/formant-shifter/"
+    },
+    {
+      "label": "Singing Voice Changer",
+      "href": "/ai-singing-voice-changer/"
     }
   ],
   "navGroups": [],
@@ -705,6 +720,10 @@
           "kind": "select",
           "label": "Vocal effect",
           "options": [
+            {
+              "value": "singing",
+              "label": "Singing"
+            },
             {
               "value": "velvet",
               "label": "Velvet"

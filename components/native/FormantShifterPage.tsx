@@ -17,7 +17,7 @@ export default function FormantShifterPage({config,content:c,route}:NativeRouteP
  {c.dateModified&&<p className="doc-updated"><small><time dateTime={c.dateModified}>{`Last updated ${new Date(`${c.dateModified}T00:00:00Z`).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}`}</time></small></p>}
  <Section id="guide" title="How to use this tool">
  <p>Formant shifter runs on the same editor as the home page. Load the take you have permission to edit, set Formants (a semitone is the default; −24 to +24), leave Pitch at 0 st for a vowel change, and press Apply shifts. The compare keeps the same position, so you hear the vowel change without a pitch change.</p>
- <p><a href="/">Run it in the vocal editor</a> · <a href="/about/">How the editor works</a></p>
+ <p><a href="/">Run it in the vocal editor</a> · <a href="/ai-singing-voice-changer/">Change a sung take's tone or pitch with the singing preset</a> · <a href="/about/">How the editor works</a></p>
  </Section>
  {guide.map((s,index)=>index%2===0?<Section key={s.id}>
  <Cards>{guide.slice(index,index+2).map(s2=><section key={s2.id} id={s2.id} className="ss-stack">

@@ -1,0 +1,82 @@
+{
+  "title": "AI Singing Voice Changer | Local Tone, Pitch & WAV Export",
+  "description": "Change a sung take's tone or pitch with a singing preset. Compare original and processed vocals at the same second over a backing track. Export WAV locally.",
+  "h1": "AI Singing Voice Changer for a Recorded Sung Take",
+  "heroText": "This ai singing voice changer adjusts the pitch and formants of a recorded dry vocal right in your browser. It uses local voice effects rather than a conversion model, accepts WAV and MP3 input, and works offline once the editor has loaded, with no upload or account.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "preset",
+      "title": "Try the singing voice preset",
+      "body": "The embedded vocal editor below opens with the singing preset selected. Choose your recording under the vocal file role, then use pitch shift for the note height and formant shift for vowel resonance. These are the editor’s existing controls, not a separate singer-conversion model. The preset changes vocal tone; your original performance and phrasing remain the material being edited."
+    },
+    {
+      "id": "compare",
+      "title": "Compare at the same second",
+      "body": "Start playback on a clearly marked phrase and listen to its processed version. Switch to the original vocal without restarting or seeking, then switch back. The comparison is only useful if both versions stay at one shared playback position: the playhead should keep moving, the vocal timing should stay aligned and any backing playback should continue without jumping or restarting."
+    },
+    {
+      "id": "one-change",
+      "title": "Pitch and formants, one change at a time",
+      "body": "Follow the editor’s Try a pitch shift and Try a formant shift guidance, but isolate each test. Make one change, listen, then return that control to its starting value before testing the other. Judge both on a held vowel and on the consonant that follows it. Pitch can move the sung notes while formants change the resonance color of the vowels, so listening to them separately makes it easier to hear which control produced the result.",
+      "items": [
+        {
+          "title": "Listen for a vowel you want to keep",
+          "body": "If a shift makes the vowel feel unfamiliar rather than brighter or darker, return to the starting value and try a smaller movement. For more focused resonance work, see the [formant shifter](/formant-shifter/)."
+        }
+      ]
+    },
+    {
+      "id": "backing",
+      "title": "Add the backing track after the voice check",
+      "body": "Begin by recording vocals or importing a dry original vocal and checking it alone. Add a separate backing track afterward, then assign the file roles again if the editor needs correcting. Balance the mix levels only after you can hear that the backing is not changing pitch or resonance with the vocal. Effects belong on the vocal track; the backing track should stay in its original key and keep its own timing."
+    },
+    {
+      "id": "not-fit",
+      "title": "When this tool is not the right fit",
+      "body": "The singing preset does not turn a speaking sample into a singer. It also cannot automatically separate a vocal from a finished mixed song, so bring a dry vocal you recorded yourself or have permission to edit. Celebrity imitation, voice cloning and downloads from third-party links are outside the editor’s scope."
+    },
+    {
+      "id": "export",
+      "title": "Export a WAV",
+      "body": "When you prefer a version in the comparison, export the chosen vocal-and-backing mix as a local WAV and download it to your device. For a practical check, export right after the same-second comparison, open the file in a system player and confirm that it is complete and non-silent, matches the mix’s duration and keeps the vocal timing and backing intact. Download the file before closing the tab."
+    },
+    {
+      "id": "use-tool",
+      "title": "Take your next step in the editor",
+      "body": "Use the preset-loaded editor above to process your dry vocal, check it against the original and build the mix you want to keep.",
+      "items": [
+        {
+          "title": "Change your singing voice now",
+          "body": "Scroll to the editor and try one pitch or formant adjustment on your own take."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does my vocal need to be completely dry, with no reverb?",
+      "answer": "A clean recording with little room sound gives the clearest result, because reverb baked into the recording is carried along with the changed voice. A lightly produced take still works; you judge by ear whether the color fits."
+    },
+    {
+      "question": "Can I use this without a backing track?",
+      "answer": "Yes. The vocal check and comparison work on a dry vocal alone, and the backing track is only there for when you want to hear the processed voice in the context of the mix."
+    },
+    {
+      "question": "Which file formats can I import?",
+      "answer": "The editor accepts WAV and MP3 recordings for the vocal and backing roles."
+    },
+    {
+      "question": "What does the export contain?",
+      "answer": "A WAV file of the vocal-and-backing mix you chose, written locally in your browser and downloaded to your device."
+    },
+    {
+      "question": "Does editing require an internet connection?",
+      "answer": "Once the editor has loaded, processing, comparison and export all run offline on your device."
+    },
+    {
+      "question": "Will my vocal stay in time after processing?",
+      "answer": "Yes. Pitch and formant shifts change tone without altering the timing of your performance, so the vocal stays aligned with the playhead and any backing track."
+    }
+  ]
+}

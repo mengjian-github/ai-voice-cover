@@ -48,7 +48,7 @@
     {
       "id": "run-it",
       "title": "Run the test on your own take",
-      "body": "Load a take below, hold Pitch at 0, and move Formants on a sustained 'ah' to hear your vowel tone change without the notes moving."
+      "body": "Load a take below, hold Pitch at 0, and move Formants on a sustained 'ah' to hear your vowel tone change without the notes moving. Working from a complete recorded take instead of one vowel? The [AI singing voice changer](/ai-singing-voice-changer/) runs this same editor with the singing preset selected, for pitch and vowel changes over a fixed-key backing."
     }
   ],
   "faq": [
