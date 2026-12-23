@@ -9,6 +9,6 @@ export function SiteHeader({config,currentPath}:{config:SiteConfig;currentPath:s
  const u=uiStringsFor(config.language);
  const path=usePathname()||currentPath;
  const links=config.nav.map(l=><a key={l.href} href={l.href} aria-current={l.href===path?'page':undefined}>{l.label}</a>);
- return <><a className="skip" href="#main">{u.skip}</a><Header brand={<Brand config={config}/> } links={links} actions={<AccountArea/>} drawerActions={<AccountArea layout="list"/>} menuLabel={u.menu}/></>
+ return <><a className="skip" href="#main">{u.skip}</a><Header brand={<Brand config={config}/> } links={links} actions={<AccountArea/>} menuLabel={u.menu}/></>
 }
 export function SiteFooter({config}:{config:SiteConfig}){return <Footer smallprint={config.footerNote}><Brand config={config}/>{config.footerGroups?.map(group=><div key={group.title}><strong>{group.title}</strong>{group.links.map(l=><a key={l.href} href={l.href}>{l.label}</a>)}</div>)}</Footer>}

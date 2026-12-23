@@ -27,7 +27,7 @@ export default function PricingPage({config, content: c, route}: NativeRouteProp
             <section key={s.id} id={s.id}>
               <h2>{s.title}</h2>
               <p>{inline(s.body)}</p>
-              <Plans periods={{month: u.monthly ?? 'Monthly', year: u.yearly ?? 'Yearly'}}>
+              <Plans periods={{month: 'Monthly', year: 'Yearly'}}>
                 <PlanCard
                   name={u.free}
                   price="$0"
