@@ -1,4 +1,5 @@
 import {Container, inline, Faq, Plans, PlanCard} from '../Layout';
+import type {ReactNode} from 'react';
 import {SiteHeader, SiteFooter} from '../site/SiteChrome';
 import CheckoutNotice from './CheckoutNotice';
 import {uiStringsFor} from '@/lib/ui-strings';
@@ -36,13 +37,13 @@ export default function PricingPage({config, content: c, route}: NativeRouteProp
                   period=""
                   billing={undefined}
                   terms={null}
-                  features={[s.body]}
+                  features={['One vocal edit at a time', 'Record or upload with a backing track', 'Compare original and effect', 'Basic WAV download', 'No account or card']}
                   action={<a className="ss-primary" href="/">{c.ctas?.[0]?.label ?? 'Open the free editor'}</a>}
                 />
                 <PlanCard
                   name="Creator"
-                  price="$8.99"
-                  period="/month"
+                  price="$1.99"
+                  period={<s>$8.99</s>}
                   billing="month"
                   featured
                   terms="$1.99 for the first month for first-time customers, then $8.99/month."
@@ -51,8 +52,8 @@ export default function PricingPage({config, content: c, route}: NativeRouteProp
                 />
                 <PlanCard
                   name="Creator"
-                  price="$89.90"
-                  period="/year"
+                  price="$7.49"
+                  period={<>/mo <span className="ss-plan-save">Save 17%</span></>}
                   billing="year"
                   terms="$7.49 a month equivalent, billed $89.90 yearly."
                   features={['30 uses per month', '30 enhanced 24-bit WAV exports per month', '10 local project slots']}

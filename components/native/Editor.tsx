@@ -19,7 +19,7 @@ function Listen({mix,u}:{mix:Mix;u:UiStrings}){
  return <div className="listen" data-tool-output="" data-state="result" ref={box}>
  <div className="transport"><strong>{u.mix}</strong><select id="mode" data-tool-input="mode" aria-label={u.mode} value={side?'processed':'original'} onChange={e=>change(+(e.target.value==='processed'))}><option value="processed">{u.processed}</option><option value="original">{u.original}</option></select>
  <button className="play" data-playing={playing} onClick={()=>playing?active().pause():start(active())}>{playing?u.pause:u.play}</button>
- <a data-shipsite-export="wav" className="ss-primary export" download="vocal-mix.wav" href={mix.urls[1]}>{u.download}</a></div>
+ <a data-shipsite-export="wav" className="ss-primary export" download="vocal-mix.wav" href={mix.urls[1]} onClick={()=>trackEvent("export",{format:"wav"})}>{u.download}</a></div>
  {error&&<p role="alert">{u.audioFail}</p>}
  <div className="waves">{mix.paths.map((d,i)=><div key={i} data-listening={i===side}>
  <audio ref={el=>{audio.current[i]=el}} preload="auto" src={mix.urls[i]} onPlay={()=>play(true)} onPause={e=>{if(e.currentTarget===active()){play(false);position(e.currentTarget.currentTime)}}} onEnded={()=>{position(0);active().currentTime=0;play(false)}}/>
