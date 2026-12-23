@@ -1,21 +1,17 @@
 import {auth} from './google.mjs';
 import {handleRelay,handleWebhook} from './relay.mjs';
 import {handleCheckout,handleReturn,handlePlan} from './checkout.mjs';
-import {PLAN_IDS_LIST,configuredPrices} from './plan-contract.mjs';
+import {PLAN_IDS,PLAN_IDS_LIST,configuredPrices} from './plan-contract.mjs';
 
 /** The price ids checkout charges with, per plan, so /api/pay/status reports what is sellable. */
 function statusProducts(env){
-  const prices=configuredPrices(env);
-  return PLAN_IDS_LIST.map((planId)=>{
-    const price=prices[PLAN_IDS_LIST.planTier?.(planId)]??null;
-    return {plan:planId,price:priceFor(env,planId)};
-  }).filter((p)=>p.price);
-}
-function priceFor(env,planId){
-  const map=configuredPrices(env);
-  const tier=planId.split('-')[0];
-  const interval=planId.endsWith('-annual')?'annual':'monthly';
-  return map[tier]?.[interval]||null;
+ const prices=configuredPrices(env);
+ return PLAN_IDS_LIST.map((planId)=>{
+  const plan=PLAN_IDS[planId];
+  if(!plan)return null;
+  const price=prices[plan.tier]?.[plan.interval==='year'?'annual':'monthly']??null;
+  return price?{plan:planId,price}:null;
+ }).filter(Boolean);
 }
 const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 const fail=(status,error)=>reply({error},status);
