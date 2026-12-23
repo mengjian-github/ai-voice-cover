@@ -245,7 +245,12 @@ export async function handleCheckout(req, env, ctx) {
     cancelUrl: `${origin}/pricing/?checkout=cancelled`,
     fetchImpl: (...a) => (env?.__payment_fetch ? env.__payment_fetch(...a) : fetch(...a)),
   });
-  if (!made.ok) return reply({ error: made.error || 'stripe_error' }, made.error === 'missing_price' || made.error === 'unknown_plan' ? 400 : 503);
+  if (!made.ok) {
+    // A non-redirecting refusal (unknown plan, unconfigured price, provider
+    // error) still must give a browser navigation a page, not raw JSON.
+    if (isBrowserNavigation(req)) return checkoutRefusalRedirect(url, 'unavailable');
+    return reply({ error: made.error || 'stripe_error' }, made.error === 'missing_price' || made.error === 'unknown_plan' ? 400 : 503);
+  }
   const planAmountCents = Math.round(plan.amount * 100);
   const intro = Boolean(made.data?.total_details?.amount_discount);
   await saveOrder(env, {
