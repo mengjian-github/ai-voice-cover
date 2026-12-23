@@ -37,7 +37,7 @@ export default function PricingPage({config, content: c, route}: NativeRouteProp
                   period=""
                   billing={undefined}
                   terms={null}
-                  features={['One vocal edit at a time', 'Record or upload with a backing track', 'No account or card']}
+                  features={['No account or card']}
                   action={<a className="ss-primary" href="/">{c.ctas?.[0]?.label ?? 'Open the free editor'}</a>}
                 />
                 <PlanCard
@@ -46,7 +46,6 @@ export default function PricingPage({config, content: c, route}: NativeRouteProp
                   period={<s>$8.99</s>}
                   billing="month"
                   featured
-                  terms="$1.99 for the first month for first-time customers, then $8.99/month."
                   features={['30 uses per month', '30 enhanced 24-bit WAV exports per month', '10 local project slots']}
                   action={checkout('creator', 'Get Creator')}
                 />
