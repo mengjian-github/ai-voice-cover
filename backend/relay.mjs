@@ -8,6 +8,8 @@
 // actual event is fulfilled only in live mode and only when the durable order,
 // purchaser, plan, currency and amount all match; fulfillment is idempotent so a
 // replay (direct or relay) grants once. Nothing is granted from a redirect.
+// Both paths check the signature before anything else: a signature that does
+// not verify answers 400 invalid_signature (a refusal), never a throw.
 
 const TOLERANCE_SECONDS = 300;
 const PROBE_TYPE = "shipsite.relay.probe";
@@ -255,9 +257,14 @@ async function fulfillInTxn(event, env, project, type, obj, eventId, now) {
  * for that path; without it the request fails closed.
  */
 async function handleSigned(rawBody, header, secret, env) {
-  if (!secret) return reply({ error: "relay_secret_missing" }, 503);
+  // A wrong signature is a refusal the provider must not retry: check it
+  // first, before any secret, database or event handling, and answer 400.
   const valid = await verifyStripeSignature(secret, header, rawBody);
-  if (!valid) return reply({ error: "invalid_signature" }, 403);
+  if (!valid) return reply({ error: "invalid_signature" }, 400);
+  // A valid signature over this site's own secret: no signing secret on this
+  // Worker means the account's webhook was never registered here — an
+  // upstream/setup failure the provider retries (503), not a bad request.
+  if (!secret) return reply({ error: "relay_secret_missing" }, 503);
   let event;
   try {
     event = JSON.parse(rawBody);
