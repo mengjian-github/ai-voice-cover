@@ -25,6 +25,12 @@ export const TIERS = Object.freeze([
 ]);
 
 export const PLAN_IDS = Object.freeze({
+  // The contract's own tier ids (pricing.md): every checkout link uses these.
+  "creator": { tier: "creator", interval: "month", amount: 8.99 },
+  "creator-year": { tier: "creator", interval: "year", amount: 89.9 },
+  "studio": { tier: "studio", interval: "month", amount: 24.99 },
+  "studio-year": { tier: "studio", interval: "year", amount: 249.9 },
+  // Older page-side spellings, kept as aliases so nothing that links them breaks.
   "creator-monthly": { tier: "creator", interval: "month", amount: 8.99 },
   "creator-annual": { tier: "creator", interval: "year", amount: 89.9 },
   "studio-monthly": { tier: "studio", interval: "month", amount: 24.99 },

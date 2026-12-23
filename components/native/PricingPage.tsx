@@ -1,5 +1,6 @@
 import {Container, inline, Faq, Plans, PlanCard} from '../Layout';
 import {SiteHeader, SiteFooter} from '../site/SiteChrome';
+import CheckoutNotice from './CheckoutNotice';
 import {uiStringsFor} from '@/lib/ui-strings';
 import type {NativeRouteProps} from './registry';
 
@@ -11,14 +12,15 @@ import type {NativeRouteProps} from './registry';
  */
 export default function PricingPage({config, content: c, route}: NativeRouteProps) {
   const u = uiStringsFor(config.language);
-  const checkout = (plan: string, label: string, offer?: string) => (
-    <a href={`/api/pay/checkout?plan=${plan}${offer ? `&offer=${offer}` : ''}`} data-shipsite-checkout data-product={plan} {...(offer ? {'data-offer': offer} : {})} className="ss-primary">{label}</a>
+  const checkout = (plan: string, label: string) => (
+    <a href={`/api/pay/checkout?plan=${plan}`} data-shipsite-checkout data-product={plan} className="ss-primary">{label}</a>
   );
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <Container className="document pricing">
+          <CheckoutNotice />
           <div className="doc-title">
             <h1>{c.h1}</h1>
             <p>{c.heroText}</p>
@@ -45,7 +47,7 @@ export default function PricingPage({config, content: c, route}: NativeRouteProp
                   featured
                   terms="$1.99 for the first month for first-time customers, then $8.99/month."
                   features={['30 uses per month', '30 enhanced 24-bit WAV exports per month', '10 local project slots']}
-                  action={checkout('creator-monthly', 'Get Creator', 'creator-first-month')}
+                  action={checkout('creator', 'Get Creator')}
                 />
                 <PlanCard
                   name="Creator"
@@ -54,7 +56,7 @@ export default function PricingPage({config, content: c, route}: NativeRouteProp
                   billing="year"
                   terms="$7.49 a month equivalent, billed $89.90 yearly."
                   features={['30 uses per month', '30 enhanced 24-bit WAV exports per month', '10 local project slots']}
-                  action={checkout('creator-annual', 'Get Creator yearly')}
+                  action={checkout('creator-year', 'Get Creator yearly')}
                 />
                 <PlanCard
                   name="Studio"
@@ -63,7 +65,7 @@ export default function PricingPage({config, content: c, route}: NativeRouteProp
                   billing="month"
                   terms="$24.99/month."
                   features={['120 uses per month', '120 enhanced 24-bit WAV exports per month', 'Save 40 projects locally', 'Batch up to 8 exports at once']}
-                  action={checkout('studio-monthly', 'Get Studio')}
+                  action={checkout('studio', 'Get Studio')}
                 />
                 <PlanCard
                   name="Studio"
@@ -72,7 +74,7 @@ export default function PricingPage({config, content: c, route}: NativeRouteProp
                   billing="year"
                   terms="$20.83 a month equivalent, billed $249.90 yearly."
                   features={['120 uses per month', '120 enhanced 24-bit WAV exports per month', 'Save 40 projects locally', 'Batch up to 8 exports at once']}
-                  action={checkout('studio-annual', 'Get Studio yearly')}
+                  action={checkout('studio-year', 'Get Studio yearly')}
                 />
               </Plans>
             </section>

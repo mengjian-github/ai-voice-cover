@@ -55,6 +55,10 @@ main ol.ss-stack>li{max-width:68ch}.ss-section p+p{margin-top:1em}main .ss-secti
 .ss-card-points{margin:0 0 12px;padding:0;display:grid;gap:8px;list-style:none}
 .ss-card-points li{max-width:none;margin:0;padding-inline-start:20px;position:relative}
 .ss-card-points li::before{content:"";position:absolute;inset:9px auto auto 4px;width:7px;height:7px;border-radius:50%;background:#941649}
+.ss-checkout-notice{margin:0 0 18px;max-width:none;background:#ffe5ed;border:1px solid #e8bbca;border-radius:14px;padding:14px 16px;display:grid;gap:6px;font-size:16px;line-height:1.5;color:#250019}
+.ss-checkout-notice p{max-width:none;margin:0}
+.ss-checkout-notice strong{color:#941649}
+.ss-checkout-notice a{text-decoration:underline;font-weight:650}
 .ss-steps{counter-reset:ssstep;list-style:none;padding:0;margin:18px 0 10px;display:grid;gap:14px}
 .ss-steps li{counter-increment:ssstep;position:relative;padding:16px 18px 16px 64px;background:#ffe5ed;border-radius:16px;max-width:none;margin:0}
 .ss-steps li::before{content:counter(ssstep);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;background:#941649;color:#fff;font-family:'Unbounded Variable',sans-serif;display:grid;place-items:center;font-size:15px;font-weight:700}

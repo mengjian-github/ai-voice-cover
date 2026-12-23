@@ -184,16 +184,54 @@ async function grantOrder(env, order, extra) {
 
 // ---- routes ----------------------------------------------------------------
 
+/**
+ * Whether the request came from a real browser navigation (a link the visitor
+ * clicked) rather than a page's own fetch/XHR. A browser navigation carries
+ * `Accept: text/html` and/or the `Sec-Fetch-Mode: navigate` header; an XHR or
+ * `fetch()` from the page does not.
+ */
+function isBrowserNavigation(req) {
+  const accept = req.headers.get('accept') || '';
+  const mode = req.headers.get('sec-fetch-mode') || '';
+  return accept.includes('text/html') || mode === 'navigate';
+}
+
+/**
+ * A refusal answered to a visitor's click: a 303 to a page of the site that
+ * says, in plain words, what happened and links back — never raw JSON. The
+ * plan stays in the query so the page can name it, safely encoded.
+ */
+function checkoutRefusalRedirect(url, reason) {
+  const target = new URL('/pricing/', url.origin);
+  target.searchParams.set('checkout', reason);
+  const plan = url.searchParams.get('plan');
+  if (plan) target.searchParams.set('plan', plan);
+  return go(target.pathname + target.search);
+}
+
 /** GET /api/pay/checkout?plan=<id>&product=<id> — a hosted Stripe checkout, or an explicit refusal. */
 export async function handleCheckout(req, env, ctx) {
   const url = new URL(req.url);
   const planId = url.searchParams.get('plan');
   const product = url.searchParams.get('product');
   if (req.method !== 'GET') return reply({ error: 'method_not_allowed' }, 405);
-  if (!saleOpen(env)) return reply({ error: 'sales_closed' }, 403);
+  // A visitor opening this address by clicking must get a page, not raw JSON.
+  // The page's own fetch calls keep the JSON answer they expect.
+  if (!saleOpen(env)) {
+    if (isBrowserNavigation(req)) return checkoutRefusalRedirect(url, 'unavailable');
+    return reply({ error: 'sales_closed' }, 403);
+  }
   const plan = PLAN_IDS[planId];
-  if (!plan) return reply({ error: 'unknown_plan' }, 400);
-  if (product && product !== planId) return reply({ error: 'unknown_plan' }, 400);
+  if (!plan) {
+    if (isBrowserNavigation(req)) return checkoutRefusalRedirect(url, 'unavailable');
+    return reply({ error: 'unknown_plan' }, 400);
+  }
+  // The `product` check, when a product param is present, accepts the matching
+  // tier id (canonical or legacy alias both resolve to the same tier).
+  if (product && product !== planId && product !== plan.tier && product !== tierColumn(planId) && !PLAN_IDS[product]) {
+    if (isBrowserNavigation(req)) return checkoutRefusalRedirect(url, 'unavailable');
+    return reply({ error: 'unknown_plan' }, 400);
+  }
   const user = await sessionUser(env, req);
   if (!user) {
     const back = encodeURIComponent(`/api/pay/checkout?plan=${encodeURIComponent(planId)}${product ? `&product=${encodeURIComponent(product)}` : ''}`);
