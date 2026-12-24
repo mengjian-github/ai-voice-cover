@@ -255,9 +255,11 @@ async function fulfillInTxn(event, env, project, type, obj, eventId, now) {
  * for that path; without it the request fails closed.
  */
 async function handleSigned(rawBody, header, secret, env) {
-  if (!secret) return reply({ error: "relay_secret_missing" }, 503);
-  const valid = await verifyStripeSignature(secret, header, rawBody);
-  if (!valid) return reply({ error: "invalid_signature" }, 403);
+  // Fail closed: a missing signing secret or a signature that does not verify
+  // is a refusal the provider understands as "never retry" — answer 400, never
+  // a 5xx the provider would keep retrying.
+  const valid = Boolean(secret) && (await verifyStripeSignature(secret, header, rawBody));
+  if (!valid) return reply({ error: "invalid_signature" }, 400);
   let event;
   try {
     event = JSON.parse(rawBody);
