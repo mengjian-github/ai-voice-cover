@@ -45,6 +45,14 @@ SHIPSITE_PROJECT_ID = "prj_8160eac3-d3d"
 NEXT_PUBLIC_SITE_URL = "https://prj-8160eac3-d3d-ai-voice-cover.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PUBLIC_SALES = "true"
+# The preview catalog checkout charges with: the four tier prices on this
+# project's Stripe test-mode (backend/plan-contract.mjs configuredPrices).
+# Public price ids, not secrets; production never reads them.
+PAYMENT_PROVIDER = "stripe"
+PAYMENT_PRICE_CREATOR_MONTHLY = "price_1UpqsHGILeKe9Uoawu6ArqdM"
+PAYMENT_PRICE_CREATOR_ANNUAL = "price_1UpqsIGILeKe9UoaxR4xKhWD"
+PAYMENT_PRICE_STUDIO_MONTHLY = "price_1UpqsIGILeKe9Uoad5s66NWW"
+PAYMENT_PRICE_STUDIO_ANNUAL = "price_1UpqxuGILeKe9Uoarmd81bG1"
 
 [env.production]
 name = "aivoicecover-net"

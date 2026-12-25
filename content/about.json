@@ -28,6 +28,25 @@
       ]
     },
     {
+      "id": "how-to",
+      "title": "How to make an AI cover with your own voice",
+      "body": "An AI cover starts from your own singing, not from a text prompt: you record or import the line, keep the backing apart from it, then shape the pitch and vowel tone until the take sits where you want it. The [vocal editor](/) on the home page does all three steps on your device, and the [formant shifter page](/formant-shifter/) explains what vowel-tone control changes and what to listen for.",
+      "items": [
+        {
+          "title": "Step 1: record or import the dry vocal",
+          "body": "Sing the line alone — no accompaniment, no reverb — or import a take you already have. A dry vocal is what the editor changes; a finished mix would move the backing with the voice."
+        },
+        {
+          "title": "Step 2: keep the accompaniment on a separate track",
+          "body": "Add the instrumental as its own file so pitch and formant shifts apply to the voice only, and the backing stays in its original key while you work."
+        },
+        {
+          "title": "Step 3: adjust pitch and formant, then compare",
+          "body": "Move the pitch and formant controls a little at a time, then switch between the original and edited mix on the same syllable — the point where a wrong note or a thin vowel shows itself."
+        }
+      ]
+    },
+    {
       "id": "operator",
       "title": "Who runs it",
       "body": "AI Voice Cover is an independent site run by its owner, with no affiliation to the brands it names. If a mix sounds wrong, use the [contact form](/contact/) to describe what you heard and on which device."

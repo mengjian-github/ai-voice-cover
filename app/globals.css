@@ -105,7 +105,9 @@ main p,main li{text-wrap:pretty}@media(max-width:640px){.wordmark{font-size:14px
 main .about section{display:block}
 @media(min-width:980px){.pricing section:not(:has(.rates)){display:grid;grid-template-columns:1fr 2fr;gap:32px}}
 .ss-footer a{color:white}.ss-footer a:hover,.ss-footer a:focus-visible{color:var(--background);outline-color:white}.support form{background:var(--surface-alt)}
-.compare{width:100%;border-spacing:0;text-align:left;line-height:1.55}.compare caption{padding-block:20px;text-align:left;font-weight:700}.compare th,.compare td{padding:clamp(12px,2vw,24px);vertical-align:top}.compare tbody tr:nth-child(odd){background:#ffe5ed;color:#271322}.compare thead{background:#271322;color:white}.compare tbody th{width:28%}.compare a{text-decoration:underline}.compare time{display:block;font-weight:400;font-variant-numeric:tabular-nums}
+.compare{width:100%;table-layout:fixed;border-spacing:0;text-align:left;line-height:1.55}.compare caption{padding-block:20px;text-align:left;font-weight:700}.compare th,.compare td{padding:clamp(12px,2vw,24px);vertical-align:top;overflow-wrap:anywhere;word-break:break-word}.compare tbody tr:nth-child(odd){background:#ffe5ed;color:#271322}.compare thead{background:#271322;color:white}.compare tbody th{width:28%}.compare a{text-decoration:underline}.compare time{display:block;font-weight:400;font-variant-numeric:tabular-nums}
+/* A narrow screen gives a comparison table a floor under its columns: below it the table keeps its readable widths and its wrapper scrolls sideways, so no cell squeezes to a sliver. */
+@media(max-width:640px){.ss-scroll>.compare{min-width:34rem}.ss-scroll>.compare tbody th{width:36%}}
 .skip:focus{position:fixed;inset:12px auto auto var(--ss-gutter);background:var(--text);color:white;padding:12px 20px;z-index:20;border-radius:12px}
 main .ss-faq,main .ss-faq-item{border:0}
 main .ss-faq-item>summary{padding-block:18px;line-height:1.4;font-weight:650}
