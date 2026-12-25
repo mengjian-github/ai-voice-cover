@@ -14,6 +14,7 @@ import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
 import VocalPitchShifterPage from "./VocalPitchShifterPage";
+import AiMusicFromTextPage from "./AiMusicFromTextPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -36,5 +37,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund/": RefundPage,
   "/terms/": TermsPage,
   "/vocal-pitch-shifter/": VocalPitchShifterPage,
+  "/ai-music-generator-from-text-with-vocals/": AiMusicFromTextPage,
 };
 

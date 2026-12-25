@@ -118,7 +118,7 @@
     {
       "id": "export-next-steps",
       "title": "Export and next steps",
-      "body": "When the comparison is right, render the result and download the WAV on your device. Open the downloaded file in a system player rather than relying only on the browser preview. Confirm that the whole file is present, the audio is not silent, and its length matches the version you intended to export. Keep the download before closing the tab so the file is where you expect it.",
+      "body": "When the comparison is right, render the result and download the WAV on your device. Open the downloaded file in a system player rather than relying only on the browser preview. Confirm that the whole file is present, the audio is not silent, and its length matches the version you intended to export. Keep the download before closing the tab so the file is where you expect it. Starting from a generated song instead? [AI music generator from text with vocals](/ai-music-generator-from-text-with-vocals/) explains what a text-to-music generator actually makes and how this editor finishes that track.",
       "items": [
         {
           "title": "Local processing and privacy boundaries",

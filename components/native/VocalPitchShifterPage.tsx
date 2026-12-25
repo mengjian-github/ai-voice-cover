@@ -20,6 +20,7 @@ export default function VocalPitchShifterPage({config,content:c,route}:NativeRou
  })}
  </article>
  <p className="doc-more"><a href="/formant-shifter/">Formant shifter: change the vowel tone, keep the pitch</a> — the tone-only move on the same editor, with what to listen for and local WAV export.</p>
+ <p className="doc-more"><a href="/ai-music-generator-from-text-with-vocals/">AI music generator from text with vocals: what it makes and how to finish your cover</a> — where a generated vocal actually comes from, and how to finish that track on this editor.</p>
  </Container>
  <Closing id="return-to-editor" title={u.studio.editor} action={<a className="ss-primary" href="#studio">{u.returnTo}</a>}/></main><SiteFooter config={config}/></>
 }

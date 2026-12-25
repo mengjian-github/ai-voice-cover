@@ -258,6 +258,17 @@
       "navLabel": "Vocal Pitch Shifter",
       "lastModified": "2026-12-25",
       "canonical": "/vocal-pitch-shifter/"
+    },
+    {
+      "path": "/ai-music-generator-from-text-with-vocals/",
+      "contentKey": "ai-music-generator-from-text-with-vocals",
+      "role": "guide",
+      "title": "AI Music Generator from Text with Vocals: How It Works",
+      "description": "What an AI music generator from text with vocals makes, where the vocal track comes from, and how to finish an original-vocal cover in a free local editor.",
+      "index": true,
+      "navLabel": "AI music from text",
+      "lastModified": "2026-12-25",
+      "canonical": "/ai-music-generator-from-text-with-vocals/"
     }
   ],
   "nav": [
@@ -276,6 +287,10 @@
     {
       "label": "Vocal Pitch Shifter",
       "href": "/vocal-pitch-shifter/"
+    },
+    {
+      "label": "AI music from text",
+      "href": "/ai-music-generator-from-text-with-vocals/"
     }
   ],
   "navGroups": [],
