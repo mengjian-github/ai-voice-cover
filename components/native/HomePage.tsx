@@ -69,7 +69,7 @@ export default function HomePage({config,content:c,route}:NativeRouteProps){
  </figure>
  <section className="ss-stack">
  <h3>Does the note still fit the backing?</h3>
- <p>Apply Lift (+2 semitones), then compare the same phrase in Original and Processed with the backing unchanged.</p>
+ <p>Apply Lift (+2 semitones), then compare the same phrase in Original and Processed with the backing unchanged. When the whole line needs to sit in a new key rather than just a different tone, the <a href="/vocal-pitch-shifter/">vocal pitch shifter</a> moves every note by the same interval while Formants stay put.</p>
  <p>Does the “t” in “Stay” land on the beat in both versions, but the held “ay” clash with the chord only after Lift? Set Pitch back to 0 and apply again to check whether the clash disappears.</p>
  </section></Section>
         {practical.map(renderSection)}
