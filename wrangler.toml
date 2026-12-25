@@ -83,4 +83,4 @@ database_id = "393ec924-43b2-4e55-8e20-40c0e57a619a"
 [[env.production.d1_databases]]
 binding = "DB"
 database_name = "aivoicecover-net-production"
-database_id = "5a21dc66-14e6-406a-b825-c2e2054c326c"
+database_id = "5a21dc66-16e4-406a-b825-c2e2054c326c"

@@ -1,5 +1,5 @@
 import {auth} from './google.mjs';
-import {handleRelay,handleWebhook} from './relay.mjs';
+import {handleWebhook} from './relay.mjs';
 import {handleCheckout,handleReturn,handlePlan} from './checkout.mjs';
 import {PLAN_IDS,PLAN_IDS_LIST,configuredPrices} from './plan-contract.mjs';
 
@@ -45,7 +45,9 @@ export async function api(req,env){
  // Signed payment notifications arrive without an Origin header, so they are
 // dispatched above the cross-site guard; both paths verify the signature over
 // the raw body and fail closed when their secret is not bound.
-if(path==='/api/pay/relay')return handleRelay(req,env);
+// /api/pay/relay is mounted in worker.mjs on lib/shipsite-relay.mjs, ahead of
+// this dispatch; reaching here means the relay secret is not bound: fail closed.
+if(path==='/api/pay/relay')return fail(503,'relay_not_configured');
 if(path==='/api/pay/webhook')return handleWebhook(req,env);
 if(h.has('Origin')&&h.get('Origin')!==origin||h.get('sec-fetch-site')==='cross-site')return fail(403,'invalid_origin');
  if(!['/api/_site/contact','/api/_site/events'].includes(path))return fail(404,'not_found');

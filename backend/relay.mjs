@@ -283,13 +283,31 @@ async function handleSigned(rawBody, header, secret, env) {
     return reply({ error: "relay_probe_mismatch" }, 403);
   }
 
-  return fulfill(event, env);
+  try {
+    const result = await fulfillStripeEvent(event, env);
+    return reply(result, 200);
+  } catch {
+    // Fulfillment did not commit: 503 so the provider retries.
+    return reply({ error: "fulfillment_unconfirmed" }, 503);
+  }
 }
 
-/** POST /api/pay/relay — OWNER_RELAY_SECRET. */
-export async function handleRelay(req, env) {
-  const rawBody = await readRawBody(req);
-  return handleSigned(rawBody, req.headers.get("Stripe-Signature"), env.OWNER_RELAY_SECRET, env);
+/**
+ * Shared fulfillment for both paths. Takes an ALREADY VERIFIED event (no
+ * signature or relay-secret check inside — the caller did that) and returns
+ * { received: true } only after the DB writes commit; throws on failure so the
+ * relay answers 503 fulfillment_unconfirmed and the provider retries.
+ * Dedupe (shipsite_pay_events by event id, plus per-order event_ids) is shared
+ * across the direct webhook and the relay, so a replay on either path grants once.
+ */
+export async function fulfillStripeEvent(event, env) {
+  const response = await fulfill(event, env);
+  if (!response || response.status >= 400) {
+    const status = response ? response.status : 0;
+    throw new Error(`fulfill_failed_${status}`);
+  }
+  const body = await response.json().catch(() => ({}));
+  return { received: true, ...body };
 }
 
 /** POST /api/pay/webhook — the direct path, its own signing secret. */
