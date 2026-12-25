@@ -25,6 +25,17 @@ const random = () => crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID()
 /** The signed-in user, or null. Reads the `session` cookie written by the Google flow. */
 export async function sessionUser(env, req) {
   const cookie = req.headers.get('Cookie') || '';
+  // Bridge session (shipsite_sessions, written by lib/shipsite-auth.mjs) first.
+  const b = /(?:^|;\s*)shipsite_session=([A-Za-z0-9_-]+)/.exec(cookie);
+  if (b && env?.DB) {
+    try {
+      const row = await env.DB.prepare(
+        `SELECT s.user_sub AS id, s.user_email AS email FROM shipsite_sessions s
+         WHERE s.token_hash = ? AND s.expires_at > ?`,
+      ).bind(await digest(b[1]), new Date().toISOString()).first();
+      if (row) return { id: row.id, email: row.email };
+    } catch {}
+  }
   const m = /(?:^|;\s*)session=([A-Za-z0-9_-]+)/.exec(cookie);
   if (!m || !env?.DB) return null;
   try {

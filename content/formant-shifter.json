@@ -49,6 +49,138 @@
       "id": "run-it",
       "title": "Run the test on your own take",
       "body": "Load a take below, hold Pitch at 0, and move Formants on a sustained 'ah' to hear your vowel tone change without the notes moving."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: brightening a dull verse",
+      "body": "Suppose you recorded a quiet verse late at night with the microphone close and slightly off-axis. On playback the consonants are clear but the vowel tone sits dull and boxed-in, and lifting the high shelf instead makes the breath noise hiss before the vocal gets any brighter. That is the classic case a formant move solves, because the dullness lives in the resonances, not in the overall balance. Here is how the session goes, in order, with the numbers that were used.",
+      "items": [
+        {
+          "title": "1. Isolate a candidate line",
+          "body": "Pick the phrase where the dullness bothers you most — usually the lowest sustained note of the verse, where the throat colour is strongest. Everything that follows is judged on that one line first, so you are listening to a few seconds you know well rather than hunting through a whole song."
+        },
+        {
+          "title": "2. Baseline pass with everything at zero",
+          "body": "Load the dry take, leave Formants at 0 and Pitch at 0, and press Apply shifts. Play Original and Processed from the same position: they should sound identical. If they do not, something else in the chain is already touching the audio, and you want to find that before adding a shift on top of it."
+        },
+        {
+          "title": "3. First shift: +2 st",
+          "body": "Move Formants to +2 and apply again. On the 'ah' the vowel should read a touch more open and forward, like the singer leant slightly towards the microphone. The notes stay where you sang them. If you can only describe the difference as 'louder', you have moved the wrong control — check that Pitch is still at 0."
+        },
+        {
+          "title": "4. Push until it breaks, then come back",
+          "body": "Try +5, then +8. Somewhere in there the tone stops sounding like a brighter room and starts sounding like a different, thinner person — sibilants sharpen into spits, and the chest resonance that made the line sit in the mix disappears. Note where that break happened, then set the shift roughly a third of the way back from it. In this example the break arrived near +8, so the keeper was +4."
+        },
+        {
+          "title": "5. Verify against the backing",
+          "body": "Add the backing as its own file and set its mix level. Play Original and Processed from the same timestamp with the backing audible. The shifted verse should now cut through the guitars or pads without the whole balance tipping brighter. If the accompaniment suddenly seems duller, the vocal change is doing its job; if the vocal now sounds like a guest on its own song, come back another semitone."
+        },
+        {
+          "title": "6. Confirm on the second system and export",
+          "body": "Bounce nothing yet: export the WAV, close the editor, reopen the file and listen on headphones and on whatever speakers you mixed on. A shift that only works on one pair of speakers is usually compensating for that pair, not for the take. When it holds on both, the setting goes into your notes for the whole song, because the microphone and the distance did not change between lines."
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "title": "Choosing the amount: a decision guide",
+      "body": "The right amount depends on what is wrong with the take, not on a number that is somehow correct. Use the table as a starting point, then trust the 'ah' test to settle it. Small moves are repairs; large moves are transformations, and they change how the singer is perceived, which is a decision about the song rather than about the recording.",
+      "table": {
+        "caption": "Starting points by goal (verify each with the 'ah' test on your own material)",
+        "columns": ["What you want", "Formants", "Pitch", "What you should hear", "If it goes wrong"],
+        "rows": [
+          {"cells": ["A dull, boxed verse cuts through", "+2 to +4 st", "0 st", "Vowel opens up, consonants unchanged", "Sibilants spit: step back 1 st"]},
+          {"cells": ["A harsh, nasal lead sits back", "−2 to −4 st", "0 st", "Throat resonance softens, warmth stays", "Words smear: halve the amount"]},
+          {"cells": ["Timbre variety for stacked doubles", "+3 or −3 st per layer", "0 st", "Each double reads as its own take", "Layers comb-filter: widen timing instead"]},
+          {"cells": ["Character voice on a hook", "+6 to +12 st", "0 st", "Clearly stylised, still intelligible", "Unintelligible: reduce and re-record the line"]},
+          {"cells": ["Correcting a mismatched doubled take", "±1 st", "0 st", "Doubles fuse into one body", "Phasey: check both takes share the microphone"]}
+        ]
+      }
+    },
+    {
+      "id": "material",
+      "title": "What the shift does to different material",
+      "body": "A formant move is not equally kind to every sound you can feed it, and knowing where it behaves helps you decide what belongs on the effect branch and what does not.",
+      "items": [
+        {
+          "title": "Sustained open vowels",
+          "body": "The best case. 'Ah', 'oh' and 'oo' carry their identity in two or three strong resonances, so shifting those resonances reads clearly as a vowel-colour change while the note stays put. This is why the quick test uses a sustained open vowel: it is the material the effect was shaped for."
+        },
+        {
+          "title": "Closed and fast vowels",
+          "body": "'Ee' and 'ih' have their energy packed into a narrow band that sits near the sibilants. Shifting them upward quickly tips intelligibility, because the vowel starts borrowing space from the consonants. Fast syllables give you less time to hear the colour anyway, so judge them by whether the words still read, not by whether the tone moved."
+        },
+        {
+          "title": "Consonants and breath",
+          "body": "Noise has no formants of its own, but the resonator that shaped the vowel also shaped the transition into and out of each consonant. Large upward shifts make 's' and 't' harder and breath whiter; large downward shifts soften them into the vowel. If a line survives the vowel test but the consonants grate, the amount is too large for that line even though the tone is right."
+        },
+        {
+          "title": "Harmony and doubles",
+          "body": "A third or a fifth sung by the same throat shares most of its resonances with the lead. Shifting a doubled line by a couple of semitones of formant separates it from the lead in a way an equaliser cannot, because it changes the timbre rather than the balance. That is the cheapest width trick the effect offers, and it needs no second microphone."
+        },
+        {
+          "title": "Backing instruments",
+          "body": "Keep them off the effect branch. Guitars, pads and bass are judged by their pitch relationship to the vocal, and although the tool never moves that pitch, smearing their resonances muddies the mix you are trying to judge against. Their only knob in this editor is the mix level."
+        }
+      ]
+    },
+    {
+      "id": "troubleshoot",
+      "title": "Troubleshooting",
+      "body": "Most results that disappoint come from one of a short list of causes. Work down it in order; each check takes seconds.",
+      "items": [
+        {
+          "title": "The processed take sounds robotic or hollow",
+          "body": "The amount is larger than the recording supports. Close mics and quiet rooms leave little room resonance to move, so the shifter fills the gap with its own colour. Halve the setting and add a conventional high shelf for the brightness you still want."
+        },
+        {
+          "title": "The notes moved after all",
+          "body": "Pitch is no longer at 0. Formants and pitch are separate controls on purpose, and a stray click or a preset recall is the usual culprit. Reset Pitch, re-apply, and redo the same-position compare; do not trust the previous apply."
+        },
+        {
+          "title": "The backing changed too",
+          "body": "The backing was loaded onto the effect branch instead of its own file. Re-add it as a separate input, check its mix level, and confirm with the same-position compare that only the singing shifts."
+        },
+        {
+          "title": "Words smear or lose intelligibility",
+          "body": "Downward shifts crowd the vowel into the consonants' space. Back the amount off until the words read clearly on first listen, then judge the tone; a colour you cannot follow lyrically is not usable however pleasant the 'ah' sounded."
+        },
+        {
+          "title": "Sibilance turned harsh",
+          "body": "Upward shifts brighten everything shaped by the vocal tract, including the noise parts. Either step the shift back, or de-ess the exported file afterwards — the shift has done its work by then, so a standard de-esser downstream is the honest place to tame it."
+        },
+        {
+          "title": "The export sounds different from the preview",
+          "body": "Apply shifts again after any control change, then export. The compare always plays the currently applied state, so if the preview you approved was made before a later adjustment, the file is right and the memory of the preview is what moved. Re-open the exported WAV and run the same-position compare on it to settle it."
+        },
+        {
+          "title": "The effect sounds fine soloed, wrong in the mix",
+          "body": "You tuned it against silence. A shifted vocal that flatters a dry monitor often sits on top of a dense arrangement like an overlaid stem. Re-run step 5 of the worked example with the backing at its delivery level, and let the blend, not the solo, decide the final semitone."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Where a formant shift stops",
+      "body": "It helps to know what the control cannot do, so you do not spend an evening asking it to.",
+      "items": [
+        {
+          "title": "It does not transpose the song",
+          "body": "Holding Pitch at 0 keeps the melody and the backing's key untouched by construction. If you need the song in another key, that is a pitch job with all the artefacts pitch shifting carries, and it is a different decision with different costs."
+        },
+        {
+          "title": "It does not turn one singer into another",
+          "body": "Identity lives in vibrato, phrasing, breath and timing as much as in resonance. Moving formants trades on the resonance part alone, which is why a large shift reads as a stylised voice rather than as an impersonation. Selling it as a singer replacement would be overselling; this page never does."
+        },
+        {
+          "title": "It does not repair a damaged recording",
+          "body": "Clipping, room echo and dropouts survive the shift and are usually made more obvious, because the tonal balance changes around them. Fix the capture problem first where it can be fixed, or re-record the line."
+        },
+        {
+          "title": "It cannot be undone from the exported file",
+          "body": "The export is ordinary audio. Keep your dry take; the settings that produced a good print are short notes — amount, mix level, the line they were judged on — and they are all you need to reproduce it."
+        }
+      ]
     }
   ],
   "faq": [

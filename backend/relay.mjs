@@ -1,7 +1,6 @@
-// The signed payment relay (POST /api/pay/relay) and its direct sibling
-// (POST /api/pay/webhook). Both accept a Stripe-Signature over
-// `${timestamp}.${rawBody}`, verified with a shared secret and a constant-time
-// comparison, and fail closed when the secret is absent.
+// Payment fulfillment, shared by the direct Stripe webhook (POST /api/pay/webhook,
+// verified here with STRIPE_WEBHOOK_SECRET) and the broker relay (POST /api/pay/relay,
+// verified by lib/shipsite-relay.mjs before fulfillStripeEvent is called).
 //
 // A probe (`shipsite.relay.probe`) is answered with 204 + X-Shipsite-Relay-Host
 // only for this site's project and host, and never touches business data. An
@@ -68,6 +67,8 @@ export async function verifyStripeSignature(secret, header, rawBody, tolerance =
 
 const reply = (data, status, headers = {}) =>
   Response.json(data, { status, headers: { "Cache-Control": "no-store", ...headers } });
+// An already verified event is acknowledged: { received: true } after the DB writes commit.
+const okReply = (extra, status) => reply({ received: true, ...extra }, status);
 
 /** Read the raw request body bytes (the signature covers these). */
 export async function readRawBody(req) {
@@ -106,7 +107,7 @@ const appendEvent = (eventIds, eventId) => {
  * Every gate is checked before any write; grants are idempotent so a replay
  * (the same event id, or a re-delivery) never grants twice.
  */
-async function fulfill(event, env) {
+export async function fulfillStripeEvent(event, env) {
   const db = env.DB;
   // No schema can hold this project's id: an actual event without one cannot
   // be proven to belong to this site, so it is refused, never granted.
@@ -127,7 +128,7 @@ async function fulfill(event, env) {
       )
       .bind(eventId)
       .first();
-    if (seen) return reply({ ok: true, granted: false, replay: true }, 200);
+    if (seen) return okReply({ granted: false, replay: true }, 200);
   }
 
   // Fulfillment itself is transactional (every check before its first write,
@@ -151,9 +152,9 @@ async function fulfillInTxn(event, env, project, type, obj, eventId, now) {
   if (type === "checkout.session.completed") {
     const order = await db.prepare("SELECT * FROM orders WHERE checkout_id=?").bind(obj.id).first();
     // No durable order for this checkout: acknowledge without side effects.
-    if (!order) return reply({ ok: true, granted: false }, 200);
-    if (order.status === "paid") return reply({ ok: true, granted: false, already: true }, 200);
-    if (alreadyProcessed(order.event_ids, eventId)) return reply({ ok: true, granted: false, replay: true }, 200);
+    if (!order) return okReply({ granted: false }, 200);
+    if (order.status === "paid") return okReply({ granted: false, already: true }, 200);
+    if (alreadyProcessed(order.event_ids, eventId)) return okReply({ granted: false, replay: true }, 200);
     const meta = obj.metadata ?? {};
     if (obj.metadata?.shipsite_project_id && obj.metadata.shipsite_project_id !== project)
     return reply({ error: "project_mismatch" }, 403);
@@ -161,7 +162,7 @@ async function fulfillInTxn(event, env, project, type, obj, eventId, now) {
     if (currency !== String(order.currency).toLowerCase()) return reply({ error: "currency_mismatch" }, 403);
     const amount = typeof obj.amount_total === "number" ? obj.amount_total : null;
     if (amount !== null && amount !== order.amount_cents) return reply({ error: "amount_mismatch" }, 403);
-    if (obj.payment_status && obj.payment_status !== "paid") return reply({ ok: true, granted: false }, 200);
+    if (obj.payment_status && obj.payment_status !== "paid") return okReply({ granted: false }, 200);
     // Purchaser: the durable order already binds the buyer (user_id / customer).
     const customer = typeof obj.customer === "string" ? obj.customer : order.customer_id;
     const subscription = typeof obj.subscription === "string" ? obj.subscription : order.subscription_id;
@@ -177,22 +178,22 @@ async function fulfillInTxn(event, env, project, type, obj, eventId, now) {
       )
       .bind(customer, subscription, now, now, appendEvent(order.event_ids, eventId), order.id)
       .first();
-    if (!paid) return reply({ ok: true, granted: false, already: true }, 200);
+    if (!paid) return okReply({ granted: false, already: true }, 200);
     await db
       .prepare(
         "INSERT INTO plans(user_id,order_id,customer_id,subscription_id,tier,status,period_start,period_end,cancel_at_period_end,last_event_at,verified_at) VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET order_id=excluded.order_id,status='active',period_end=excluded.period_end,last_event_at=excluded.last_event_at,verified_at=excluded.verified_at",
       )
       .bind(order.user_id, order.id, customer || `cus_${order.id}`, subscription || `sub_${order.id}`, order.tier, "active", now, periodEnd, 0, now, now)
       .run();
-    return reply({ ok: true, granted: true }, 200);
+    return okReply({ granted: true }, 200);
   }
 
   if (type === "invoice.paid") {
     const subscription = typeof obj.subscription === "string" ? obj.subscription : null;
-    if (!subscription) return reply({ ok: true, granted: false }, 200);
+    if (!subscription) return okReply({ granted: false }, 200);
     const plan = await db.prepare("SELECT * FROM plans WHERE subscription_id=?").bind(subscription).first();
-    if (!plan) return reply({ ok: true, granted: false }, 200);
-    if (alreadyProcessed(plan.event_ids ?? "[]", eventId)) return reply({ ok: true, granted: false, replay: true }, 200);
+    if (!plan) return okReply({ granted: false }, 200);
+    if (alreadyProcessed(plan.event_ids ?? "[]", eventId)) return okReply({ granted: false, replay: true }, 200);
     const periodEnd = obj.period_end ?? plan.period_end;
     await db
       .prepare("UPDATE plans SET status='active',period_end=?,last_event_at=?,verified_at=? WHERE subscription_id=?")
@@ -202,7 +203,7 @@ async function fulfillInTxn(event, env, project, type, obj, eventId, now) {
       .prepare("UPDATE orders SET last_event_at=?,verified_at=?,event_ids=? WHERE subscription_id=?")
       .bind(now, now, appendEvent("[]", eventId), subscription)
       .run();
-    return reply({ ok: true, granted: true }, 200);
+    return okReply({ granted: true }, 200);
   }
 
   if (type === "charge.refunded") {
@@ -213,23 +214,23 @@ async function fulfillInTxn(event, env, project, type, obj, eventId, now) {
       : chargeId
         ? await db.prepare("SELECT * FROM orders WHERE checkout_id=? OR customer_id=?").bind(chargeId, chargeId).first()
         : null;
-    if (!order) return reply({ ok: true, granted: false }, 200);
-    if (alreadyProcessed(order.event_ids, eventId)) return reply({ ok: true, granted: false, replay: true }, 200);
+    if (!order) return okReply({ granted: false }, 200);
+    if (alreadyProcessed(order.event_ids, eventId)) return okReply({ granted: false, replay: true }, 200);
     await db
       .prepare("UPDATE orders SET status='refunded',last_event_at=?,event_ids=? WHERE id=?")
       .bind(now, appendEvent(order.event_ids, eventId), order.id)
       .run();
     if (order.user_id)
       await db.prepare("UPDATE plans SET status='refunded',last_event_at=? WHERE order_id=?").bind(now, order.id).run();
-    return reply({ ok: true, granted: true, refunded: true }, 200);
+    return okReply({ granted: true, refunded: true }, 200);
   }
 
   if (type === "customer.subscription.deleted" || type === "customer.subscription.updated") {
     const subscription = typeof obj.id === "string" ? obj.id : null;
-    if (!subscription) return reply({ ok: true, granted: false }, 200);
+    if (!subscription) return okReply({ granted: false }, 200);
     const plan = await db.prepare("SELECT * FROM plans WHERE subscription_id=?").bind(subscription).first();
-    if (!plan) return reply({ ok: true, granted: false }, 200);
-    if (alreadyProcessed(plan.event_ids ?? "[]", eventId)) return reply({ ok: true, granted: false, replay: true }, 200);
+    if (!plan) return okReply({ granted: false }, 200);
+    if (alreadyProcessed(plan.event_ids ?? "[]", eventId)) return okReply({ granted: false, replay: true }, 200);
     if (type === "customer.subscription.deleted" || obj.status === "canceled") {
       await db
         .prepare("UPDATE plans SET status='canceled',cancel_at_period_end=1,last_event_at=? WHERE subscription_id=?")
@@ -243,11 +244,11 @@ async function fulfillInTxn(event, env, project, type, obj, eventId, now) {
         .bind(status, cancelAtPeriodEnd, obj.current_period_end ?? null, now, subscription)
         .run();
     }
-    return reply({ ok: true, granted: true }, 200);
+    return okReply({ granted: true }, 200);
   }
 
   // Unknown or unrelated event type: acknowledge without side effects.
-  return reply({ ok: true, granted: false }, 200);
+  return okReply({ granted: false }, 200);
 }
 
 /**
@@ -283,7 +284,7 @@ async function handleSigned(rawBody, header, secret, env) {
     return reply({ error: "relay_probe_mismatch" }, 403);
   }
 
-  return fulfill(event, env);
+  return fulfillStripeEvent(event, env);
 }
 
 /** POST /api/pay/relay — OWNER_RELAY_SECRET. */

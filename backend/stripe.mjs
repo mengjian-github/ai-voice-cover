@@ -94,11 +94,12 @@ export async function createCheckoutSession(env, { project, planId, tier, interv
     // One-time packs charge in `payment` mode; recurring plans in `subscription`.
     mode,
     "line_items[0][quantity]": 1,
-    "line_items[0][price]": priceForPlan(env, planId).price,
+    "line_items[0][price]": (await import("./plan-contract.mjs")).priceForPlan(env, planId).price,
     success_url: successUrl,
     cancel_url: cancelUrl,
     metadata: projectMeta(project, tier),
     "subscription_data[metadata]": projectMeta(project, tier),
+    "payment_intent_data[metadata]": projectMeta(project, tier),
     "allow_promotion_codes": true,
   }, { project, fetchImpl });
   if (!price.ok) return price;

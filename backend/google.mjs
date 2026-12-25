@@ -20,11 +20,31 @@ export async function auth(req, env) {
   const json = (data, status = 200) => Response.json(data, { status, headers });
   const go = (location, status = 302) => { headers.set('Location', location); return new Response(null, { status, headers }); };
   const session = read('session');
+  // The platform bridge (lib/shipsite-auth.mjs) writes plain-named cookies into shipsite_sessions;
+  // the site's own handlers keep those sessions valid when the bridge is unbound.
+  const readPlain = (name) => (req.headers.get('Cookie') || '').split(';').map((x) => x.trim()).find((x) => x.startsWith(`${name}=`))?.slice(name.length + 1);
+  const plainCookie = (name, value, age, httpOnly) => `${name}=${value}; Path=/; Secure;${httpOnly ? ' HttpOnly;' : ''} SameSite=Lax; Max-Age=${age}`;
+  const sha256Hex = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+  const bridgeSession = async (token) => {
+    if (!token || !/^[A-Za-z0-9_-]{16,128}$/.test(token)) return null;
+    return db.prepare('SELECT user_sub, user_email, user_name, user_picture FROM shipsite_sessions WHERE token_hash=? AND expires_at > ?')
+      .bind(await sha256Hex(token), new Date().toISOString()).first();
+  };
+  const bridgePlan = (userSub) => db.prepare('SELECT p.tier, p.status FROM plans p JOIN users u ON u.id = p.user_id WHERE u.google_sub = ? AND p.status = \'active\' AND p.period_end > ?')
+    .bind(userSub, now).first()
+    .then((row) => ({ plan: row ? row.tier : 'free', subscription: Boolean(row) }))
+    .catch(() => ({ plan: 'free', subscription: false }));
 
   if (path === '/api/auth/logout') {
     if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
+    const bridgeToken = readPlain('shipsite_session');
+    if (bridgeToken && /^[A-Za-z0-9_-]{16,128}$/.test(bridgeToken)) {
+      try { await db.prepare('DELETE FROM shipsite_sessions WHERE token_hash=?').bind(await sha256Hex(bridgeToken)).run(); } catch {}
+    }
     if (session) await db.prepare('DELETE FROM sessions WHERE token_hash=? AND kind=?').bind(await digest(session), 'session').run();
     headers.append('Set-Cookie', secureCookie('session', '', 0));
+    headers.append('Set-Cookie', plainCookie('shipsite_session', '', 0, true));
+    headers.append('Set-Cookie', plainCookie('shipsite_session_hint', '', 0, false));
     headers.append('Set-Cookie', hintCookie(0));
     // A browser navigation (form post / link) lands back on the home page; a fetch keeps the JSON answer.
     const navigation = (req.headers.get('Accept') || '').includes('text/html') && req.headers.get('X-Requested-With') !== 'fetch';
@@ -35,6 +55,14 @@ export async function auth(req, env) {
   if (path === '/api/auth/config') return json({ sign_in_ready: ready, googleEnabled: ready, provider: 'google', previewEntry: ready && env.SHIPSITE_ENVIRONMENT === 'preview' });
 
   if (path === '/api/auth/me') {
+    // Bridge sessions first (shipsite_sessions, written by lib/shipsite-auth.mjs), then the legacy direct flow.
+    const bridgeToken = readPlain('shipsite_session');
+    if (bridgeToken && /^[A-Za-z0-9_-]{16,128}$/.test(bridgeToken)) {
+      try {
+        const s = await bridgeSession(bridgeToken);
+        if (s) return json({ signedIn: true, user: { email: s.user_email, name: s.user_name || null, picture: s.user_picture || null }, ...(await bridgePlan(s.user_sub)) });
+      } catch {}
+    }
     const user = session
       ? await db.prepare(`SELECT u.email,u.name,u.picture FROM users u JOIN sessions s ON s.user_id=u.id WHERE s.token_hash=? AND s.kind='session' AND s.expires_at>?`).bind(await digest(session), now).first()
       : null;

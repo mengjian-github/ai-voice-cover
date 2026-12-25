@@ -7,6 +7,7 @@ export default function FormantShifterPage({config,content:c,route}:NativeRouteP
  const u=uiStringsFor(config.language);
  const section=(id:string)=>c.sections.find(s=>s.id===id)!;
  const guide=['setup','test','compare','listen-for','export','run-it'].map(section);
+ const depth=['worked-example','choose','material','troubleshoot','limits'].map(section);
  const renderSection=(s:ReturnType<typeof section>)=><Section key={s.id} id={s.id} title={s.title}><p>{inline(s.body)}</p>
  {s.table&&<div className="ss-scroll"><table className="compare"><caption>{s.table.caption}{s.table.lastCheckedAt&&<> <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time></>}</caption>
  <thead><tr>{s.table.columns.map(col=><th key={col} scope="col">{col}</th>)}</tr></thead>
@@ -25,6 +26,7 @@ export default function FormantShifterPage({config,content:c,route}:NativeRouteP
  {s2.items&&<Faq items={s2.items.map((i,n)=>({question:`${n+1}. ${i.title}`,answer:i.body}))}/>}
  {s2.steps&&<Faq items={s2.steps.map((i,n)=>({question:`${n+1}. ${i.title}`,answer:i.body}))}/>}
  </section>)}</Cards></Section>:null)}
+ {depth.map(renderSection)}
  <Section id="how-it-works" title="How it works" lead="Three moves get the vowel change, the compare and the export.">
  <ol className="ss-stack">
  <li><strong>Choose recordings.</strong> One drop accepts both files.</li>
