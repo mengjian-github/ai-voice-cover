@@ -305,7 +305,7 @@ export async function handleCheckout(req, env, ctx) {
     // After sign-in the buyer lands back on /pricing/, from where the same
     // plan press resumes checkout. A /api/ path is dropped by both
     // safeReturn and safeSiteDestination, so it cannot carry the return.
-    const back = encodeURIComponent('/pricing/');
+    const back = encodeURIComponent(`/pricing/?checkout=resume&plan=${encodeURIComponent(planId)}`);
     return go(`/api/auth/google/start?returnTo=${back}&return_to=${back}`);
   }
   const origin = env?.NEXT_PUBLIC_SITE_URL || url.origin;
@@ -365,11 +365,14 @@ export async function handleReturn(req, env, ctx) {
   return go('/account/?checkout=success');
 }
 
-/** GET /api/pay/plan — the signed-in buyer's current entitlement. */
+/** GET /api/pay/plan — the signed-in buyer's current entitlement. A visitor
+ * without a session cookie gets only the free plan and the public limits; no
+ * buyer identity, grant or private offer ever reaches an unverified call. */
 export async function handlePlan(req, env, ctx) {
   const user = await sessionUser(env, req);
-  if (!user) return reply({ plan: null });
-  if (!env?.DB) return reply({ plan: null });
+  if (!user || !env?.DB) {
+    return reply({ plan: { tier: 'free', status: 'active' }, limits: { uses_per_month: 30, exports_per_month: 1, project_slots: 10, batch_exports: 1 } });
+  }
   const row = await env.DB.prepare(
     `SELECT tier, status, period_end, cancel_at_period_end FROM plans
      WHERE user_id=? AND status='active' AND period_end > ? ORDER BY period_end DESC LIMIT 1`,

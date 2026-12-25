@@ -50,6 +50,10 @@
       "answer": "No. Downloading a WAV does not start a trial or subscription. Keep your source files if you want to recreate the mix after leaving the tab."
     },
     {
+      "question": "How do I manage or cancel my subscription?",
+      "answer": "Use the Manage subscription button on this pricing page — it opens your billing portal, where you can update your payment details or cancel your plan. Cancellation stops future renewals; what happens to the remaining period is set out in the refund policy."
+    },
+    {
       "question": "What if I see a charge I do not recognize?",
       "answer": "Check the [Refund Policy](/refund/) and send the date and amount through the contact form. Do not include card details."
     }

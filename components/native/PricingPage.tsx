@@ -30,6 +30,7 @@ export default function PricingPage({config, content: c, route}: NativeRouteProp
             <section key={s.id} id={s.id}>
               <h2>{s.title}</h2>
               <p>{inline(s.body)}</p>
+              {s.id === 'plans' ? (
               <Plans periods={{month: 'Monthly', year: 'Yearly'}}>
                 <PlanCard
                   name={u.free}
@@ -77,8 +78,12 @@ export default function PricingPage({config, content: c, route}: NativeRouteProp
                   action={checkout('studio-year', 'Get Studio yearly')}
                 />
               </Plans>
+              ) : null}
             </section>
           ))}
+          <p>
+            <a href="/api/pay/portal" data-shipsite-billing-portal>Manage subscription</a> — open your billing portal to change or cancel your plan.
+          </p>
           <p>
             Subscriptions renew automatically unless you cancel in your account before renewal.
             Access continues through the paid period.{' '}

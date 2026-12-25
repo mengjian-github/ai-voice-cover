@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense } from 'react';
+import { Suspense, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 /**
@@ -11,6 +11,23 @@ import { useSearchParams } from 'next/navigation';
 function CheckoutNoticeInner() {
   const params = useSearchParams();
   const state = params.get('checkout');
+  const resumePlan = state === 'resume' ? params.get('plan') : null;
+
+  // After the Google sign-in round trip, go on to the checkout the visitor
+  // originally started (the same plan it carried in returnTo).
+  useEffect(() => {
+    if (!resumePlan) return;
+    let cancelled = false;
+    fetch('/api/auth/me', { credentials: 'same-origin', headers: { accept: 'application/json' }, cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((b) => {
+        if (!cancelled && b?.signedIn) window.location.href = `/api/pay/checkout?plan=${encodeURIComponent(resumePlan)}`;
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, [resumePlan]);
+
+  if (resumePlan) return null;
   if (state !== 'unavailable' && state !== 'cancelled' && state !== 'canceled') return null;
   return (
     <div className="ss-checkout-notice" role="status">
