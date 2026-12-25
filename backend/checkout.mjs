@@ -22,18 +22,79 @@ const random = () => crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID()
 
 // ---- session / buyer -------------------------------------------------------
 
-/** The signed-in user, or null. Reads the `session` cookie written by the Google flow. */
+/** base64url SHA-256 (the alternate digest form stored in sessions.token_hash). */
+const b64urlDigest = async (s) => {
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)));
+  let bin = '';
+  for (const b of h) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+const readCookies = (req, names) => {
+  const out = {};
+  for (const part of (req.headers.get('Cookie') || '').split(';')) {
+    const i = part.indexOf('=');
+    if (i < 0) continue;
+    const name = part.slice(0, i).trim();
+    if (names.includes(name)) out[name] = part.slice(i + 1).trim();
+  }
+  return out;
+};
+const brokerExpiresAt = (s) => {
+  if (s == null) return 0;
+  let ms = typeof s === 'number' ? s : Date.parse(String(s));
+  if (!Number.isFinite(ms)) return 0;
+  if (typeof s === 'number' && ms < 1e12) ms *= 1000; // epoch seconds -> ms
+  return Math.round(ms / 1000);
+};
+
+/**
+ * The signed-in user, or null. Reads the `session` cookie written by the Google
+ * flow AND the `shipsite_session` cookie written by the broker sign-in kit, so
+ * checkout sees the same session /api/auth/me sees. Only tokens present (and
+ * unexpired) in `sessions` or `shipsite_sessions` are accepted.
+ */
 export async function sessionUser(env, req) {
-  const cookie = req.headers.get('Cookie') || '';
-  const m = /(?:^|;\s*)session=([A-Za-z0-9_-]+)/.exec(cookie);
-  if (!m || !env?.DB) return null;
-  try {
-    const row = await env.DB.prepare(
-      `SELECT u.id, u.email FROM sessions s JOIN users u ON u.id = s.user_id
-       WHERE s.token_hash = ? AND s.kind = 'session' AND s.expires_at > ?`,
-    ).bind(await digest(m[1]), Math.floor(Date.now() / 1000)).first();
-    return row ? { id: row.id, email: row.email } : null;
-  } catch { return null; }
+  if (!env?.DB) return null;
+  const cookies = readCookies(req, ['__Host-session', 'session', 'shipsite_session']);
+  const tokens = [cookies['__Host-session'], cookies.session, cookies.shipsite_session].filter(Boolean);
+  if (!tokens.length) return null;
+  const now = Math.floor(Date.now() / 1000);
+  for (const token of tokens) {
+    const hex = await digest(token);
+    const b64 = await b64urlDigest(token);
+    // 1. Direct Google-flow sessions (sessions table, either digest form as stored).
+    try {
+      const row = await env.DB.prepare(
+        `SELECT u.id, u.email FROM sessions s JOIN users u ON u.id = s.user_id
+         WHERE s.token_hash IN (?,?) AND s.kind = 'session' AND s.expires_at > ?`,
+      ).bind(hex, b64, now).first();
+      if (row) return { id: row.id, email: row.email };
+    } catch { /* fall through to broker sessions */ }
+    // 2. Broker-kit sessions (shipsite_sessions).
+    try {
+      // SELECT * so the row reads whatever email column this DB actually has
+      // (user_email per migration 0004, or email on tables an earlier kit
+      // version created; CREATE TABLE IF NOT EXISTS never widened those).
+      const s = await env.DB.prepare(
+        'SELECT * FROM shipsite_sessions WHERE token_hash IN (?,?) LIMIT 1',
+      ).bind(hex, b64).first();
+      if (!s) continue;
+      if (brokerExpiresAt(s.expires_at) <= now) continue;
+      // Resolve a stable users.id for the broker identity so orders.user_id and
+      // plans.user_id (both REFERENCES users(id)) stay valid.
+      const email = s.user_email || s.email || `${s.user_sub}@users.shipsite.local`;
+      const found = await env.DB.prepare(
+        'SELECT id,email FROM users WHERE google_sub=? OR email=? LIMIT 1',
+      ).bind(s.user_sub, email).first();
+      if (found) return { id: found.id, email: found.email, sub: s.user_sub };
+      const id = `usr_${(await digest(s.user_sub)).slice(0, 24)}`;
+      await env.DB.prepare(
+        'INSERT INTO users (id,google_sub,email,created_at) VALUES (?,?,?,?)',
+      ).bind(id, s.user_sub, email, Math.floor(Date.now() / 1000)).run();
+      return { id, email, sub: s.user_sub };
+    } catch { return null; }
+  }
+  return null;
 }
 
 // ---- sales state -----------------------------------------------------------
@@ -234,8 +295,11 @@ export async function handleCheckout(req, env, ctx) {
   }
   const user = await sessionUser(env, req);
   if (!user) {
-    const back = encodeURIComponent(`/api/pay/checkout?plan=${encodeURIComponent(planId)}${product ? `&product=${encodeURIComponent(product)}` : ''}`);
-    return go(`/api/auth/google/start?return_to=${back}`);
+    // After sign-in the buyer lands back on /pricing/, from where the same
+    // plan press resumes checkout. A /api/ path is dropped by both
+    // safeReturn and safeSiteDestination, so it cannot carry the return.
+    const back = encodeURIComponent('/pricing/');
+    return go(`/api/auth/google/start?returnTo=${back}&return_to=${back}`);
   }
   const origin = env?.NEXT_PUBLIC_SITE_URL || url.origin;
   const made = await stripeCheckout(env, {
