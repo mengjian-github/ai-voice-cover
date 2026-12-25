@@ -247,6 +247,17 @@
       "navLabel": "Formant shifter",
       "lastModified": "2026-09-15",
       "canonical": "/formant-shifter/"
+    },
+    {
+      "path": "/vocal-pitch-shifter/",
+      "contentKey": "vocal-pitch-shifter",
+      "role": "tool_variant",
+      "title": "Vocal Pitch Shifter: Transpose Vocals, Keep Tone Natural",
+      "description": "Shift your sung vocal by semitones. Set pitch and formants separately, compare Original and Processed in place over unchanged backing, and export WAV locally.",
+      "index": true,
+      "navLabel": "Vocal Pitch Shifter",
+      "lastModified": "2026-12-25",
+      "canonical": "/vocal-pitch-shifter/"
     }
   ],
   "nav": [
@@ -261,6 +272,10 @@
     {
       "label": "Formant shifter",
       "href": "/formant-shifter/"
+    },
+    {
+      "label": "Vocal Pitch Shifter",
+      "href": "/vocal-pitch-shifter/"
     }
   ],
   "navGroups": [],

@@ -130,7 +130,7 @@
     },
     {
       "question": "Does the export keep the same sample rate and length?",
-      "answer": "Yes. Export WAV writes the processed take at the session's rate with the original timing untouched — the formant change never stretches the file."
+      "answer": "Yes. Export WAV writes the processed take at the session's rate with the original timing untouched — the formant change never stretches the file. If the job is to move the notes themselves rather than the vowel tone, the [vocal pitch shifter](/vocal-pitch-shifter/) does that transpose on the same editor."
     }
   ]
 }

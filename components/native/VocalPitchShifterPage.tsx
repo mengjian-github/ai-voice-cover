@@ -1,0 +1,25 @@
+import {Container,inline,HeroTool,Closing} from '../Layout';
+import {SiteHeader,SiteFooter} from '../site/SiteChrome';
+import {uiStringsFor} from '@/lib/ui-strings';
+import type {NativeRouteProps} from './registry';
+import Editor from './Editor';
+export default function VocalPitchShifterPage({config,content:c,route}:NativeRouteProps){
+ const u=uiStringsFor(config.language);
+ const tool=c.sections.find(s=>s.id==='pitch-shifter-tool');
+ const guide=c.sections.filter(s=>s.id!=='pitch-shifter-tool');
+ return <><SiteHeader config={config} currentPath={route.path}/><main id="main">
+ <HeroTool title={c.h1} id="studio" intro={c.heroText}><Editor u={u.studio}/></HeroTool>
+ <Container className="document">
+ <article>
+ {tool&&(tool.items||[]).length>0&&<section id={tool.id}><h2>{tool.title}</h2><div>{(tool.items||[]).map(i=><aside key={i.title}><h3>{i.title}</h3><p>{inline(i.body)}</p></aside>)}</div></section>}
+ {guide.map(s=>{
+   const items=s.items||[];
+   return <section id={s.id} key={s.id}><h2>{s.title}</h2><div><p>{inline(s.body)}</p>
+     {items.map(i=><aside key={i.title}><h3>{i.title}</h3><p>{inline(i.body)}</p></aside>)}
+   </div></section>;
+ })}
+ </article>
+ <p className="doc-more"><a href="/formant-shifter/">Formant shifter: change the vowel tone, keep the pitch</a> — the tone-only move on the same editor, with what to listen for and local WAV export.</p>
+ </Container>
+ <Closing id="return-to-editor" title={u.studio.editor} action={<a className="ss-primary" href="#studio">{u.returnTo}</a>}/></main><SiteFooter config={config}/></>
+}
