@@ -17,7 +17,7 @@ _(none yet)_
 - 2026-12-16 · 原声与效果共用同一播放位置，波形取自实际音频；没有获授权的真人唱段时不显示样例入口。 — why: 创作者要核对同一字的咬字和节拍，模拟波形不能证明处理效果。 (from run_954a1100-d97-design)
 
 ## Open issues
-_(none yet)_
+- 2026-12-25 · QA keeps finding: commerce:site-payment-redirect: Stripe test preview setup incomplete (keysBound=false) — Read /api/pay/status again on this project's preview. Verify project, provider and test mode before any change. B — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_3224762b-9a0-infra-qa)
 
 ## Lessons
 _(none yet)_

@@ -215,7 +215,7 @@ export default {
     if (relayResponse) return relayResponse;
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
-    const response = new URL(request.url).pathname.startsWith("/api/") ? await api(request,env).catch(() => Response.json({error:"unavailable"},{status:503})) : await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
+    const response = new URL(request.url).pathname.startsWith("/api/") ? await api(request,env).catch((e) => Response.json({error:"unavailable"},{status:503})) : await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     if(env.SHIPSITE_ENVIRONMENT!=="production") headers.set("X-Robots-Tag","noindex, nofollow");
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

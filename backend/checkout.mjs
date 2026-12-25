@@ -142,6 +142,13 @@ const tierColumn = (planId) => {
 const periodSeconds = (planId) => (PLAN_IDS[planId].interval === 'year' ? 365 * 86400 : 30 * 86400);
 
 async function saveOrder(env, order) {
+  // One pending order per user+tier (orders_pending): retire a stale one so a
+  // repeat press can start a fresh checkout instead of failing the insert.
+  if (order.userId) {
+    await env.DB.prepare(
+      `UPDATE orders SET status='abandoned' WHERE user_id=? AND tier=? AND status='pending'`,
+    ).bind(order.userId, order.tier).run();
+  }
   await env.DB.prepare(
     `INSERT INTO orders(id,user_id,tier,amount_cents,currency,intro,status,checkout_id,customer_id,subscription_id,return_to,created_at,event_ids)
      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`,
