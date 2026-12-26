@@ -46,9 +46,9 @@
   --radius-control: var(--radius-control);
 }
 body{font-family:'DM Sans Variable',sans-serif;line-height:1.55;font-size:18px}h1,h2,h3,.wordmark{font-family:'Unbounded Variable',sans-serif;letter-spacing:-.045em;text-wrap:balance;line-height:1.14;font-weight:700}p,li{text-wrap:pretty}a,button,summary,input[type=range],select{cursor:pointer}a{text-underline-offset:.22em}a:hover,summary:hover{text-decoration:underline;text-decoration-thickness:2px}
-a.ss-primary:hover{color:var(--on-accent)}.skip:not(:focus){position:absolute;left:var(--ss-gutter);width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}.wordmark,.row,.transport,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.wordmark{font-size:17px;text-decoration:none}.wordmark img{width:36px;height:36px}.ss-header{font-weight:700;font-size:16px}.ss-header-drawer,.ss-header-drop{background:white;padding:18px;border-radius:14px;box-shadow:0 6px 30px #25001926}.ss-footer{background:var(--text);color:white}.ss-footer-columns>*{display:grid;align-content:start;gap:12px}.ss-footer-small{font-size:15px}.ss-hero-head h1{font-size:clamp(26px,4.6vw,68px)}.ss-tool{border-radius:28px}.ss-drop{border:2px dashed var(--line);border-radius:18px;min-height:clamp(230px,36vh,380px);font-weight:600}.ss-drop:hover,.ss-drop:focus-within,.ss-drop.drag-over{outline:3px solid var(--text);background:#ffbfd3}.ss-drop svg{width:48px;height:48px}button,select,textarea,input:not([type=file]),.ss-secondary,.ss-primary{border-radius:12px;min-height:44px;padding:9px 18px;font:inherit;font-weight:650;transition:background-color .14s,color .14s,transform .14s}.ss-primary,.ss-secondary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}button:active,.ss-primary:active{transform:translateY(2px)}button[aria-pressed=true]{background:var(--text);color:white}input[type=range]{width:100%;padding:0;accent-color:var(--text)}output{font-variant-numeric:tabular-nums}summary{font-weight:700;padding-block:12px}.ss-tool details{width:100%}.ss-tool p{font-size:16px}.ss-tool svg[data-wave],canvas{display:block;width:100%;height:94px}.ss-tool [role=alert]{background:white;padding:10px;border-radius:10px;color:#840023}.ss-tool button:disabled{background:#ddd;color:#555;cursor:not-allowed}progress{accent-color:var(--text);width:100%}.ss-tool [data-tool-output]{width:100%}main p a,main li a{text-decoration:underline}main .ss-section :is(p,li){max-width:68ch}
-main .ss-steps li{max-width:68ch}
-main ol.ss-stack>li{max-width:68ch}.ss-section p+p{margin-top:1em}main .ss-section :is(h2,h3){max-width:34ch}
+a.ss-primary:hover{color:var(--on-accent)}.skip:not(:focus){position:absolute;left:var(--ss-gutter);width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}.wordmark,.row,.transport,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.wordmark{font-size:17px;text-decoration:none}.wordmark img{width:36px;height:36px}.ss-header{font-weight:700;font-size:16px}.ss-header-drawer,.ss-header-drop{background:white;padding:18px;border-radius:14px;box-shadow:0 6px 30px #25001926}.ss-footer{background:var(--text);color:white}.ss-footer-columns>*{display:grid;align-content:start;gap:12px}.ss-footer-small{font-size:15px}.ss-hero-head h1{font-size:clamp(26px,4.6vw,68px)}.ss-tool{border-radius:28px}.ss-drop{border:2px dashed var(--line);border-radius:18px;min-height:clamp(230px,36vh,380px);font-weight:600}.ss-drop:hover,.ss-drop:focus-within,.ss-drop.drag-over{outline:3px solid var(--text);background:#ffbfd3}.ss-drop svg{width:48px;height:48px}button,select,textarea,input:not([type=file]),.ss-secondary,.ss-primary{border-radius:12px;min-height:44px;padding:9px 18px;font:inherit;font-weight:650;transition:background-color .14s,color .14s,transform .14s}.ss-primary,.ss-secondary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}button:active,.ss-primary:active{transform:translateY(2px)}button[aria-pressed=true]{background:var(--text);color:white}input[type=range]{width:100%;padding:0;accent-color:var(--text)}output{font-variant-numeric:tabular-nums}summary{font-weight:700;padding-block:12px}.ss-tool details{width:100%}.ss-tool p{font-size:16px}.ss-tool svg[data-wave],canvas{display:block;width:100%;height:94px}.ss-tool [role=alert]{background:white;padding:10px;border-radius:10px;color:#840023}.ss-tool button:disabled{background:#ddd;color:#555;cursor:not-allowed}progress{accent-color:var(--text);width:100%}.ss-tool [data-tool-output]{width:100%}main p a,main li a{text-decoration:underline}main .ss-section :is(p,li){max-width:60ch}
+main .ss-steps li{max-width:60ch}
+main ol.ss-stack>li{max-width:60ch}.ss-section p+p{margin-top:1em}main .ss-section :is(h2,h3){max-width:34ch}
 .ss-flow-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 6px;padding:0;list-style:none}
 .ss-flow-strip li{max-width:none;margin:0;background:#ffe5ed;border-radius:14px;padding:12px 14px;font-weight:650;font-size:16px;line-height:1.4}
 .ss-flow-strip b{display:block;color:#941649;margin-bottom:4px;font-family:'Unbounded Variable',sans-serif;font-size:14px}
@@ -65,7 +65,7 @@ main ol.ss-stack>li{max-width:68ch}.ss-section p+p{margin-top:1em}main .ss-secti
 .ss-steps h3{margin:0 0 6px}
 .ss-scan{margin:0;padding:0;list-style:disc;display:grid;gap:6px}
 .ss-scan li{max-width:none;margin:0;padding-inline-start:4px}
-main .ss-scan li{max-width:68ch}
+main .ss-scan li{max-width:60ch}
 main :where(p,li){text-wrap:pretty}
 .ss-ab-check{margin:14px 0 6px;display:grid;gap:8px;max-width:72ch}
 .ss-ab-row{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:10px}
@@ -204,3 +204,12 @@ main .ss-faq-item>summary::after{font-size:24px;color:inherit}
 .listen-check{margin:0;display:grid;gap:var(--s2)}
 .listen-check img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r);background:#251020}
 .listen-check figcaption{color:var(--muted);font-size:.92rem}
+
+/* Post-launch batch: label column of the comparison table on phones, spacing
+   around the last-updated marker, and scannable step detail. */
+.compare thead th:first-child{width:28%}
+@media(max-width:640px){.compare thead th:first-child{width:36%}}
+.doc-updated{margin:0}
+main .doc-updated+.ss-section{padding-block-start:0}
+.ss-steps .ss-scan{margin:6px 0 0;padding:0;padding-inline-start:18px;list-style:disc}
+.ss-steps .ss-scan li{font-size:16px;margin:6px 0}

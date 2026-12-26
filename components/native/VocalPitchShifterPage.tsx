@@ -9,6 +9,7 @@ export default function VocalPitchShifterPage({config,content:c,route}:NativeRou
  const guide=c.sections.filter(s=>s.id!=='pitch-shifter-tool');
  return <><SiteHeader config={config} currentPath={route.path}/><main id="main">
  <HeroTool title={c.h1} id="studio" intro={c.heroText}><Editor u={u.studio}/></HeroTool>
+ {c.dateModified&&<p className="doc-updated"><small><time dateTime={c.dateModified}>{`Last updated ${new Date(`${c.dateModified}T00:00:00Z`).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}`}</time></small></p>}
  <Container className="document">
  <article>
  {tool&&(tool.items||[]).length>0&&<section id={tool.id}><h2>{tool.title}</h2><div>{(tool.items||[]).map(i=><aside key={i.title}><h3>{i.title}</h3><p>{inline(i.body)}</p></aside>)}</div></section>}
@@ -20,7 +21,7 @@ export default function VocalPitchShifterPage({config,content:c,route}:NativeRou
  })}
  </article>
  <p className="doc-more"><a href="/formant-shifter/">Formant shifter: change the vowel tone, keep the pitch</a> — the tone-only move on the same editor, with what to listen for and local WAV export.</p>
- <p className="doc-more"><a href="/ai-music-generator-from-text-with-vocals/">AI music generator from text with vocals: what it makes and how to finish your cover</a> — where a generated vocal actually comes from, and how to finish that track on this editor.</p>
+ <p className="doc-more"><a href="/ai-music-generator-from-text-with-vocals/">AI music generator from text with vocals</a></p>
  </Container>
  <Closing id="return-to-editor" title={u.studio.editor} action={<a className="ss-primary" href="#studio">{u.returnTo}</a>}/></main><SiteFooter config={config}/></>
 }

@@ -56,12 +56,45 @@
       "body": "Small moves are the ones a mix keeps. The table below collects the amounts that hold up on a typical pop vocal, what they cost, and the first artifact to check before you commit the print.",
       "table": {
         "caption": "Common formant moves and their first artifact",
-        "columns": ["Move", "Formants", "Pitch", "First artifact to check"],
+        "columns": [
+          "Move",
+          "Formants",
+          "Pitch",
+          "First artifact to check"
+        ],
         "rows": [
-          {"cells": ["Brighter vowel, same notes", "+3 to +6 st", "0 st", "Consonant smear on 's' and 't'"]},
-          {"cells": ["Darker, weightier vowel", "−3 to −6 st", "0 st", "Muddiness where the backing bass sits"]},
-          {"cells": ["Double with real variety", "+3 / −3 st each", "0 st", "Layers fighting for the same vowel space"]},
-          {"cells": ["Character, not a new singer", "±8 st", "±2 st", "Pitch drift against the backing's key"]}
+          {
+            "cells": [
+              "Brighter vowel, same notes",
+              "+3 to +6 st",
+              "0 st",
+              "Consonant smear on 's' and 't'"
+            ]
+          },
+          {
+            "cells": [
+              "Darker, weightier vowel",
+              "−3 to −6 st",
+              "0 st",
+              "Muddiness where the backing bass sits"
+            ]
+          },
+          {
+            "cells": [
+              "Double with real variety",
+              "+3 / −3 st each",
+              "0 st",
+              "Layers fighting for the same vowel space"
+            ]
+          },
+          {
+            "cells": [
+              "Character, not a new singer",
+              "±8 st",
+              "±2 st",
+              "Pitch drift against the backing's key"
+            ]
+          }
         ]
       }
     },
@@ -75,10 +108,22 @@
       "title": "Troubleshooting",
       "body": "These are the failures the 'ah' test catches, and what each one usually means:",
       "items": [
-        {"title": "The notes move when I only wanted tone", "body": "Pitch is not at 0 semitones, or the formant control is actually a combined pitch-and-formant shifter. Reset Pitch to 0 st and re-run the test — the vowel should change while a tuner shows the same note."},
-        {"title": "Words smear on 's' and 't'", "body": "The formant amount is past what the consonants survive. Cut it by a third, and if you need the brighter colour, keep the smaller move instead of adding de-essing on top."},
-        {"title": "A phasey, hollow vowel on doubles", "body": "The two layers' formant moves are too far apart for one vowel space. Bring the amounts toward each other (for example +2 and −2 instead of +6 and −6) until the width stays and the hollowness goes."},
-        {"title": "The backing sounds affected too", "body": "The backing was loaded into the same track as the vocal. Add it as its own file so it stays out of the effect branch — only its mix level should ever change."}
+        {
+          "title": "The notes move when I only wanted tone",
+          "body": "Pitch is not at 0 semitones, or the formant control is actually a combined pitch-and-formant shifter. Reset Pitch to 0 st and re-run the test — the vowel should change while a tuner shows the same note."
+        },
+        {
+          "title": "Words smear on 's' and 't'",
+          "body": "The formant amount is past what the consonants survive. Cut it by a third, and if you need the brighter colour, keep the smaller move instead of adding de-essing on top."
+        },
+        {
+          "title": "A phasey, hollow vowel on doubles",
+          "body": "The two layers' formant moves are too far apart for one vowel space. Bring the amounts toward each other (for example +2 and −2 instead of +6 and −6) until the width stays and the hollowness goes."
+        },
+        {
+          "title": "The backing sounds affected too",
+          "body": "The backing was loaded into the same track as the vocal, so the effect reached it too. Remove it from that track, add it as its own file, then run the compare again from the same playback position and check that only the vowel colour differs."
+        }
       ]
     },
     {
