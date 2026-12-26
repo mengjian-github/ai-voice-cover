@@ -1,4 +1,4 @@
-import {Cards, inline, HeroTool, Section, Faq, Closing} from '../Layout';
+import {Cards, inline, HeroTool, Points, Section, Faq, Closing} from '../Layout';
 import {SiteHeader,SiteFooter} from '../site/SiteChrome';
 import {uiStringsFor} from '@/lib/ui-strings';
 import type {NativeRouteProps} from './registry';
@@ -8,6 +8,7 @@ export default function FormantShifterPage({config,content:c,route}:NativeRouteP
  const section=(id:string)=>c.sections.find(s=>s.id===id)!;
  const guide=['setup','test','compare','listen-for','export','worked-example','settings','decide','troubleshooting','stacking','chain','ab-discipline','gain-staging','run-it'].map(section);
  const renderSection=(s:ReturnType<typeof section>)=><Section key={s.id} id={s.id} title={s.title}><p>{inline(s.body)}</p>
+ {s.items&&s.id==='decide'&&<Points items={s.items.map(i=>({title:i.title,text:i.body}))} ordered/>}
  {s.table&&<div className="ss-scroll"><table className="compare"><caption>{s.table.caption}{s.table.lastCheckedAt&&<> <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time></>}</caption>
  <thead><tr>{s.table.columns.map(col=><th key={col} scope="col">{col}</th>)}</tr></thead>
  <tbody>{s.table.rows.map(({cells,sourceUrl},i)=><tr key={i}><th scope="row">{sourceUrl?<a href={sourceUrl}>{cells[0]}</a>:inline(cells[0])}</th>{cells.slice(1).map((text,j)=><td key={j}>{inline(text)}</td>)}</tr>)}</tbody></table></div>}

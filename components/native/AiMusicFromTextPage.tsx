@@ -5,6 +5,7 @@ export default function AiMusicFromTextPage({config,content:c,route}:NativeRoute
  return <><SiteHeader config={config} currentPath={route.path}/><main id="main"><Container className="document about clauses">
  <div className="doc-title"><h1>{c.h1}</h1><p>{inline(c.heroText)}</p></div>
  {c.ctas?.length>0&&<p className="doc-cta">{c.ctas.map(cta=><a key={cta.href} className={cta.primary?'ss-primary':'ss-quiet'} href={cta.href}>{cta.label}</a>)}</p>}
+ {c.dateModified&&<p className="doc-updated"><small><time dateTime={c.dateModified}>{`Last updated ${new Date(`${c.dateModified}T00:00:00Z`).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}`}</time></small></p>}
  <article>{c.sections.map(s=>{
    const items=s.items||[];
    const steps=items.filter(i=>/^\d+\./.test(i.title));
