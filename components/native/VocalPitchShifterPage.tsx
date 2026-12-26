@@ -13,6 +13,7 @@ export default function VocalPitchShifterPage({config,content:c,route}:NativeRou
  <Container className="document">
  <article>
  {tool&&(tool.items||[]).length>0&&<section id={tool.id}><h2>{tool.title}</h2><div>{(tool.items||[]).map(i=><aside key={i.title}><h3>{i.title}</h3><p>{inline(i.body)}</p></aside>)}</div></section>}
+ <p>When the melody lands where you want it but the vowel tone still feels off — a bright "ah" turned dull, a chest voice gone thin — a <a href="/formant-shifter/">formant shifter</a> adjusts that tone on the same editor without moving the notes you already set.</p>
  {guide.map(s=>{
    const items=s.items||[];
    return <section id={s.id} key={s.id}><h2>{s.title}</h2><div><p>{inline(s.body)}</p>

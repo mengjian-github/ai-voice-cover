@@ -13,7 +13,7 @@ export default function AiMusicFromTextPage({config,content:c,route}:NativeRoute
      {steps.length>0&&<ol className="ss-steps">{steps.map(i=><li key={i.title}><h3>{i.title}</h3><p>{inline(i.body)}</p></li>)}</ol>}
      {rest.map(i=><aside key={i.title}><h3>{i.title}</h3><p>{inline(i.body)}</p></aside>)}
    </div></section>;
- })}</article>
+ })}<p>A generated or recorded take whose vowels sound thin or boxy can be refined with a <a href="/formant-shifter/">formant shifter</a> before final mixing: it reshapes the vowel tone while the melody and timing stay exactly where the generator put them.</p></article>
  {c.faq&&c.faq.length>0&&<Faq items={c.faq.map(f=>({question:f.question,answer:f.answer}))}/>}
  <p className="doc-more"><a href="/vocal-pitch-shifter/">Vocal pitch shifter: transpose your take, keep the tone natural</a> — the pitch-only pass on the same editor, when you only need semitones and formants without the two-track mix.</p>
  </Container></main><SiteFooter config={config}/></>
