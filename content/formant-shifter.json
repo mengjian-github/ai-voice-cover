@@ -159,7 +159,7 @@
     },
     {
       "question": "Can I run it on a finished mix instead of a dry vocal?",
-      "answer": "The effect branch processes the singing track. Add the backing as its own file so it stays out of the effect; a full mix with singing and accompaniment in one file is not what this test is built for."
+      "answer": "The effect branch processes the singing track. Add the backing as its own file; a full mix with singing and accompaniment in one file is not what this test is built for."
     },
     {
       "question": "Why does a strong formant shift make the vocal sound strange on words with 's' and 't'?",
