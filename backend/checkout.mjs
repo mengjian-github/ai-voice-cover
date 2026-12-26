@@ -301,13 +301,10 @@ export async function handleCheckout(req, env, ctx) {
     return reply({ error: 'unknown_plan' }, 400);
   }
   const user = await sessionUser(env, req);
-  if (!user) {
-    // After sign-in the buyer lands back on /pricing/, from where the same
-    // plan press resumes checkout. A /api/ path is dropped by both
-    // safeReturn and safeSiteDestination, so it cannot carry the return.
-    const back = encodeURIComponent(`/pricing/?checkout=resume&plan=${encodeURIComponent(planId)}`);
-    return go(`/api/auth/google/start?returnTo=${back}&return_to=${back}`);
-  }
+  // A signed-out buyer goes straight to the hosted checkout as a guest: the
+  // order is written without a user, and on return the buyer signs in and the
+  // paid session is claimed for that account (checkout=claim). Signing in
+  // first sent the browser to accounts.google.com and lost the purchase flow.
   const origin = env?.NEXT_PUBLIC_SITE_URL || url.origin;
   const made = await stripeCheckout(env, {
     planId,
@@ -325,13 +322,13 @@ export async function handleCheckout(req, env, ctx) {
   const planAmountCents = Math.round(plan.amount * 100);
   const intro = Boolean(made.data?.total_details?.amount_discount);
   await saveOrder(env, {
-    id: made.orderId, userId: user.id, tier: tierColumn(planId),
+    id: made.orderId, userId: user?.id ?? null, tier: tierColumn(planId),
     // The order holds what this first charge actually takes (intro coupon included),
     // so both the readback and the webhook verify against the same number.
     amountCents: planAmountCents - (made.data?.total_details?.amount_discount ?? 0), currency: 'usd', intro,
     checkoutId: made.data.id, returnTo: '/account/',
   });
-  await recordEvent(env, 'checkout_started', '/pricing/', { tier: tierColumn(planId), plan_id: planId, order_id: made.orderId, provider: 'stripe', order_id_digest: await digest(made.orderId) }, user.id);
+  await recordEvent(env, 'checkout_started', '/pricing/', { tier: tierColumn(planId), plan_id: planId, order_id: made.orderId, provider: 'stripe', order_id_digest: await digest(made.orderId) }, user?.id ?? null);
   return go(made.data.url);
 }
 
@@ -345,7 +342,24 @@ export async function handleReturn(req, env, ctx) {
   const order = await env.DB.prepare('SELECT * FROM orders WHERE id=?').bind(orderId).first();
   if (!order || order.checkout_id !== sessionId) return reply({ error: 'order_mismatch' }, 403);
   const user = await sessionUser(env, req);
-  if (!user || user.id !== order.user_id) return reply({ error: 'order_mismatch' }, 403);
+  if (!user) {
+    // A guest order's paid session is claimed for an account on return: sign
+    // in, come back to /pricing/ with checkout=claim, and the page re-runs
+    // this readback signed in. A /api/ path cannot carry the return, so the
+    // claim parameters ride on the pricing page's own query.
+    if (isBrowserNavigation(req)) {
+      const back = encodeURIComponent(`/pricing/?checkout=claim&order=${encodeURIComponent(orderId)}&session_id=${encodeURIComponent(sessionId)}`);
+      return go(`/api/auth/google/start?returnTo=${back}&return_to=${back}`);
+    }
+    return reply({ error: 'sign_in_required' }, 401);
+  }
+  if (order.user_id && user.id !== order.user_id) return reply({ error: 'order_mismatch' }, 403);
+  if (!order.user_id) {
+    // Bind this guest order to the account that came back for it, once.
+    const bound = await env.DB.prepare('UPDATE orders SET user_id=? WHERE id=? AND user_id IS NULL').bind(user.id, order.id).run();
+    if (bound.meta?.changes) order.user_id = user.id;
+    else if (!bound.meta?.changes && order.user_id !== user.id) return reply({ error: 'order_mismatch' }, 403);
+  }
   const project = env?.SHIPSITE_PROJECT_ID;
   const got = await stripeRequest(env, `/checkout/sessions/${sessionId}?expand[]=subscription`, {}, { project, fetchImpl: (...a) => (env?.__payment_fetch ? env.__payment_fetch(...a) : fetch(...a)), method: 'GET' });
   if (!got.ok) return reply({ error: got.error }, 503);

@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useEffect } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 /**
@@ -12,6 +12,9 @@ function CheckoutNoticeInner() {
   const params = useSearchParams();
   const state = params.get('checkout');
   const resumePlan = state === 'resume' ? params.get('plan') : null;
+  const claimOrder = state === 'claim' ? params.get('order') : null;
+  const claimSession = state === 'claim' ? params.get('session_id') : null;
+  const [claimState, setClaimState] = useState<'working' | 'signed_out' | 'failed' | null>(null);
 
   // After the Google sign-in round trip, go on to the checkout the visitor
   // originally started (the same plan it carried in returnTo).
@@ -27,7 +30,44 @@ function CheckoutNoticeInner() {
     return () => { cancelled = true; };
   }, [resumePlan]);
 
+  // A guest order coming back after sign-in: finish the server-side readback
+  // and grant (the same /api/pay/return the payment provider's redirect hits).
+  useEffect(() => {
+    if (!claimOrder || !claimSession) return;
+    let cancelled = false;
+    fetch('/api/auth/me', { credentials: 'same-origin', headers: { accept: 'application/json' }, cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((b) => {
+        if (cancelled) return;
+        if (b?.signedIn) {
+          setClaimState('working');
+          window.location.href = `/api/pay/return?order=${encodeURIComponent(claimOrder)}&session_id=${encodeURIComponent(claimSession)}`;
+        } else {
+          setClaimState('signed_out');
+        }
+      })
+      .catch(() => { if (!cancelled) setClaimState('failed'); });
+    return () => { cancelled = true; };
+  }, [claimOrder, claimSession]);
+
   if (resumePlan) return null;
+  if (state === 'claim' && claimOrder && claimSession) {
+    return (
+      <div className="ss-checkout-notice" role="status">
+        {claimState === 'working' ? (
+          <p><strong>Checking your payment…</strong> One moment while we confirm it and open your plan.</p>
+        ) : claimState === 'signed_out' || claimState === 'failed' ? (
+          <p>
+            <strong>Your payment needs confirming.</strong>{' '}
+            {claimState === 'signed_out'
+              ? 'Sign in with the account you want this plan on, and we will finish confirming it.'
+              : 'Something went wrong checking it. Try the link again, or contact us if it keeps failing.'}
+          </p>
+        ) : null}
+        <p><a href="/pricing/">Back to pricing</a></p>
+      </div>
+    );
+  }
   if (state !== 'unavailable' && state !== 'cancelled' && state !== 'canceled') return null;
   return (
     <div className="ss-checkout-notice" role="status">
