@@ -17,6 +17,7 @@ _(none yet)_
 - 2026-12-16 · 原声与效果共用同一播放位置，波形取自实际音频；没有获授权的真人唱段时不显示样例入口。 — why: 创作者要核对同一字的咬字和节拍，模拟波形不能证明处理效果。 (from run_954a1100-d97-design)
 
 ## Open issues
+- 2026-12-27 · No server-side trial_task settlement exists on this site: every tool run is on-device (PRD run claim {"kind":"on_device","provider":null,"unit_cost_usd":0}); the Worker executes and observes no job, no server entitlement — why: trial_task repair instruction (project prj_8160eac3-d3d) requires server-only rows from actual entitlement reserved with reliable server evidence; its own rule is to report the gap rather than invent records. Verified 2026-12: no backend/trial-task.mjs, no /ap (from run_e441e2aa-e49)
 - 2026-12-26 · QA keeps finding: commerce:site-payment-redirect: Stripe test preview setup incomplete (keysBound=false) — Read /api/pay/status again on this project's preview. Verify project, provider and test mode before any change. B — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_999d7941-e2a-infra-qa)
 
 ## Lessons
