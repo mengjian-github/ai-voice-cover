@@ -8,7 +8,7 @@
 // first-month prices: applied as a first-time-customer coupon for one billing
 // period, never as the plan's own price.
 
-import { PLAN_IDS, priceForPlan, configuredPrices } from './plan-contract.mjs';
+import { PLAN_IDS, PLAN_IDS_LIST, priceForPlan, configuredPrices } from './plan-contract.mjs';
 import { projectMeta, stripeRequest, ensureTierProducts } from './stripe.mjs';
 
 const reply = (value, status = 200) =>
@@ -392,4 +392,73 @@ export async function handlePlan(req, env, ctx) {
      WHERE user_id=? AND status='active' AND period_end > ? ORDER BY period_end DESC LIMIT 1`,
   ).bind(user.id, Math.floor(Date.now() / 1000)).first();
   return reply(row ? { plan: { tier: row.tier, status: row.status, renews_at: row.period_end, cancel_at_period_end: Boolean(row.cancel_at_period_end) } } : { plan: null });
+}
+
+/**
+ * POST /api/pay/restore — a guest buyer's second device: they sign in, and the
+ * account's verified email is matched server-side against the provider's
+ * customers. Only a subscription tagged with this project, whose price maps
+ * exactly to one contract plan (id, interval and amount), is granted — through
+ * the same idempotent grantOrder path the webhook uses. A return URL, a
+ * success page or a claimed tier never grants; nothing unverifiable is granted.
+ */
+export async function handleRestore(req, env, ctx) {
+  if (req.method !== 'POST') return reply({ error: 'method_not_allowed' }, 405);
+  if (!env?.DB) return reply({ error: 'not_available' }, 503);
+  const project = env?.SHIPSITE_PROJECT_ID;
+  const key = env?.PAYMENT_TEST_SECRET_KEY || env?.PAYMENT_SECRET_KEY || '';
+  if (!key || !env?.PAYMENT_PROVIDER || !project) return reply({ error: 'stripe_not_connected' }, 503);
+  const user = await sessionUser(env, req);
+  if (!user) return reply({ error: 'sign_in_required' }, 401);
+  const fetchImpl = (...a) => (env?.__payment_fetch ? env.__payment_fetch(...a) : fetch(...a));
+  const found = await stripeRequest(env, `/customers?email=${encodeURIComponent(user.email)}&limit=10`, {}, { project, fetchImpl, method: 'GET' });
+  if (!found.ok) return reply({ error: found.error }, 503);
+  const prices = configuredPrices(env);
+  let match = null;
+  for (const customer of found.data?.data ?? []) {
+    const subs = await stripeRequest(env, `/subscriptions?customer=${encodeURIComponent(customer.id)}&limit=20`, {}, { project, fetchImpl, method: 'GET' });
+    if (!subs.ok) return reply({ error: subs.error }, 503);
+    for (const sub of subs.data?.data ?? []) {
+      const meta = sub?.metadata ?? {};
+      if (meta.shipsite_project_id !== project) continue;
+      if (!['active', 'trialing', 'past_due'].includes(sub.status)) continue;
+      const priceId = sub.items?.data?.[0]?.price?.id;
+      const planId = PLAN_IDS_LIST.find((id) => {
+        const p = PLAN_IDS[id];
+        return p && prices[p.tier]?.[p.interval === 'year' ? 'annual' : 'monthly'] === priceId;
+      });
+      // No contract price matches this subscription's price id, or its charged
+      // amount disagrees with the contract: leave it ungranted.
+      if (!planId) continue;
+      const charged = sub.items?.data?.[0]?.price?.unit_amount;
+      if (charged != null && charged !== Math.round(PLAN_IDS[planId].amount * 100)) continue;
+      match = { sub, planId };
+      break;
+    }
+    if (match) break;
+  }
+  if (!match) return reply({ error: 'no_purchase_found' }, 404);
+  const { sub, planId } = match;
+  const existing = await env.DB.prepare(
+    'SELECT * FROM orders WHERE subscription_id=? AND user_id=? ORDER BY created_at DESC LIMIT 1',
+  ).bind(sub.id, user.id).first();
+  if (existing?.status === 'paid') return reply({ ok: true, tier: existing.tier, restored: false });
+  const amountCents = sub.items?.data?.[0]?.price?.unit_amount ?? Math.round(PLAN_IDS[planId].amount * 100);
+  const orderId = existing?.id ?? 'ord_' + random();
+  if (!existing) {
+    await saveOrder(env, {
+      id: orderId, userId: user.id, tier: tierColumn(planId), amountCents,
+      currency: sub.currency || 'usd', intro: false, checkoutId: null, returnTo: '/account/',
+    });
+    await env.DB.prepare('UPDATE orders SET subscription_id=?, customer_id=? WHERE id=?').bind(
+      sub.id, typeof sub.customer === 'object' ? sub.customer?.id : (sub.customer ?? null), orderId,
+    ).run();
+  }
+  const granted = await grantOrder(env, { id: orderId, userId: user.id, planId, amountCents }, {
+    subscriptionId: sub.id,
+    customerId: typeof sub.customer === 'object' ? sub.customer?.id : sub.customer,
+    periodStart: sub.current_period_start ?? undefined,
+    periodEnd: sub.current_period_end ?? undefined,
+  });
+  return reply({ ok: true, tier: tierColumn(planId), restored: granted });
 }

@@ -1,6 +1,6 @@
 import {auth} from './google.mjs';
 import {handleWebhook} from './relay.mjs';
-import {handleCheckout,handleReturn,handlePlan} from './checkout.mjs';
+import {handleCheckout,handleReturn,handlePlan,handleRestore} from './checkout.mjs';
 import {PLAN_IDS,PLAN_IDS_LIST,configuredPrices} from './plan-contract.mjs';
 
 /** The price ids checkout charges with, per plan, so /api/pay/status reports what is sellable. */
@@ -50,6 +50,7 @@ export async function api(req,env){
 if(path==='/api/pay/relay')return fail(503,'relay_not_configured');
 if(path==='/api/pay/webhook')return handleWebhook(req,env);
 if(h.has('Origin')&&h.get('Origin')!==origin||h.get('sec-fetch-site')==='cross-site')return fail(403,'invalid_origin');
+ if(path==='/api/pay/restore')return handleRestore(req,env);
  if(!['/api/_site/contact','/api/_site/events'].includes(path))return fail(404,'not_found');
  const large=()=>fail(413,'payload_too_large');
  if(Number(h.get('Content-Length'))>20480)return large();
