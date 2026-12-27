@@ -2,7 +2,7 @@
   "title": "AI Music Generator from Text with Vocals: How It Works",
   "description": "What an AI music generator from text with vocals makes, where the vocal track comes from, and how to finish an original-vocal cover in a free local editor.",
   "h1": "AI music generator from text with vocals: what it makes and how to finish your cover",
-  "dateModified": "2026-12-20",
+  "dateModified": "2026-12-27",
   "heroText": "An AI music generator from text with vocals starts with a written description and turns it into melody, chords and a backing track, with the sung vocal added afterwards. AI Voice Cover does not generate music or singing from text. What this site does is the next stage: it takes your separate, dry vocal and a backing you may use, lets you shape the voice and balance the two, and exports a finished mix in your browser.",
   "ctas": [
     {
@@ -15,7 +15,7 @@
     {
       "id": "what-it-makes",
       "title": "What text-to-music makes, and what it leaves for you",
-      "body": "A prompt such as “a restrained electronic ballad at a slow tempo, minor key, spacious piano and soft drums” describes musical material rather than supplying a performance. A text-to-music system interprets that description as a composition and arrangement: melody gives the backing its main melodic shape, chords establish the harmony, and the backing track supplies rhythm, texture and atmosphere. That backing is an instrumental even when the prompt asks for something that sounds ready for a song. The sung part — words, phrasing, breath, pitch placement and tone — is a performance track that must come from a singer or from a separate vocal process. Treating those pieces as separate files is the practical point. You can judge the instrumental on its own, decide whether its key and phrasing leave room for your line, and then add a voice without baking it permanently into the accompaniment. You can also reject the backing and generate or obtain another before recording anything. A prompt can ask for a singer, and some services advertise a sung result, but the phrase “from text with vocals” describes the product being advertised rather than a promise this site makes. This site has no text prompt for composition, no lyric-to-song generator and no text box that produces a sung performance. Its starting point is audio you already hold: a vocal performance and, if you want accompaniment, a separate instrumental file.",
+      "body": "A prompt such as “a restrained electronic ballad at a slow tempo, minor key, spacious piano and soft drums” describes musical material, not a performance. A text-to-music system reads it as composition and arrangement — melody shape, harmony, a rhythmic backing — and that backing stays an instrumental even when the prompt sounds ready for a song. The sung part — words, phrasing, breath, pitch placement and tone — is a performance that must come from a singer. Separate files are the practical point: judge the instrumental alone, check whether its key leaves room for your line, and add a voice without baking it into the accompaniment. This site has no text box that produces a sung performance; its starting point is audio you already hold.",
       "items": [
         {
           "title": "The prompt’s job",
@@ -30,7 +30,7 @@
     {
       "id": "where-the-vocal-comes-from",
       "title": "Where the vocal track comes from",
-      "body": "You have two straightforward sources. The first is to record yourself singing over the instrumental backing, then keep the microphone take as a separate recording rather than recording the loudspeaker mix. Headphones help keep the backing out of the microphone. The second is to import a dry vocal you have recorded earlier or obtained with permission to use and edit. “Dry” means the voice is not already buried in reverb, delay or a finished mix; a small amount of room sound may remain, but a cleaner take gives the effects less unrelated material to alter. Before choosing either route, listen to the backing for a comfortable entry point and check that its key suits your range. Record the whole musical phrase, including a little space before the first word and after the last one, so editing does not depend on a clipped breath or consonant. Sing your own version of a melody if that is what you are covering, and keep the source recording untouched while you make working copies. Singing your own vocal does not grant rights to someone else’s song or backing.",
+      "body": "You have two straightforward sources. First, record yourself singing over the backing through headphones, keeping the microphone take separate from the loudspeaker mix. Second, import a dry vocal recorded earlier or obtained with permission to edit — “dry” meaning the voice is not already buried in reverb, delay or a finished mix. Before either, check the backing's key suits your range. Keep the source recording untouched while you make working copies, and remember that singing your own vocal does not grant rights to someone else's song or backing.",
       "items": [
         {
           "title": "What makes a useful dry vocal",
@@ -45,11 +45,11 @@
     {
       "id": "two-step-example",
       "title": "A two-step example: original backing, then your vocal cover",
-      "body": "Imagine a short electronic ballad prompt: “slow, restrained electronic ballad, sparse piano chords, soft low drums, cool and nocturnal, space in the middle for a vocal.” Step 1 is not demonstrated on this site. Use a text-to-music tool you are permitted to use to produce an instrumental backing from that kind of description, and check the resulting audio rather than assuming the prompt was followed. Save the version whose key, tempo feel and arrangement leave space for your voice. Step 2 happens here. Record the sung line alone while listening to that backing through headphones, or use an existing clean take of your own. You now have two distinct inputs: your dry vocal and the instrumental. The worked material below is a practical edit to try on that pair, not a claim that this page has generated either file. Open the [home-page vocal editor](/) when both files are ready. For a pass concerned only with tuning the voice, the [vocal pitch shifter](/vocal-pitch-shifter/) provides the narrower route.",
+      "body": "Imagine a short electronic ballad prompt: “slow, restrained electronic ballad, sparse piano chords, soft low drums, cool and nocturnal, space in the middle for a vocal.” Step 1 is not demonstrated on this site: use a text-to-music tool you are permitted to use to render an instrumental from that kind of description, then check the audio; keep the version whose key and arrangement leave space for your voice. Step 2 happens here: record the sung line alone while listening to that backing through headphones, or use an existing clean take of your own. The worked edit below runs on that pair — your dry vocal and the instrumental — not on anything this page generated. Open the [home-page vocal editor](/) when both files are ready; for a tuning-only pass, the [vocal pitch shifter](/vocal-pitch-shifter/) is the narrower route.",
       "items": [
         {
           "title": "Example prompt for Step 1 — described only",
-          "body": "“Slow electronic ballad, sparse piano chords, soft low drums, cool and nocturnal, space in the middle for a vocal.” The requested output is an instrumental backing you may use. Do not paste lyrics expecting this site to turn them into singing."
+          "body": "The requested output is an instrumental backing you may use. Do not paste lyrics expecting this site to turn them into singing."
         },
         {
           "title": "Example performance for Step 2 — performed or supplied by you",
@@ -58,44 +58,105 @@
       ]
     },
     {
+      "id": "free-online-what-works",
+      "title": "Free online text-to-music generation with vocals: what works here",
+      "body": "Search for an ai music generator from text with vocals free and you mostly find hosted services with a free online tier: you type a description, the service renders an instrumental on its servers, and the free tier usually limits how many renders you get or what you may do with the file. Such tiers can produce a usable backing. What no free online tier of a generation service does is finish the song for you: the sung line, the balance and the final file still have to come from somewhere. An ai music generator from text with vocals online renders in someone else's data centre, while the half of the job this site covers runs in your own browser at no cost and with no upload: your vocal stays on your device while you shape it and mix it against the backing you brought. This page quotes no prices; whichever generator you use, read its own terms for rights and attribution. In one line: obtain the instrumental elsewhere, then use this site's free local vocal editor for the cover.",
+      "items": [
+        {
+          "title": "What a free generation tier gives you",
+          "body": "Typically a limited number of renders, an instrumental or a bundled mix, and terms that vary by service. Treat the output as a candidate: listen for key, tempo and arrangement space before you record anything against it."
+        },
+        {
+          "title": "What this site's free tool gives you",
+          "body": "Local editing of a vocal you supply at no cost in your browser: pitch and formant shaping, original-vs-effect comparison, mix levels against a backing file, and a WAV export — with no account and no upload of your audio."
+        }
+      ]
+    },
+    {
+      "id": "editable-worked-example",
+      "title": "Editable worked example: prompt to vocal song output",
+      "body": "This worked example pairs one editable prompt with the real, editable controls in this site's vocal editor, so you can copy both halves and run the same pass on your material. The prompt box below is a text editor only: this site does not generate music from it. The first stage — turning the prompt into an instrumental — happens in a text-to-music tool you are permitted to use; its output is whatever that service renders, and this page cannot observe it. The second stage happens in the editor at [the home page](/), and every value below is one you can set yourself: the three effect presets — Velvet (pitch 0, formant −2), Lift (pitch +2, formant +1) and Neutral (both 0) — beside the mix controls listed in the table. Edit the prompt, render the backing externally, record your line, then reproduce the settings and compare.",
+      "lab": {
+        "promptLabel": "Example prompt — edit this text freely (nothing is generated on this site)",
+        "prompt": "slow, restrained electronic ballad, sparse piano chords, soft low drums, cool and nocturnal, space in the middle for a vocal",
+        "edits": [
+          "Change the tempo feel: “slow” → “mid-tempo, unhurried” — hear whether the backing leaves the same room for a held final vowel.",
+          "Change the instrumentation: “sparse piano chords” → “warm analog synth pads” — same key, different bed for the identical vocal take.",
+          "Change the space: append “leave the 2:10–2:40 section instrumental only” — a written slot your sung phrase can enter."
+        ],
+        "settingsTitle": "Matching editor settings to reproduce locally",
+        "settings": [
+          {"name": "Velvet preset", "value": "pitch 0 st, formant −2 st"},
+          {"name": "Lift preset", "value": "pitch +2 st, formant +1 st"},
+          {"name": "Neutral preset", "value": "pitch 0 st, formant 0 st"},
+          {"name": "Vocal level", "value": "100% (default)"},
+          {"name": "Backing level", "value": "60% (default)"},
+          {"name": "Delay", "value": "0 ms (default)"},
+          {"name": "Export", "value": "WAV download"}
+        ],
+        "copyLabel": "Copy prompt"
+      },
+      "items": [
+        {
+          "title": "What is produced where",
+          "body": "Observed and checked locally: the vocal edit, the original-vs-effect comparison at the same playback position, the mix balance and the saved WAV file. Produced externally, not checkable here: the instrumental the text-to-music service renders from the prompt. If the backing's key fights your range, regenerate it with a stated key in the prompt rather than shifting the whole mix."
+        }
+      ]
+    },
+    {
       "id": "editor-steps",
       "title": "Finish the cover in the editor, in order",
-      "body": "The order matters because the editor needs to know which file is the voice and which is the accompaniment before it applies vocal controls. Work through the sequence below without closing the tab; download the result when it is ready. The controls named here are the live editor’s own labels and actions.",
+      "body": "Work through the sequence in order — the editor needs to know which file is the voice before the vocal controls apply. The controls named here are the live editor’s own labels and actions.",
       "items": [
         {
           "title": "1. Import the dry vocal first",
-          "body": "Import your clean singing file into the first input. Check its waveform and play a little of it before adding anything else. You should hear only your performance, with enough beginning and ending context to hear consonants and release cleanly."
+          "body": "Import your clean singing file into the first input, check its waveform, and play a little of it: only your performance, with enough beginning and ending context to hear consonants and releases cleanly."
         },
         {
           "title": "2. Import the backing track second",
-          "body": "Add the instrumental in the second input. If the two files land in the wrong roles, use Swap to exchange their roles rather than starting again. Confirm the assignment by listening: voice effects belong on the singing, while the accompaniment should remain steady."
+          "body": "Add the instrumental in the second input; use Swap to exchange the roles if they land the wrong way. Confirm by listening: voice effects belong on the singing, the accompaniment stays steady."
         },
         {
           "title": "3. Choose voice effects",
-          "body": "Choose from the available voice effects and listen to what each does to the character of your own performance. Treat these as tone choices, not replacement singers. A subtle setting that suits the syllables often survives a full mix better than an extreme one chosen from a single vowel."
+          "body": "Choose from the available voice effects and listen to what each does to your own performance. These are tone choices, not replacement singers; a subtle setting often survives a full mix better than an extreme one chosen from a single vowel."
         },
         {
           "title": "4. Try a semitone pitch shift",
-          "body": "Use the semitone control to move the vocal by one semitone, then listen back to the whole phrase. On a sung melody, listen especially for the first note and the final landing note. A shift that sounds plausible on one sustained note can put another phrase outside a comfortable register."
+          "body": "Move the vocal by one semitone and listen back to the whole phrase: a shift that sounds plausible on one sustained note can put another phrase outside a comfortable register."
         },
         {
           "title": "5. Try a formants-only shift on the held vowel",
-          "body": "Keep pitch where you want it, then shift formants only while listening to the held “ah” in “night.” The vowel should change color or brightness while the musical note stays at its original height. If the whole phrase suddenly sounds like a different note, you changed pitch rather than testing formants alone."
+          "body": "Keep pitch where you want it, then shift formants only while listening to the held “ah” in “night”: the vowel changes colour while the note keeps its height. If the whole phrase sounds like a different note, you moved pitch instead."
         },
         {
           "title": "6. Set mix levels",
-          "body": "Adjust the levels of the vocal and backing so the words remain clear without the voice feeling detached from the music. Check loud consonants, the held vowel and the last syllable. The backing receives mix level only: its key does not follow your vocal pitch setting."
+          "body": "Balance vocal and backing levels so the words stay clear without detaching from the music. The backing receives mix level only — its key does not follow your vocal pitch setting."
         },
         {
           "title": "7. Compare original and effect, then export",
-          "body": "Switch between the original and effect versions at the same place in the song. A comparison made at matching positions tells you whether an apparent improvement is really better tone or simply a louder passage. When you prefer the effect version, use WAV export and save the file before closing the tab."
+          "body": "Switch between original and effect at the same place in the song: a comparison at matching positions tells a real tone change from a merely louder passage. When you prefer the effect, use WAV export and save the file before closing the tab."
+        }
+      ]
+    },
+    {
+      "id": "check-clarity-limits",
+      "title": "How to check vocal clarity, style match and audio limits",
+      "body": "Whatever an external generator or your microphone hands you, the checks that decide whether the cover will work are the same, and every one of them runs locally in this site's editor. Clarity: play the vocal alone and listen for whole words you can repeat back; if a consonant disappears even before any effect, no preset will restore it. Style match: compare the backing's mood with the delivery — the Velvet preset's darker resonance suits a cool, restrained bed, while Lift (+2 pitch, +1 formant) brightens a take that sits too far behind sparse piano. Audio limits: a long or loud file still decodes and processes on your device, but a browser tab holds a finite amount of audio, so keep the source to the section you are actually covering rather than a whole album render; if the external render is longer than you need, trim it to the phrase first.",
+      "items": [
+        {
+          "title": "Clarity check, in order",
+          "body": "Play the raw vocal, then the raw backing, then the two mixed at default levels (vocal 100%, backing 60%). Judge clarity on the raw vocal first: an effect can change colour, but it cannot invent an intelligible word that was never recorded."
+        },
+        {
+          "title": "Limits worth knowing",
+          "body": "Timing is preserved, so the checks stay valid across takes, but the editor does not transcribe lyrics, repair rhythm or generate audio. The instrumental you obtained externally is never analysed here — only levelled and balanced."
         }
       ]
     },
     {
       "id": "what-changes-and-what-stays",
       "title": "What changes, and what deliberately stays put",
-      "body": "Pitch and formant changes are applied to the vocal track only. They leave its vocal timing intact: a syllable starts where you sang it, a held note keeps its position and length in the performance, and the phrase does not get time-stretched into a new rhythm by these controls. That makes same-position comparison meaningful. You can move between original and effect without the words drifting away from the drums or piano. The backing track keeps its original key and receives mix level only. If you raise the vocal by a semitone, the instrumental does not transpose with it. That separation is useful when testing vocal color, and it is also the limitation to understand: shifting a vocal upward changes its relationship to an unchanged harmony, so a shifted note may no longer fit the chord underneath. The controls do not rewrite the melody, repair a wrong note into a different intended phrase or make the instrumental follow your new pitch. For a pitch-only pass, use the [vocal pitch shifter](/vocal-pitch-shifter/); for the full two-track comparison and mix, remain in the main editor.",
+      "body": "Pitch and formant changes are applied to the vocal track only. They leave its timing intact: a syllable starts where you sang it, so comparison between original and effect at the same position stays meaningful, without the words drifting from the drums. The backing keeps its original key and receives mix level only — if you raise the vocal by a semitone, the instrumental does not transpose with it. That separation is also the limitation: a shifted note may no longer fit the unchanged chord underneath, and the controls do not rewrite the melody or repair a wrong note. For a pitch-only pass, use the [vocal pitch shifter](/vocal-pitch-shifter/); for the full two-track comparison and mix, remain in the main editor.",
       "items": [
         {
           "title": "Why timing preservation helps",
@@ -110,11 +171,11 @@
     {
       "id": "worked-example",
       "title": "Worked edit to reproduce and check",
-      "body": "Use your own recording of “stay with me tonight,” holding the final vowel, and your instrumental backing. The inputs for this check are concrete: one vocal file with the held vowel near the end and one instrumental file with the chord beneath that word. Start with both tracks audible and no pitch or formant change. Find the entrance to “night” in the waveform or playback position, because every comparison below should return to that same location. Your first result is the baseline: hear the exact note, vowel color, loudness and consonant timing you recorded. Next, apply a one-semitone shift and return to the same entrance. The expected difference is that the sung note is higher while the beginning of “night” occurs against the same backing position and the chord underneath has not changed. Then return pitch to its original setting and try a formants-only shift. The expected difference is a brighter or darker vowel quality on the held “ah,” with the sung pitch unchanged. A larger formant setting is not automatically better; listen for whether “night” still sounds like the word you sang. Finally restore or choose the effect settings you prefer and set mix levels by comparison at normal listening volume. Check the original-vs-effect switch twice: once on the entrance consonant and once halfway through the held vowel. Export the chosen version as WAV. Verification is an audible comparison, not a visual badge. The successful output preserves the phrase’s placement against the backing, leaves the backing in its original key and produces a saved WAV you can reopen and play.",
+      "body": "Use your own recording of “stay with me tonight,” holding the final vowel, and your instrumental backing. Start with both tracks audible and no pitch or formant change, and find the entrance to “night” — every comparison below returns to that position. Your first result is the baseline: the note, vowel colour, loudness and consonant timing you recorded. Next apply a one-semitone shift and return to the same entrance: the sung note is higher, while “night” begins against the same backing position and the same chord. Then return pitch to its original setting and try a formants-only shift: a brighter or darker vowel quality on the held “ah,” with the sung pitch unchanged. A larger formant setting is not automatically better; listen for whether “night” still sounds like the word you sang. Finally set mix levels by comparison at normal listening volume, checking the original-vs-effect switch on the entrance and mid-vowel, then export the chosen version as WAV. The successful output preserves the phrase's placement against the backing, leaves the backing in its original key and produces a saved WAV you can reopen and play.",
       "items": [
         {
           "title": "Difference A: semitone versus baseline",
-          "body": "Input difference: only the vocal pitch setting changes. Expected output difference: the voice’s note moves by one semitone, the phrase remains aligned to the backing and the chord’s key stays fixed. If the backing also seems to move, confirm that you are comparing the vocal properly and that the backing was assigned as the backing."
+          "body": "Input difference: only the vocal pitch setting changes. Expected output: the note moves one semitone, the phrase stays aligned to the backing and the chord's key stays fixed. If the backing also seems to move, confirm the backing was assigned as the backing."
         },
         {
           "title": "Difference B: formants only versus baseline",
@@ -122,11 +183,34 @@
         },
         {
           "title": "Limitations to hear before exporting",
-          "body": "A shifted note can clash with the unchanged chord. Formant changes alter the tone of your performance rather than supplying a different singer. Reverb already baked into a vocal remains part of the input. Neither track’s melody or arrangement is rewritten, and a finished mix is not separated into new stems."
+          "body": "A shifted note can clash with the unchanged chord. Formant changes alter tone rather than supplying a different singer. Reverb already baked into a vocal remains. Neither track's melody is rewritten, and a finished mix is not separated into stems."
         },
         {
           "title": "Troubleshooting",
-          "body": "If both tracks seem to change together, check their file roles and use Swap if they were assigned the wrong way. If your voice sounds thin after a pitch move, try less shift and compare on the whole phrase. If the vowel sounds unnatural, reduce the formant change and listen on consonants as well as the sustained note. If the voice is hard to understand, adjust mix levels before adding a stronger effect. If a file will not play or looks like the wrong material, re-import the original clean source and confirm you chose the vocal rather than the instrumental."
+          "body": "If both tracks seem to change together, check their file roles and use Swap. If your voice sounds thin after a pitch move, try less shift and compare on the whole phrase. If the vowel sounds unnatural, reduce the formant change. If the voice is hard to understand, adjust mix levels before adding a stronger effect. If a file will not play, re-import the clean source and confirm you chose the vocal."
+        }
+      ]
+    },
+    {
+      "id": "prompt-mistakes",
+      "title": "Common prompt mistakes and fixes",
+      "body": "Most disappointing results from a text-to-music tool come from the prompt asking for something the backing stage cannot deliver. The fixes below are edits you can copy into your own generator's prompt box; this page's editable example above is the same kind of text.",
+      "items": [
+        {
+          "title": "Asking the prompt for the singing",
+          "body": "“…and a female vocal singing the chorus” makes the generator decide the vocal style for you, or bundle a rendered voice into the mix you then cannot separate. Fix: describe only the instrumental — “space in the middle for a vocal” — and supply the singing yourself."
+        },
+        {
+          "title": "Leaving out key and tempo",
+          "body": "A backing in an unknown key can fight your range, and you discover it only after recording. Fix: state them — “in A minor, 72 bpm, unhurried” — and check the render against a held note before you sing."
+        },
+        {
+          "title": "Stacking every idea into one prompt",
+          "body": "A prompt listing five instruments and two mood changes usually returns a dense arrangement with no room for a voice. Fix: cut to tempo feel, two instruments and the space instruction; regenerate rather than adding words."
+        },
+        {
+          "title": "Expecting the prompt to fix a vocal problem",
+          "body": "If the cover sounds wrong after the edit, the prompt is rarely the cause at that stage. Fix: return to the checks above — clarity, role assignment, mix levels — before rewriting the prompt."
         }
       ]
     },
@@ -140,6 +224,11 @@
           "body": "An unlisted demo or a vocal recorded for a collaborator can be tried without transferring the recording to a processing service. The practical discipline is simply to keep your source files and download the export before closing the tab."
         }
       ]
+    },
+    {
+      "id": "generated-to-cover",
+      "title": "From generated vocals to an AI voice cover",
+      "body": "An “AI voice cover” in the sense this site supports is your own recorded vocal, reshaped by pitch and formant controls and laid over an instrumental — not a cloned celebrity voice and not a singing performance invented from a text prompt. If a generator has handed you a vocal-style line you like, treat it as one input among the two: check that its terms permit editing, separate it from the backing if the service shipped them as one file (a single mixed file cannot be split here), and if the two did arrive separately, import them in the editor at [the home page](/) exactly as in the worked example. The same pass applies: Velvet, Lift or Neutral for tone, mix levels for balance, and the original-vs-effect comparison before the WAV export. When the vowel colour rather than the note is what needs changing, the dedicated [formant shifter](/formant-shifter/) does that single job, and the [vocal pitch shifter](/vocal-pitch-shifter/) handles a pitch-only move on either file."
     },
     {
       "id": "take-it-to-the-editor",
