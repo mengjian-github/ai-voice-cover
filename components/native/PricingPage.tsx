@@ -2,6 +2,7 @@ import {Container, inline, Faq, Plans, PlanCard} from '../Layout';
 import type {ReactNode} from 'react';
 import {SiteHeader, SiteFooter} from '../site/SiteChrome';
 import CheckoutNotice from './CheckoutNotice';
+import RestorePurchase from './RestorePurchase';
 import {uiStringsFor} from '@/lib/ui-strings';
 import type {NativeRouteProps} from './registry';
 
@@ -84,6 +85,7 @@ export default function PricingPage({config, content: c, route}: NativeRouteProp
           <p>
             <a href="/api/pay/portal" data-shipsite-billing-portal>Manage subscription</a> — open your billing portal to change or cancel your plan.
           </p>
+          <RestorePurchase />
           <p>
             Subscriptions renew automatically unless you cancel in your account before renewal.
             Access continues through the paid period.{' '}

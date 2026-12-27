@@ -58,7 +58,7 @@ export function projectMeta(project, tierId) {
 export async function ensureTierProducts(env, { project, fetchImpl } = {}) {
   const products = {};
   const prices = {};
-  for (const tier of TIERS_LIST()) {
+  for (const tier of (await TIERS_LIST())) {
     const created = await stripeRequest(env, "/products", {
       name: `AI Voice Cover — ${tier.label}`,
       metadata: projectMeta(project, tier.id),
