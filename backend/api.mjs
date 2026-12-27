@@ -34,7 +34,8 @@ export async function api(req,env){
   const key=env.PAYMENT_TEST_SECRET_KEY||env.PAYMENT_SECRET_KEY||'';
   const keysBound=Boolean(key&&env.PAYMENT_PROVIDER);
   const mode=key.startsWith('rk_live_')||key.startsWith('sk_live_')?'live':'test';
-  return reply({keysBound,mode,project:env.SHIPSITE_PROJECT_ID,products:statusProducts(env)});
+  const ready=Boolean(keysBound&&env.SHIPSITE_PUBLIC_SALES==='true');
+  return reply({keysBound,ready,mode,project:env.SHIPSITE_PROJECT_ID,products:statusProducts(env)});
  }
  case '/api/pay/checkout':return handleCheckout(req,env);
  case '/api/pay/portal':return h.get('Accept')?.includes('text/html')?go('/account/'):reply({portal:'/account/'});
