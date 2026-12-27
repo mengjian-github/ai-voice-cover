@@ -21,4 +21,4 @@ _(none yet)_
 - 2026-12-26 · QA keeps finding: commerce:site-payment-redirect: Stripe test preview setup incomplete (keysBound=false) — Read /api/pay/status again on this project's preview. Verify project, provider and test mode before any change. B — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_999d7941-e2a-infra-qa)
 
 ## Lessons
-_(none yet)_
+- 2026-12-27 · Relay probe on owner-payments workers.dev is an UNSIGNED POST to root /probe/<project>?host=<host> (the gateway signs it itself); /stripe/probe/... and /stripe/<anything-but-exact> return an empty 403. — why: Two repair turns were lost signing /stripe/probe/... and getting 403; reading the relay Worker source via the Cloudflare API showed the route table: only exact /stripe or /probe/ prefix reach the handler. (from run_17e47615-370)
