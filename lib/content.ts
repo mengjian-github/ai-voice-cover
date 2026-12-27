@@ -63,6 +63,7 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  lab?: { promptLabel: string; prompt: string; edits: string[]; settingsTitle: string; settings: { name: string; value: string }[]; copyLabel: string };
 };
 
 export type PageContent = {
