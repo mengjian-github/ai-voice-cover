@@ -180,6 +180,9 @@ async function introCoupon(env, planId, fetchImpl) {
     currency: 'usd',
     duration: 'once',
     name: `${tier.label} — first month intro`,
+    // The intro price is for a customer's first purchase only: a buyer who
+    // cancels cannot come back for the $1.99 first month again.
+    restrictions: { first_time_transactions: true },
     metadata: projectMeta(project, plan.tier),
   }, { project, fetchImpl });
   return made.ok ? couponId : null;
