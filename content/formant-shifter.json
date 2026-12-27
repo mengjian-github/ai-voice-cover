@@ -43,7 +43,7 @@
     {
       "id": "export",
       "title": "Take the result with you",
-      "body": "Set the mix levels, then export the WAV locally in the browser — no upload, and it works offline once the page has loaded. Reopen the exported file to confirm it plays in full, with the backing track's pitch and timing untouched."
+      "body": "Set the mix levels, then export the WAV locally in the browser — no upload, and it works offline once the page has loaded. It is the same on-device export the [ai voice cover](/) tools on this site use, so the file you take back into your session never touched a server. Reopen the exported file to confirm it plays in full, with the backing track's pitch and timing untouched."
     },
     {
       "id": "worked-example",
