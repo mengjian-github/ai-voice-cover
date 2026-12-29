@@ -74,7 +74,7 @@
     {
       "id": "listen-and-export",
       "title": "Hear the comparison and save the right file",
-      "body": "The player in AI Voice Cover lets you select Original or Processed. Pause on a vowel, choose the other side and compare from the same point. Original is a listening reference with the current mix balance and timing. Export WAV saves the processed mix even when you have selected Original to listen. Return to Processed and check the section once more before downloading. You can also check the timing with a simple pause. Set Playback position to one second and change the listening mode. Both versions should point at the same place. Play them in turn from the start of the syllable. If you want just the changed vocal, remove the backing and apply the settings again. Save the mix with the backing first so you keep both versions.",
+      "body": "The player in AI Voice Cover lets you select Original or Processed. Pause on a vowel, choose the other side and compare from the same point. Original is a listening reference with the current mix balance and timing. Switching between Original and Processed keeps your playback position, so a paired listen never drifts. Return to Processed and check the section once more before downloading. You can also check the timing with a simple pause. Set Playback position to one second and change the listening mode. Both versions should point at the same place. Play them in turn from the start of the syllable. If you want just the changed vocal, remove the backing and apply the settings again. Save the mix with the backing first so you keep both versions.",
       "steps": [
         {
           "title": "Compare fairly",

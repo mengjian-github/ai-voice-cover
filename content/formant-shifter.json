@@ -53,7 +53,7 @@
     {
       "id": "settings",
       "title": "Read the values as listening experiments",
-      "body": "The table offers examples to compare, including stronger treatments for a second layer. The formant shifter control here runs from minus twelve to plus twelve semitones in whole steps. Velvet starts at minus two with Pitch at zero. Neutral sets both to zero. Lift raises Pitch by two and Formants by one. If you change a slider by hand, read the number beside it. The preset name can still show the choice you started from. When the table suggests a wide move, start close to zero and work out toward it. Check the exact word the effect is meant to help, then listen to the least comfortable part of the performance before keeping that choice.",
+      "body": "The table offers examples to compare, including stronger treatments for a second layer. The formant shifter control here runs from minus twelve to plus twelve semitones in whole steps. Velvet is the preset the tool opens with. Neutral sets both to zero. Lift raises Pitch by two and Formants by one. If you change a slider by hand, read the number beside it. The preset name can still show the choice you started from. When the table suggests a wide move, start close to zero and work out toward it. Check the exact word the effect is meant to help, then listen to the least comfortable part of the performance before keeping that choice.",
       "table": {
         "caption": "Common formant moves and their first artifact",
         "columns": [
