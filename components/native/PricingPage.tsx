@@ -82,15 +82,19 @@ export default function PricingPage({config, content: c, route}: NativeRouteProp
               ) : null}
             </section>
           ))}
-          <p>
-            <a href="/api/pay/portal" data-shipsite-billing-portal>Manage subscription</a> — open your billing portal to change or cancel your plan.
-          </p>
-          <RestorePurchase />
-          <p>
-            Subscriptions renew automatically unless you cancel in your account before renewal.
-            Access continues through the paid period.{' '}
-            <a href="/refund/">Cancellation and refund terms</a>
-          </p>
+          {/* The three billing notes are one block, spaced like the sections above and below them,
+              so no note sits in a room of its own between two sections. */}
+          <div className="doc-notes">
+            <p>
+              <a href="/api/pay/portal" data-shipsite-billing-portal>Manage subscription</a> — open your billing portal to change or cancel your plan.
+            </p>
+            <RestorePurchase />
+            <p>
+              Subscriptions renew automatically unless you cancel in your account before renewal.
+              Access continues through the paid period.{' '}
+              <a href="/refund/">Cancellation and refund terms</a>
+            </p>
+          </div>
           {c.faq?.length ? (
             <section>
               <h2>{u.faq}</h2>
