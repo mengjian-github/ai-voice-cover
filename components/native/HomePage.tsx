@@ -50,7 +50,7 @@ export default function HomePage({config,content:c,route}:NativeRouteProps){
  {s.items&&<Faq items={s.items.map(i=>({question:i.title,answer:i.body}))}/>}</Section>;
  return <><SiteHeader config={config} currentPath={route.path}/><main id="main">
  <HeroTool title={c.h1} id="studio" intro={c.heroText} lead={<a className="ss-primary" href="#editor">{u.editVocal}</a>}><Editor u={u.studio}/></HeroTool>
- <Section id={intro.id} title={intro.title}><p>{rich(intro.body)}</p></Section>
+ <Section id={intro.id} title={intro.title}><ul className="ss-scan">{sentences(intro.body).map(x=><li key={x.slice(0,20)}>{rich(x)}</li>)}</ul></Section>
  <Section title="Compare one held note" aside={<>
  <figure className="ss-ab-check">
  <div className="ss-ab-row"><b>Original</b><span className="ss-ab-bar"><i className="ss-ab-beat" style={{left:'18%'}}/><i className="ss-ab-head" style={{left:'46%'}}/></span></div>
