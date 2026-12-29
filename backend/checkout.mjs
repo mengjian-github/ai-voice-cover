@@ -172,20 +172,33 @@ async function introCoupon(env, planId, fetchImpl) {
   const project = env?.SHIPSITE_PROJECT_ID ?? '';
   const couponId = `intro-${plan.tier}-${String(project).replace(/[^a-z0-9]/gi, '').slice(0, 14)}`.toLowerCase();
   const found = await stripeRequest(env, `/coupons/${couponId}`, {}, { project, fetchImpl, method: 'GET' });
-  if (found.ok) return couponId;
-  if (found.error !== 'resource_missing') return null;
-  const made = await stripeRequest(env, '/coupons', {
-    id: couponId,
-    amount_off: amountOff,
-    currency: 'usd',
-    duration: 'once',
-    name: `${tier.label} — first month intro`,
-    // The intro price is for a customer's first purchase only: a buyer who
-    // cancels cannot come back for the $1.99 first month again.
-    restrictions: { first_time_transactions: true },
+  if (!found.ok && found.error !== 'resource_missing') return null;
+  if (!found.ok) {
+    const made = await stripeRequest(env, '/coupons', {
+      id: couponId,
+      amount_off: amountOff,
+      currency: 'usd',
+      duration: 'once',
+      name: `${tier.label} — first month intro`,
+      metadata: projectMeta(project, plan.tier),
+    }, { project, fetchImpl });
+    if (!made.ok) return null;
+  }
+  // The intro price is for a customer's first purchase only: a buyer who
+  // cancels cannot come back for the $1.99 first month again. Stripe enforces
+  // that on a promotion code, not on the coupon, so checkout applies the code
+  // and falls back to the coupon only if the code could not be created.
+  const code = `INTRO${plan.tier.toUpperCase()}`;
+  const promo = await stripeRequest(env, `/promotion_codes?code=${encodeURIComponent(code)}`, {}, { project, fetchImpl, method: 'GET' });
+  if (promo.ok && promo.data.data?.length) return { coupon: couponId, promotionCode: promo.data.data[0].id };
+  const madeCode = await stripeRequest(env, '/promotion_codes', {
+    coupon: couponId,
+    code,
+    active: 'true',
+    restrictions: { first_time_transaction: 'true' },
     metadata: projectMeta(project, plan.tier),
   }, { project, fetchImpl });
-  return made.ok ? couponId : null;
+  return madeCode.ok ? { coupon: couponId, promotionCode: madeCode.data.id } : { coupon: couponId };
 }
 
 const TIERS_BY_ID = () => ({
@@ -218,7 +231,13 @@ async function stripeCheckout(env, { planId, amount, origin, cancelUrl, fetchImp
     'subscription_data[metadata]': meta,
   };
   const coupon = await introCoupon(env, planId, fetchImpl);
-  if (coupon) params['discounts[0][coupon]'] = coupon;
+  if (coupon?.promotionCode) {
+    // The promotion code carries the first-time-transaction restriction; the
+    // bare coupon alone would apply to anyone, so the code is preferred.
+    params['discounts[0][promotion_code]'] = coupon.promotionCode;
+  } else if (coupon?.coupon) {
+    params['discounts[0][coupon]'] = coupon.coupon;
+  }
   const made = await stripeRequest(env, '/checkout/sessions', params, { project, fetchImpl });
   if (!made.ok) return { ok: false, error: made.error };
   return { ok: true, data: made.data, orderId };
