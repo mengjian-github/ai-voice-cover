@@ -2,128 +2,128 @@
   "title": "AI Voice Cover | Free Local Vocal Effects & WAV Export",
   "description": "Use AI Voice Cover to edit singing for free. Record or import a vocal, adjust pitch and tone, mix an optional backing track, and export WAV locally.",
   "h1": "AI Voice Cover",
-  "heroText": "AI Voice Cover lets you reshape your singing for free. Record or import a vocal and hear what changes before you commit to a mix. No account or upload needed.",
+  "heroText": "Make an AI voice cover from a recording you control. Sing into the editor or choose a vocal file, change the pitch or vowel tone, add an optional backing track and export a WAV locally.",
   "ctas": [],
   "sections": [
     {
       "id": "own-voice",
-      "title": "Can I make a cover with my own voice?",
-      "body": "Yes. To make an AI cover with your own voice, sing the part yourself or provide a recording of your singing. This local effect does not sing from a speaking sample or replace your performance with another singer. Add optional backing, compare the two versions, and export the audio on your device."
+      "title": "Start with your own performance",
+      "body": "An AI voice cover here starts with a voice you have already recorded or one you record now. You bring the tune, words, phrasing and rhythm. The editor gives you control of the notes as a group and the tone of the vowels. There is no catalogue of other singers to choose from. If you want to know whether a small change will help a high phrase fit a recording you already like, start with that phrase. Choose a short dry take and listen to the same vowel before and after the edit. You can try the full process, including the download, without creating an account. The simplest comparison takes one file. Record a short phrase with a beginning you can hear clearly, a vowel you can hold and an ending you can repeat. Try it alone before adding a backing. If you change the tone and the balance at the same time, it is difficult to tell which adjustment made the word easier to understand."
     },
     {
       "id": "prepare-tracks",
-      "title": "Prepare your tracks",
-      "body": "Start with a dry vocal: a recording of just the singer, preferably without reverb, instruments, or other voices baked in. If you only have the instrumental, use Record vocal to record yourself singing the melody first. If you already have a dry vocal, use Choose recordings to add that vocal and an optional backing track.",
+      "title": "Put the singing and the accompaniment in the right places",
+      "body": "Choose recordings accepts a dry vocal by itself or a vocal followed by one backing track. Keep the two files separate so AI Voice Cover can change the singing while leaving the accompaniment in its original key. Check the names beside Dry vocal and Backing track as soon as they appear. If you put the wrong file first, use Swap tracks. Both files should begin from the same point in the recording session. A little silence before the first word belongs in the vocal if it keeps the entry in time. Keep a copy of the original files before trimming either one. If you have been sent two tracks from a collaborator, ask where each export began. A count-in on one file and an immediate start on the other can make a good take seem late. Make a short copy with a common start if you have the original session.",
       "steps": [
         {
-          "title": "Find the vocal take",
-          "body": "If you recorded in another editor, export the lead vocal by itself with any room or delay effects turned off. Keep a copy of the untouched take so you can come back to it later."
+          "title": "Choose the source",
+          "body": "Use a WAV or MP3 that plays on this device. A download that includes the band and the singer together gives the editor just one signal to change."
         },
         {
-          "title": "Match the starting point",
-          "body": "If you plan to mix two files, export them from the same starting point in your recording software. For example, keep the empty bars before a chorus entrance in the vocal file if those bars are present in the instrumental."
+          "title": "Match their starts",
+          "body": "Export both tracks from the beginning of the same timeline. Even a pickup breath before the first beat can be useful when checking alignment."
         },
         {
-          "title": "Check the file roles",
-          "body": "Bring both files in together if you have them ready. The vocal goes first and the backing track second. If they land in the wrong order, reassign them before making any changes."
+          "title": "Replace just one take",
+          "body": "Replace changes that file. Check the other track too if you have moved on to a different performance. Start over clears the pair."
         }
       ]
     },
     {
       "id": "shape-the-vocal",
-      "title": "Shape the vocal",
-      "body": "The voice effects change the recording you bring in. Pitch and formants can move independently without speeding up the take or changing vocal timing. To compare tone alone, use the same chorus line, keep Pitch at 0 semitones, and move Formants only slightly. Play Original and Processed from the same position, listening for the vowel's tone and how the words land with the backing. Reset both controls to 0 and compare once more to check what actually changed.",
+      "title": "Separate a higher note from a brighter vowel",
+      "body": "AI Voice Cover starts on Velvet, with Pitch at zero and Formants at minus two. Choose Neutral for a clean reference with both controls at zero. Apply shifts and listen to a sustained sound over the same section of the backing. Open More options and move only Formants up one step if you want a brighter vowel without moving the note. To test a higher melody, return to Neutral and raise only Pitch. Lift changes both controls at once, so use the individual sliders when you want to understand which change suits the line.",
       "steps": [
         {
-          "title": "Start with a reference phrase",
-          "body": "Pick a line with a held vowel and a clear consonant at the start. The vowel makes tone changes easier to hear; the consonant gives you a point of reference for where the word lands."
+          "title": "Pick a phrase",
+          "body": "Choose a familiar line with a clear beginning, a long vowel and an audible ending. A difficult consonant can reveal a problem that a smooth held note hides."
         },
         {
-          "title": "Try a pitch shift",
-          "body": "Pitch is how high or low the notes sound. For a subtle experiment, move the vocal a semitone and listen against the chords. A global shift moves every note by the same interval; it does not correct individual notes."
+          "title": "Try the higher note",
+          "body": "Start with Pitch at plus one and Formants at zero. Check the highest note and the first low note after it against the same accompaniment."
         },
         {
-          "title": "Try a formant shift",
-          "body": "Formants help give vowels their color. Return pitch to its starting value, then adjust formants alone and listen to an open vowel such as ‘ah’. This is where to experiment with a darker or brighter character without transposing the melody."
+          "title": "Try a new color",
+          "body": "Hold Pitch at zero. Compare small positive and negative formant changes on the same syllable. Find the smallest move that gives you the change you wanted."
         },
         {
           "title": "Check the transitions",
-          "body": "After a sustained note, listen to the breath and the first word of the next phrase. Back off the adjustment if the effect you liked on the vowel makes the surrounding words harder to understand."
+          "body": "Listen to the breath into the phrase, the consonants between vowels and the release. Reduce the shift if any one of them becomes conspicuous."
         }
       ]
     },
     {
       "id": "mix-levels",
-      "title": "Balance the mix",
-      "body": "Set your mix levels against the quietest line you want the listener to catch, not just the loudest note in the chorus.",
+      "title": "Keep the words clear against the backing",
+      "body": "With two files loaded, AI Voice Cover starts Vocal level at 100 percent and Backing level at 60 percent. Those numbers describe the controls. Your recordings may have very different starting levels. Set a comfortable listening volume and play the passage with the most active accompaniment. Reduce Backing level first if it masks the ends of words. Check the quietest verse and the loudest line with the same settings. One practical test is to listen from a few seconds before the backing changes. Ask yourself whether you can follow the same words as easily once the extra instruments come in. Some of the best changes to an AI voice cover involve leaving the singing alone and reducing the accompaniment. If sections need very different balances, export the vocal separately and draw individual level changes in an editor that can adjust the mix over time.",
       "steps": [
         {
-          "title": "Make room for the lyric",
-          "body": "If you can hear every word when the vocal plays alone but lose the endings of words with the instrumental, lower the instrumental first. That often gives the words room without making the lead sound too loud in sparse passages."
+          "title": "Listen for one detail",
+          "body": "Ask whether the final consonant in a word is clear without looking at a lyric sheet. Repeat the same listening test after a small change."
         },
         {
           "title": "Check the loudest phrase",
-          "body": "Two clean tracks can sound harsh when their loudest parts overlap. If the mix crackles, reduce both levels and listen again. If the crackle is already audible in the solo recording, use a cleaner take rather than trying to mix it away."
+          "body": "A louder version can seem clearer just because it is louder. Match listening levels before deciding which treatment to keep."
         },
         {
-          "title": "Listen on a second speaker",
-          "body": "Headphones make small tone changes easy to hear. For a cover you’re sharing, also check the balance on a phone speaker at a comfortable volume. Pay attention to whether the melody and words still come across when the low end is less audible."
+          "title": "Use a second speaker",
+          "body": "Try a short section on headphones and then through a small speaker. If the words disappear on either, adjust the backing before changing the vocal color."
         }
       ]
     },
     {
       "id": "listen-and-export",
-      "title": "Listen and export",
-      "body": "Compare the original vocal and the processed take at the same playback position. Listen through a phrase boundary before choosing the version to keep.",
+      "title": "Hear the comparison and save the right file",
+      "body": "The player in AI Voice Cover lets you select Original or Processed. Pause on a vowel, choose the other side and compare from the same point. Original is a listening reference with the current mix balance and timing. Export WAV saves the processed mix even when you have selected Original to listen. Return to Processed and check the section once more before downloading. You can also check the timing with a simple pause. Set Playback position to one second and change the listening mode. Both versions should point at the same place. Play them in turn from the start of the syllable. If you want just the changed vocal, remove the backing and apply the settings again. Save the mix with the backing first so you keep both versions.",
       "steps": [
         {
-          "title": "Compare like with like",
-          "body": "Keep the listening volume steady and focus on a single detail, such as whether the processed vowel suits the arrangement. A louder phrase can sound more convincing on first listen even when the smaller effect is a better fit."
+          "title": "Compare fairly",
+          "body": "Use Playback position to return to the exact moment before each pass. A comparison that starts a few words later can make a different delivery sound like a processing change."
         },
         {
-          "title": "Play the downloaded file",
-          "body": "WAV export gives you an audio file you can open outside the editor. Check that you can hear it, that its duration matches the mix you meant to deliver, and that the final word and any instrumental ending make it into the file."
+          "title": "Open the download",
+          "body": "Find vocal-mix.wav in your downloads. Reopen it independently and check the first word, the loud passage and the end. Confirm that the backing is present only if you want it."
         },
         {
-          "title": "Name the version for handoff",
-          "body": "Use a name that distinguishes the export from the source recording. Include the passage and version, such as ‘chorus-dark-tone-v2.wav’. If you send several takes to a collaborator, note which one you want them to review first."
+          "title": "Give it a useful name",
+          "body": "Include the song section, pitch, formants and whether the file is a solo or a mix. Keep the source and the final take in separate files."
         }
       ]
     },
     {
       "id": "recording",
-      "title": "Record a clean take",
-      "body": "To record vocals on the device, allow microphone access when asked. If the prompt doesn’t appear, check the site’s microphone permission in your browser using [MDN’s microphone access notes](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia).",
+      "title": "Capture a take that gives you choices",
+      "body": "Try Record vocal in a quiet spot. Allow microphone access for the recording if you want to use it, or choose a file instead. Record the loudest few words first, stop and listen to the result in AI Voice Cover using Neutral. If the recording already crackles or the room rings after every word, try a different distance from the microphone or another spot in the room. Play a timing reference through headphones so the microphone hears as little of it as possible. If the backing leaks into your voice recording, shifting that recording will also shift the leaked sound. Check for leakage in the quiet moment after the last word. If you can recognize the backing there with only the vocal loaded, try a quieter headphone level on your next recording. Keep the microphone in the same place for the second take. If the permission prompt does not appear, [MDN’s microphone access notes](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) explain the conditions a browser checks before it opens a recording device.",
       "items": [
         {
-          "title": "Avoid recording the instrumental twice",
-          "body": "Use headphones if you need a guide while singing. If the guide comes from speakers, the mic may pick it up and that sound will be part of the recording you apply effects to."
+          "title": "Keep a steady distance",
+          "body": "Turn slightly away from the microphone if hard consonants cause bursts of air. Keep enough room to sing the loud phrase comfortably."
         },
         {
-          "title": "Leave room for a loud note",
-          "body": "Sing the loudest part of the phrase once before doing a full take. If the mic breaks up on peaks, move back a little or lower the input level on your device before recording again."
+          "title": "Record a second option",
+          "body": "Try a softer ending or a different breath. A new performance can solve a difficult transition faster than a larger shift."
         }
       ]
     },
     {
       "id": "permissions",
-      "title": "Check before sharing",
-      "body": "Check the rights for the recording and the song separately. The [U.S. Copyright Office’s guide for musicians](https://www.copyright.gov/engage/musicians/) explains why the two can have different owners.",
+      "title": "Keep a record of where each part came from",
+      "body": "Before sharing an AI voice cover, list the performance, the underlying song and the backing recording separately. For a new piece you wrote and performed yourself, that list may be simple. For a collaboration, make sure everyone understands which recording you are editing and where the result will appear. If you are using someone else's material, check the permissions that apply to your intended use. Save the relevant instructions and agreements alongside your project. Processing a track locally gives you a way to edit it. The download does not tell you where you may publish it. The [U.S. Copyright Office’s guide for musicians](https://www.copyright.gov/engage/musicians/) describes how the underlying work and a particular recording can have different owners.",
       "items": [
         {
-          "title": "Check what the backing license allows",
-          "body": "A backing track licensed for practice might not be licensed for a public video or a release. Read the license for the use you have in mind before sending the mix beyond your own workspace."
+          "title": "Review the backing",
+          "body": "Check the terms supplied with the actual recording you used. Keep the name and source so you can identify it later."
         },
         {
-          "title": "Agree on the destination",
-          "body": "For a vocal supplied by a collaborator, ask whether they’re comfortable with an edited version and where it will be shared. See the [terms for using recordings](/terms/) before you publish."
+          "title": "Agree on the release",
+          "body": "A private listening copy, a public performance and a paid campaign are different destinations. Discuss the intended one with everyone contributing material."
         }
       ]
     },
     {
       "id": "workflow-fit",
-      "title": "Choose the right workflow",
-      "body": "If you’re looking for an AI song cover generator, an AI cover song generator, or an AI singing voice changer, decide first whether you want to shape your own take or generate a performance in a different singer’s voice.",
+      "title": "Choose the workflow that matches what you already have",
+      "body": "Use AI Voice Cover if you have a singing take and want to hear a controlled pitch or tone change. If your only file is a complete mix, go back to the recording session for separate parts or record a new vocal. If all you have is a written idea, the [text and vocals guide](/ai-music-generator-from-text-with-vocals/) explains the difference between generating material elsewhere and editing an existing performance here. The comparison below records features listed by other services at the time they were checked. Look at current terms and download options before choosing a service for your project.",
       "table": {
         "caption": "What each service offers for making or downloading a cover",
         "columns": [
@@ -176,46 +176,46 @@
     },
     {
       "id": "site-owner",
-      "title": "Who runs the editor",
-      "body": "AI Voice Cover is an independent site run by its owner. Read [how the editor works](/about/) and what it leaves out."
+      "title": "How this independent editor handles the work",
+      "body": "AI Voice Cover runs the audio processing in your browser. The editor reads your local file, prepares two versions to compare and makes a WAV from the processed version. Keep the tab open until you have downloaded what you want. A long or detailed recording can take more memory to handle than its compressed file size suggests. If it fails, make a short test copy from the source before trying the full take again. Read [how the editor works](/about/) and the [privacy policy](/privacy/) for more about the site and its operator."
     },
     {
       "id": "return-to-editor",
-      "title": "Ready to edit your vocal?",
-      "body": "[Edit a vocal](#editor)."
+      "title": "Try the change on your own vocal",
+      "body": "Choose a short recording and compare one setting before applying it to the whole take."
     },
     {
       "id": "own-voice-guide",
-      "title": "How to make an AI cover with your own voice (four steps)",
-      "body": "A four-step walkthrough for the cover with your own voice: turn a singing recording of yourself into the target timbre, hear it against the original and export the WAV.",
+      "title": "Make two versions of one phrase",
+      "body": "Suppose you have a clear solo take that sounds right on its own but disappears behind a busy accompaniment. You want to hear the words more clearly without losing the character of the performance. This AI voice cover exercise uses one phrase twice, first as a reference and then with a small change. You can run it with a simple sustained vowel if you have no song prepared. Try this with a short copy of the source. Working with a few seconds gives you time to listen closely to each change before you ask the browser to handle a whole performance. Once you recognize what the control does to a single syllable, check the same setting on a line with several different vowel sounds.",
       "items": [
         {
-          "title": "Direct answer: turning your own recording into an AI cover",
-          "body": "Four moves: record or import your own singing, pick the target timbre, convert and compare it against your original, then export the WAV — the short version of how to make an AI cover with your own voice. This site converts a singing recording you already have — it does not generate singing from a spoken sample, and it does not write a melody for you. Your recorded notes and timing are the input, and the result keeps the melody and rhythm unchanged while the timbre changes. Everything runs on this device: the singing never leaves your browser. Start in the [vocal editor above](#editor) — the empty editor takes your file as soon as you arrive, with no account to create and nothing to pay."
+          "title": "Can I try the edit with a spoken sound?",
+          "body": "A held vowel can help you hear a change in tone. The editor will not turn spoken words into a sung melody."
         },
         {
-          "title": "What you need: a recording of your own singing",
-          "body": "One recording of yourself singing, with the words you want and the timing you want — the [dry vocal checklist](#recording) in Record a clean take is the short checklist. A phone memo is fine if the room is quiet; what you do not need is a microphone you do not have, a vocal booth, or a spoken clip to read into, because the melody and rhythm you sang are what the conversion carries."
+          "title": "Which files should I bring?",
+          "body": "Start with the dry recording. Keep an optional backing track in a separate file that begins at the same point."
         },
         {
-          "title": "Step 1: record or import the dry vocal",
-          "body": "In the editor, press the [record mic button](#editor) to sing straight into the tool, or drop the take you already have — one drop accepts it, and a backing track can be its own file. This is the step where you make an AI cover of yourself singing: the take you record here is the singing the whole conversion is made from. Sing the line dry: singing alone, no accompaniment, no reverb. The [dry vocal checklist](#recording) in Record a clean take covers it in one place."
+          "title": "Step 1. Save a clean reference",
+          "body": "Record a breath, a sustained vowel and a soft ending in a short take. Open it in AI Voice Cover and choose Neutral. Check the first second and the end, then save a reference WAV. Keep this copy separate from any experiments. Listen once for the first breath and again for the word ending. Make a note of anything you already hear, such as a chair squeak or an uneven level. You can check it against the new version later without blaming a shift for a sound already present in the original."
         },
         {
-          "title": "Step 2: choose the target timbre",
-          "body": "Pick the voice the result should sound like from the **Voice style** menu: Default, **Female**, or **Male** — that choice is the only voice setting, and it is one select. The tool stays on the same track throughout: your own recorded singing becomes the target timbre, so it is an AI cover made from your own voice rather than from speech samples. Nothing else is needed before you convert — and there is more in the [formant shifter guide](/formant-shifter/) if you want to push the vowel colour further on the same take."
+          "title": "Step 2. Find the smallest useful change",
+          "body": "Open More options and leave Pitch at zero. Move Formants up one step, apply and return to the longest vowel. Compare the original and changed sounds at a similar level. If the whole word sounds less distinct, try a step in the other direction. Next, hold the vowel a little longer and see whether the change remains comfortable across the full sound. A setting that helps the beginning of a word can make the end too sharp. Save a version with a smaller adjustment before trying a bigger move. The [formant shifter](/formant-shifter/) guide gives you a longer listening test."
         },
         {
-          "title": "Step 3: convert and listen against your original",
-          "body": "Press **Apply shifts** and watch the four steps tick off. This is how an ai song cover from your own singing works here: the take itself is converted, not a new part sung for you. When the result is back, use **Original** and **Processed** in the same **Listening from** menu to switch between them at the same position: both play on one clock, so you hear the timbre change against your own take without re-aligning anything. Nothing was transcribed, re-timed or re-written."
+          "title": "Step 3. Bring the backing into the comparison",
+          "body": "Add the separate accompaniment and check where the first word lands. If the vocal consistently enters a fraction early, try a small positive Vocal offset to delay it. If the first word fits but the last one drifts, check the lengths and tempo of the two recordings. AI Voice Cover applies a single offset to the whole track. A positive value of 250 milliseconds places the start of the voice a quarter of a second later than the backing. With two three-second recordings, the mix then lasts three and a quarter seconds. The export keeps the end of the later recording."
         },
         {
-          "title": "Step 4: export your cover",
-          "body": "Press **Export WAV** to save a 16-bit WAV file on this device, then reopen it to confirm it plays end to end. The export keeps your melody and rhythm exactly as you performed them; open it in any player. That is the finished cover with your own voice — and it is how to make an ai cover of yourself singing without a studio: no upload, no account, no copy left anywhere but your download."
+          "title": "Step 4. Keep the comparison useful",
+          "body": "Export the version you prefer and make one more pass with Neutral at the same levels. Give the two copies short labels and play them in a different order. If the improvement only appears when you know which file is processed, keep the more natural take. Put both versions in your usual player and try the same comparison at a quieter volume. An edit that works away from the screen is a good candidate for the whole song. Keep the numbers beside your AI voice cover so you can reapply them to a fresh recording. For a melody that really needs to move, try the [vocal pitch shifter](/vocal-pitch-shifter/) next."
         },
         {
-          "title": "A reproducible comparison example",
-          "body": "No claim is made about a published track, because there is no licensed sample shipped with this page to quote: run the same check on your own take, three times: convert it once with the Voice style set to Female, once with it set to Male, and once with Formants held at 0 st as the control. All three runs start from the same file, so the original you hear in the Listening from menu is identical across them and any difference you notice comes from the conversion, not from a new recording. Listen from the same position each time and note what changed and what stayed: the melody and rhythm should be unchanged in all three runs, while the timbre follows the setting you picked. Every run is on this device, so you can repeat the comparison as many times as you like."
+          "title": "What if a change makes the recording harsh?",
+          "body": "Check the original with Neutral. Reduce the adjustment, lower the backing temporarily and listen for a rough sound in the same place."
         },
         {
           "title": "Common questions and fixes",
@@ -239,20 +239,20 @@
   ],
   "faq": [
     {
-      "question": "Can I start with a finished song instead of a separate vocal?",
-      "answer": "No. The editor does not pull a singer out of a finished mix. If you have only the mixed song and no source tracks, record a new solo take or ask for the vocal track from the original session."
+      "question": "Can AI Voice Cover copy another singer for me?",
+      "answer": "You bring the performance. The editor changes pitch and formants on that recording. It does not offer a singer library or train a voice model."
     },
     {
-      "question": "Will a vocal pitch adjustment change the key of my backing track?",
-      "answer": "No. The backing track stays in its original key. If you need the whole arrangement in a different key for your range, prepare a backing track in that key before bringing it into the editor."
+      "question": "Can I separate a lead from a mixed song?",
+      "answer": "This editor works on the file you give it. Use a separate lead recording if you need to keep the accompaniment unchanged."
     },
     {
-      "question": "Can I finish an edit without an internet connection?",
-      "answer": "Yes, once the editor and its resources have loaded. For offline editing, keep that tab open and make sure your source files are available on your device, not waiting to download from cloud storage. See the [privacy policy](/privacy/) for how the site handles audio."
+      "question": "Why did the download sound different from Original?",
+      "answer": "Export WAV saves the processed mix. Select Processed to check the version you will download."
     },
     {
-      "question": "What should I do if the browser can’t read my file?",
-      "answer": "Play the original file on your device first. If it plays there but won’t open here, try exporting a fresh WAV from the app that created it. Renaming the file extension doesn’t change the audio format. If the original won’t play anywhere, get a new copy from the source."
+      "question": "What if my file will not open?",
+      "answer": "Check that the source plays on your device. Export a fresh short WAV from the recording program. Renaming the extension alone will not change the audio format."
     }
   ],
   "schema": {

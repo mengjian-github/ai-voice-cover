@@ -3,57 +3,57 @@
   "description": "Change a vocal's vowel color, brighter or darker, without touching pitch or timing, then export the WAV locally. Includes an 'ah' test and what to listen for.",
   "h1": "Formant shifter: change the vowel tone, keep the pitch",
   "dateModified": "2026-12-20",
-  "heroText": "Formants are the resonances that give each vowel its [color](https://en.wikipedia.org/wiki/Formant). Move them and the sung tone turns brighter or darker while the pitch, melody and timing stay exactly as you performed them. This is a voice effect on your own take, not a change of singer — the [vocal editor](/) on this page runs it on your device.",
+  "heroText": "Use the formant shifter to change the color of a recorded vowel while keeping Pitch at zero. Compare the same moment in Original and Processed, then export the edited take as a WAV.",
   "ctas": [],
   "sections": [
     {
       "id": "setup",
-      "title": "Start from a dry vocal",
-      "body": "Record or import the take you have permission to edit, with the singing alone in the file. If you also have a backing track, add it as its own file. It stays out of the effect branch, so only its mix level ever changes — never its pitch or timing. That is what lets you judge the tone change against the accompaniment you will actually deliver."
+      "title": "Choose one recording where you can hear the difference",
+      "body": "A formant shifter changes the pattern of resonances that gives a vowel its character. A quick way to hear the idea is to hold a comfortable note while slowly changing the shape of your mouth. The note can stay steady while the vowel changes. For the first edit, record a dry voice without accompaniment or a long echo. Leave a clear breath, a held vowel and a short word ending. Choose recordings and select that file as Dry vocal. The editor starts on Velvet, which already changes Formants. Open Vocal effect and pick Neutral for a reference with Pitch and Formants both at zero. Keep the original file in a separate place while you try different settings."
     },
     {
       "id": "test",
-      "title": "The quick 'ah' test",
-      "body": "One sustained open vowel is all you need to hear what the formant control does:",
+      "title": "Run the open vowel test",
+      "body": "Try the formant shifter on one sustained ah before putting it on a complete performance. Make a reference with Neutral and press Apply shifts. Open More options, keep Pitch at zero and move Formants up one step. Apply again. Pause on the steady middle of the sound and play the passage in both listening modes. Try one step below zero and repeat. You may hear the voice become brighter in one direction and rounder in the other. If the change seems slight, use a larger setting for a single comparison, then move back toward zero. The point of exaggerating the sound is to learn what to listen for when the change is small.",
       "items": [
         {
-          "title": "1. Pick the line",
-          "body": "Choose a line with a sustained open vowel like 'ah', where the vowel color is easiest to hear."
+          "title": "Choose the passage",
+          "body": "Include the beginning and end as well as the steady vowel. That gives you a way to hear how the effect handles each transition."
         },
         {
-          "title": "2. Hold pitch still",
-          "body": "Keep Pitch at 0 semitones so the notes you sang never move."
+          "title": "Keep the note steady",
+          "body": "Choose Neutral, open More options and verify the two zeros before using the formant shifter. Lift changes Pitch as well."
         },
         {
-          "title": "3. Move formants a little",
-          "body": "Shift Formants by a small amount first. Then the only audible change is the vowel color going brighter or darker."
+          "title": "Make the comparison",
+          "body": "Try one small change each way. Use the same playback position and leave the volume alone. Save the version you prefer before trying another."
         }
       ]
     },
     {
       "id": "compare",
-      "title": "Hear it against the original",
-      "body": "Switch between Original and Processed from the same timestamp. Both play on the shared playback clock, so you hear the tone change against the identical backing with the timing intact — not two passes you have to align by ear."
+      "title": "Listen to both versions at one position",
+      "body": "Play a moment of the original recording and pause just before the vowel. Set Playback position to one second if that places you in the right part of the take. Change Listen to from Original to Processed. The playhead should stay at the same point. Play from there, pause and move it back before the second comparison. The formant shifter prepares a processed version of the same performance. It can sound very different even when the duration stays the same. If the melody seems higher, first check Pitch. Next compare the sound against a stable reference in the backing. A brighter word can suggest a higher note even when the pitch setting has stayed at zero."
     },
     {
       "id": "listen-for",
-      "title": "What to listen for after the vowel",
-      "body": "The vowel shows the effect fastest, but it is not where the mix is won or lost. After the 'ah', check the consonants, the breath, and the first word of the next phrase. If words smear, back the formant amount off and keep the new vowel color only where clarity survives. The [sibilance range](https://en.wikipedia.org/wiki/Sibilance) is where that clarity is usually lost first."
+      "title": "Check the breath and consonants too",
+      "body": "Once the held sound is clear, play the whole word. An open vowel makes the formant shifter easy to hear. A soft breath or a sharp consonant tells you whether the effect belongs in the finished recording. Listen to an s near the end of a word and to the transition between two adjacent vowels. If the s becomes distracting or the second vowel starts sounding like the first, reduce the change. Compare a low note and a high note with the same setting. A formant shifter applies the chosen amount throughout the recording. Keep a version that works across the whole phrase, even if a larger change sounds appealing on one isolated note. If the hiss stands out, check the [sibilance range](https://en.wikipedia.org/wiki/Sibilance) while comparing the original with the shifted version at the same level."
     },
     {
       "id": "export",
-      "title": "Take the result with you",
-      "body": "Set the mix levels, then export the WAV locally in the browser — no upload, and it works offline once the page has loaded. It is the same on-device export the [ai voice cover](/) tools on this site use, so the file you take back into your session never touched a server. Reopen the exported file to confirm it plays in full, with the backing track's pitch and timing untouched."
+      "title": "Download the mix you checked",
+      "body": "Select Processed before the last listen. The formant shifter exports the processed take even if you switch to Original for comparison. With a backing track loaded, the export includes the balance and offset you chose. For a vocal by itself, save the combined version first, remove the backing, press Apply shifts and export again. The suggested filename is vocal-mix.wav. Rename it with the setting and the take number before making another download. The editor prepares a 16-bit WAV at 44.1 kHz. A mono vocal alone can produce a mono file. The number of channels depends on the sources. Check the exported file in your player before closing the tab."
     },
     {
       "id": "worked-example",
-      "title": "A worked example on one line",
-      "body": "Take a chorus line sung on a sustained 'ah' at A4, doubled once for width. Load the dry lead and the backing as two files. Hold Pitch at 0 semitones and set Formants to +3 st, then press Apply shifts. The vowel opens up — the same note now reads brighter, the way a slightly lighter voice would — but the melody, the breaths and every consonant sit on the same timestamps. Play Original and Processed from the same position and listen to the 's' in the last word: at +3 it survives; push to +8 and the consonant smears into a hiss. So keep +3 on the lead, then duplicate the idea on the double at −3 st. The two layers now differ in colour by six semitones while both stay in tune with the backing, which is what makes a double sound like a second take rather than a copy-paste. Export the 16-bit WAV, reopen it, and confirm the full file plays and the backing's key and timing are untouched before you put it in the session."
+      "title": "Hear what one control changes",
+      "body": "For a practical test, take three seconds of an original recording. Choose Neutral, apply and save a reference. Keep the same source and set Formants to plus three with Pitch still at zero. Export a second file. Now choose Lift and export a third. You should hear a change in tone on the second take and a change in the notes on the third. In our own check of the formant shifter, a three-second calibration signal had its main frequency at 443 Hz. With Formants at plus three the peak stayed at 443 Hz while the strength of the higher components changed. Lift moved the peak to about 498 Hz. The files kept the same length. A test signal helps separate the controls. Your voice is the better test of how natural the result sounds."
     },
     {
       "id": "settings",
-      "title": "Settings that survive a mix",
-      "body": "Small moves are the ones a mix keeps. The table below collects the amounts that hold up on a typical pop vocal, what they cost, and the first artifact to check before you commit the print.",
+      "title": "Read the values as listening experiments",
+      "body": "The table offers examples to compare, including stronger treatments for a second layer. The formant shifter control here runs from minus twelve to plus twelve semitones in whole steps. Velvet starts at minus two with Pitch at zero. Neutral sets both to zero. Lift raises Pitch by two and Formants by one. If you change a slider by hand, read the number beside it. The preset name can still show the choice you started from. When the table suggests a wide move, start close to zero and work out toward it. Check the exact word the effect is meant to help, then listen to the least comfortable part of the performance before keeping that choice.",
       "table": {
         "caption": "Common formant moves and their first artifact",
         "columns": [
@@ -100,89 +100,104 @@
     },
     {
       "id": "decide",
-      "title": "How to decide the amount",
-      "body": "Decide the formant amount by ear, in order, with the three checks below. Each one catches a different failure: a vowel that bends, words that smear, and a double that reads as two voices.",
+      "title": "Choose between two small adjustments",
+      "body": "Try a short listening test. Save two versions of a phrase using the formant shifter with adjacent settings. Leave the backing, the start time and the vocal level unchanged. Give the downloads names you can tell apart, then play them in a different order. Listen once for the words and once for the quality of the sound around them. If you have a favorite only on the first pass, take a break and listen again at a quieter level. A small change that repeatedly makes the phrase easier to follow is often more useful than a dramatic effect you tire of after the second listen.",
       "items": [
-        {"title": "Judge it with the backing playing", "body": "Never on the soloed vocal — a move that sounds vivid alone often vanishes or fights the mix once the accompaniment returns."},
-        {"title": "First, the vowel", "body": "On the sustained 'ah', the colour should change without the note moving. If you find yourself hearing the pitch bend, Formants has crept off 0 or Pitch is no longer at 0 st."},
-        {"title": "Second, the words", "body": "Play the phrase end and the first word of the next line at the same playback position on both sides. If consonants smear, cut the amount by a third rather than searching for a magic number."},
-        {"title": "Third, the pair", "body": "If you are doubling, listen to the two layers together at low volume — they should read as one voice with width, and a hollow or phasey vowel means the two formant moves are too far apart. Back the amounts toward each other until the width stays but the phasey edge goes."},
-        {"title": "When the decision is close, print both", "body": "The export is local and instant, and comparing two exported WAVs in the session costs nothing."}
+        {
+          "title": "With the backing",
+          "body": "Make a comparison where the other instruments are strongest. Choose a formant shifter setting that still leaves the words intelligible."
+        },
+        {
+          "title": "On the vowel",
+          "body": "Check whether you can still identify the vowel and whether its color changes smoothly through the held part."
+        },
+        {
+          "title": "In the sentence",
+          "body": "Listen for a consonant that starts arriving less clearly. Ease the shift toward zero if the word loses its shape."
+        },
+        {
+          "title": "Against another take",
+          "body": "Try both voices together in a separate editor. A sound that seems too light on its own can suit a supporting layer."
+        },
+        {
+          "title": "When you cannot decide",
+          "body": "Keep the original and return later. You can also try a different performance before increasing the effect."
+        }
       ]
     },
     {
       "id": "troubleshooting",
-      "title": "Troubleshooting",
-      "body": "These are the failures the 'ah' test catches, and what each one usually means:",
+      "title": "When the sound moves in the wrong direction",
+      "body": "If the change surprises you, return to Neutral and apply it to the same take. Check that the vocal appears in the Dry vocal slot. Listen without the backing, then add it again. A formant shifter will process whatever you put in the vocal slot, including room noise or accompaniment already mixed into the recording. If you can hear the instrumental while only the vocal is loaded, find a cleaner recording. An offset can help align two separate files. It cannot uncouple sounds that were recorded together. If the editor reports silence, check the recording itself and the level controls before trying a different effect.",
       "items": [
         {
-          "title": "The notes move when I only wanted tone",
-          "body": "Pitch is not at 0 semitones, or the formant control is actually a combined pitch-and-formant shifter. Reset Pitch to 0 st and re-run the test — the vowel should change while a tuner shows the same note."
+          "title": "The notes moved",
+          "body": "Check Pitch first. Lift changes two values. For tone alone choose Neutral, open More options and change Formants."
         },
         {
-          "title": "Words smear on 's' and 't'",
-          "body": "The formant amount is past what the consonants survive. Cut it by a third, and if you need the brighter colour, keep the smaller move instead of adding de-essing on top."
+          "title": "The words sound blurry",
+          "body": "Try a smaller setting on the formant shifter. Compare the attack and the breath with the unprocessed version."
         },
         {
-          "title": "A phasey, hollow vowel on doubles",
-          "body": "The two layers' formant moves are too far apart for one vowel space. Bring the amounts toward each other (for example +2 and −2 instead of +6 and −6) until the width stays and the hollowness goes."
+          "title": "Doubles sound hollow",
+          "body": "Mute one layer in your mixing software and check the timing of the two performances. Compare with a separately recorded double."
         },
         {
-          "title": "The backing sounds affected too",
-          "body": "The backing was loaded into the same track as the vocal, so the effect reached it too. Remove it from that track, add it as its own file, then run the compare again from the same playback position and check that only the vowel colour differs."
+          "title": "The backing changed too",
+          "body": "Inspect the file roles. If the backing is in the Dry vocal slot, use Swap tracks. A finished mix in one file needs a different source."
         }
       ]
     },
     {
       "id": "stacking",
-      "title": "Stacked doubles: move each layer differently",
-      "body": "When a chorus is doubled, the same formant move on every layer stacks the artifacts as well as the tone. Instead, give each layer its own small amount — the lead at +3 st and the double at −3 st, say — so the colour difference reads as a second take while each layer alone stays clean. Keep Pitch at 0 st on every layer so the stack cannot drift against the backing, and check the stack at low volume: the width should come from the colour difference, not from phase. Three or more layers need progressively smaller amounts, because the artifacts add up faster than the tone does. The compare at the same playback position is what makes this practical: you can audition one layer's move against the identical backing moment without re-aligning anything by ear, then print the layer and move to the next."
+      "title": "Give a supporting layer a distinct place",
+      "body": "For a double, start with two separate performances of the same phrase. Keep the main vocal as your reference. Open the supporting take in the formant shifter and try a small negative setting. Export the supporting vocal alone. In your mixing software, place it under the lead and compare with a small positive setting on a separate copy. Bring each version in slowly. A supporting layer can add weight while remaining hard to pick out by itself. If you hear two distinct word endings, listen for a timing difference before adjusting the tone. The formant shifter cannot make two takes share the same phrasing. A fresh supporting performance can sound more convincing than a large shift on a duplicate."
     },
     {
       "id": "chain",
-      "title": "Where it sits in a chain",
-      "body": "A formant move is a tone decision, so it belongs early: apply it before compression and EQ, on the dry vocal, so every later processor reacts to the colour you actually chose. Running it after a compressor means the compressor's gain reduction was matched to the old vowel and the new one pumps unevenly; running it after EQ means the boost you printed is boosting a resonance you have since moved. Practically: import the dry take, apply the formant shift, export the WAV, and drop that export into the session as the new vocal source — everything downstream (compression, EQ, delay throws) behaves as if the singer had simply delivered that tone. Because the export is a plain 16-bit WAV with the original pitch and timing, it drops in at the same timestamps with no alignment work."
+      "title": "Decide when to make the change",
+      "body": "A dry recording gives you a useful starting point. If you have the choice, compare a formant shifter pass before adding a long echo or heavy compression. That gives you a way to hear the words without the tail of one sound stretching into the next. Reintroduce the other effects in your usual editor after downloading. A bright treatment can change how a compressor or an equalizer responds. If a final version sounds harsh, listen to the dry edited take by itself first. Then add the other effects back one at a time. You may find the formant setting works well and a later boost in the high frequencies needs less gain."
     },
     {
       "id": "ab-discipline",
-      "title": "A/B discipline: level-matched, same position",
-      "body": "Loud and brighter wins an unfair contest, and a formant shift is exactly a brightness change — so judge it level-matched. Play Original and Processed from the same playback position (the shared clock in the compare does this for you), and if one side reads better purely because it is louder, pull the mix level down until the loudness impression matches before you decide. Decide on short loops of the same phrase, not the whole song, and take a ten-second break before the final call: ears adapt to a new vowel colour within a minute, and the 'improved' setting is then just the one you got used to. Finally, confirm the decision inside the full mix, at conversation volume, on cheap as well as good playback — a formant choice that only survives on headphones at high volume is a choice the audience will never hear."
+      "title": "Make a fair comparison over the music",
+      "body": "Use the formant shifter with a separate backing track when you want to compare the same musical passage. Leave the level and offset controls steady. Begin with both files exported from the same start point. Check the first word and the last one. A consistent delay can be adjusted with Vocal offset. A growing delay usually deserves a closer look at how the files were prepared. The Original and Processed modes use the same backing. In a calibration check we turned the vocal level to zero and compared the backing alone with Neutral and Lift selected. Those two downloads matched exactly. If the backing seems different with the voice present, listen for how the two sounds compete."
     },
     {
       "id": "gain-staging",
-      "title": "Level before you judge",
-      "body": "A formant move changes how loud a voice feels even when the meter does not move.\n\nBright settings (+6 st and up) read as louder because the ear weights the region the shift opens up, so a shifted take compared against the original at the same gain sounds like an upgrade when it is only brighter.\n\nBefore you decide, pull the processed fader down until both versions sit at the same apparent loudness, then compare again at that matched level.\n\nIf the character survives the level match, the setting is doing real vowel work; if the magic disappears the moment levels are equal, what you heard was mostly a tilt.\n\nThe same habit protects your export: render once, check the processed file against the original in any player at matched loudness, and only then hand the WAV on.\n\nTen seconds of level matching saves an afternoon of re-rendering settings that were never better."
+      "title": "Separate brightness from loudness",
+      "body": "A brighter vowel can feel more prominent even when a meter changes very little. Keep your listening level comfortable. Set the backing quietly enough to follow each word and play the two versions in the same order twice. Then reverse the order. If you still prefer one, try it at a lower playback volume. You can compare matched levels more closely by importing two downloads into an audio editor. Keep the first vocal take safe while doing so. A formant shifter changes the balance of frequencies in a sound. It cannot recover detail that was lost when a microphone overloaded. If the rough edge is there with Neutral, record a cleaner take before increasing the shift."
     },
     {
       "id": "run-it",
-      "title": "Run the test on your own take",
-      "body": "Load a take below, hold Pitch at 0, and move Formants on a sustained 'ah' to hear your vowel tone change without the notes moving."
+      "title": "Try the change on one line",
+      "body": "Return to the formant shifter and choose the short take you find easiest to judge. Start at zero, keep one pair of settings and write down the word that helped you choose. The next time you work on the same voice, try that setting against the new recording before applying it everywhere. If the note itself needs to move, use the [vocal pitch shifter](/vocal-pitch-shifter/) guide. For a complete performance with separate accompaniment, the [vocal editor](/) walks through the mix and download."
     }
   ],
   "faq": [
     {
-      "question": "Does a formant shift change the key of the song?",
-      "answer": "No. Formants are vowel resonances, not notes. With Pitch held at 0 semitones, the melody and the backing track's key stay exactly as performed."
+      "question": "Can I keep the melody where it is?",
+      "answer": "Set Pitch to zero and adjust only Formants. Use the backing to check the result in context."
     },
     {
-      "question": "Can I run it on a finished mix instead of a dry vocal?",
-      "answer": "The effect branch processes the singing track. Add the backing as its own file; a full mix with singing and accompaniment in one file is not what this test is built for."
+      "question": "What is the default?",
+      "answer": "Velvet starts at Pitch zero and Formants minus two. Choose Neutral for a comparison with both controls at zero."
     },
     {
-      "question": "Why does a strong formant shift make the vocal sound strange on words with 's' and 't'?",
-      "answer": "A large shift stretches or compresses the consonant spectrum as well as the vowel. Keep the shift inside ±6 st on the lead, and if a word still smears, automate the shift back toward 0 st across that word instead of lowering the whole line."
+      "question": "Can I use one file with music and singing?",
+      "answer": "The effect acts on the whole file in the vocal slot. Choose separate source recordings when you want to leave the backing untouched."
     },
     {
-      "question": "What shift should I use on stacked double tracks?",
-      "answer": "Move each layer differently: one at +3 st, another at −3 st, the lead at 0 st. Identical shifts on every layer multiply the artifact on the same frequencies; different shifts spread it and read as width instead of a fault."
+      "question": "How do I save only the edited voice?",
+      "answer": "Save the current mix first, remove the backing, apply again and choose Export WAV."
     },
     {
-      "question": "How do I check the result fairly?",
-      "answer": "Level-match the two sides and compare from the same playback position. The compare in the editor keeps one shared position, so play Original and Processed from there rather than eyeballing two separate starts."
+      "question": "Can I edit different words by different amounts?",
+      "answer": "The setting applies across the entire take. Use a separate editor to divide and reassemble individual passages if you need different amounts."
     },
     {
-      "question": "Does the export keep the same sample rate and length?",
-      "answer": "Yes. Export WAV writes the processed take at the session's rate with the original timing untouched — the formant change never stretches the file. If the job is to move the notes themselves rather than the vowel tone, the [vocal pitch shifter](/vocal-pitch-shifter/) does that transpose on the same editor."
+      "question": "Why do my downloads have the same name?",
+      "answer": "The editor suggests vocal-mix.wav for each export. Rename the files with their settings and take numbers so you can tell them apart."
     }
   ]
 }

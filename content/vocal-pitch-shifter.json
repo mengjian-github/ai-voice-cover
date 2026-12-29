@@ -2,21 +2,21 @@
   "title": "Vocal Pitch Shifter: Transpose Vocals, Keep Tone Natural",
   "description": "Shift your sung vocal by semitones. Set pitch and formants separately, compare Original and Processed in place over unchanged backing, and export WAV locally.",
   "h1": "Vocal Pitch Shifter: Transpose Your Sung Vocal by Semitones",
-  "heroText": "Use this vocal pitch shifter on your own dry vocal: choose Pitch in semitones, leave Formants at their starting value for a plain transpose, then compare Original and Processed over backing in its original key. Record or import below to start.",
+  "heroText": "Use the vocal pitch shifter to move your recorded singing by semitones. For a pitch change alone, start on Neutral and keep Formants at zero. Compare both versions with the same backing and download the processed WAV.",
   "ctas": [],
   "sections": [
     {
       "id": "pitch-shifter-tool",
-      "title": "Vocal pitch shifter: transpose your take",
-      "body": "The editor is already above this explanation, with the vocal input and playback controls in view on a phone-sized screen as well as desktop. It shifts vocal pitch by semitones and leaves the backing track in its original key. Bring your own dry vocal, recorded here or imported from a file, plus an optional separate backing track. Use [the full vocal editor](/) if you want the general editor view and its editable example.",
+      "title": "Set up the recording",
+      "body": "Choose the dry vocal first and an optional backing second. Both should start from the same point in the original session.",
       "items": [
         {
-          "title": "Prepare the two parts",
-          "body": "A dry vocal contains the singing you want to pitch shift and little else. Import a vocal stem you recorded or have permission to edit, or sing a line through the microphone. If you have an instrumental, load it as the separate backing track so the two parts keep their own roles. When there is no separate backing, you can still process and audition the vocal by itself."
+          "title": "Check the recording",
+          "body": "Listen to the voice alone. If you hear the entire accompaniment in that file, changing its pitch will move those sounds as well. A separate backing lets you hear the voice change against a stable reference."
         },
         {
-          "title": "Why a dry take matters",
-          "body": "The controls act on the vocal audio you supply, not on a singer hidden inside a finished mix. Reverb, effects and room sound baked into that take also receive the processing. A separate instrumental is never retuned, so you can pitch shift vocals while checking whether the new melody still belongs to the original harmony."
+          "title": "Keep the timing",
+          "body": "Leave the opening breath or the silence that lines up the take with the backing. Save any trimmed experiments separately so you can return to the original."
         }
       ],
       "table": {
@@ -49,20 +49,20 @@
     },
     {
       "id": "try-plus-two",
-      "title": "Try the +2 semitone preset on a held phrase",
-      "body": "A reproducible first test uses control values rather than a vague instruction to make the voice higher. Load a phrase with a clearly held vowel, either your own take or the site’s editable singing example in the editor. In Pitch, choose +2 semitones. Leave Formants at its starting value. Set the backing role to your separate instrumental if you loaded one, then render and play Processed. The sung note should move up a whole tone while each syllable lands at the same time as in Original.",
+      "title": "Try two semitones on one phrase",
+      "body": "Choose a short take with a sustained vowel and a clear ending. You might have a verse that feels comfortable to sing in a lower key but needs to sit over an accompaniment recorded two semitones higher. Open the vocal pitch shifter with the singing alone first. Select Neutral, apply and listen closely to the held note. Save a reference before making a change.\n\nOpen More options, set Pitch to plus two and check that Formants reads zero. Press Apply shifts. In the result, set Playback position near the middle of the vowel. Play a few seconds in Processed and pause. Choose Original and return to the same position. With the vocal pitch shifter set this way, the melody should move up together while the length of the solo take stays the same.\n\nNow choose Lift and repeat the comparison. The preset sets Pitch to plus two and Formants to plus one. Both experiments move the notes upward. Only the second one asks for a change in vowel color too. Pick a word you know well and listen for how easily you recognize it in each version. Save the versions under distinct names if you want a second opinion.\n\nThe simplest way to judge a vocal pitch shifter is to compare the same sound with a single change. For a control check, we used a three-second calibration signal with a main frequency of 443 Hz. Neutral kept that peak at 443 Hz. The plus-two setting moved it to approximately 498 Hz in the processed WAV. Both downloads lasted three seconds. That check tells you the direction and approximate size of the shift. A voice has breaths, changing notes and consonants that a steady signal cannot test.",
       "items": [
         {
-          "title": "A worked example you can repeat",
-          "body": "Start with an editable phrase that includes a sustained “ah” and ends on a short consonant. Enter Pitch: +2 semitones. Keep Formants: starting value. Keep the vocal and backing level settings fixed for the first comparison. Press render, then play Original followed by Processed from the same spot. Check three things: the held vowel is higher, its entrance has not drifted, and the consonant after it still arrives with the instrumental cue. To undo the experiment, return Pitch to 0 semitones and render again."
+          "title": "If the first comparison seems subtle",
+          "body": "Choose a slightly larger change for a moment, then return to plus two. Keep the same part of the recording for both listens."
         },
         {
-          "title": "What the output tells you",
-          "body": "A successful plain transpose gives you the same phrase at a new pitch, not a faster delivery or an added vocal part. The backing melody and chord roots do not follow the voice upward. If you hear the accompaniment rise too, you probably supplied a file that already contains backing; check the input assignment before changing more controls. If the vowel color feels brighter or more pinched after a large move, that is a listening cue for the separate Formants control, not evidence that timing needs repair."
+          "title": "If the result is too bright",
+          "body": "Set Formants back to zero and apply again. Check the held vowel before trying a darker tone."
         },
         {
-          "title": "Use your own phrase for the decision",
-          "body": "The worked values are a starting point, not a universal preset for every singer. Your range, vowel placement and the key of the backing determine how comfortable the new line sounds. Once the +2 test behaves as expected, type another semitone value for the interval you actually need and render again. Keep a note of the winning setting so you can reproduce it after trying alternatives."
+          "title": "If the singer seems late",
+          "body": "Compare a clear consonant and the end of the phrase. Look at the source timing and the offset control before assuming the pitch caused the problem."
         }
       ],
       "table": {
@@ -101,20 +101,20 @@
     },
     {
       "id": "pitch-and-formants",
-      "title": "Set Pitch and Formants separately",
-      "body": "Pitch moves notes by semitones without changing vocal timing or speed. Formants compensate tone and belong to a different listening decision. For a plain transpose, move Pitch alone. For a tone-only check, leave Pitch where it is and move Formants alone, then compare the vowel color at the unchanged notes. When a job needs resonance work without a transpose, the [formant shifter](/formant-shifter/) covers that task directly.",
+      "title": "Move the note or change the vowel",
+      "body": "Pitch controls how high or low the sung notes sit. A semitone is the distance between neighboring keys on a piano, counting the black keys in order. Moving up two semitones changes an entire line by a whole step. If the first note needs to go up but the last note is already correct, a single setting on the vocal pitch shifter will move both. Keep a copy of the original and work on the difficult section separately in a recording editor if you need that kind of control.\n\nFormants affect the resonances that help you hear a particular vowel. To hear the distinction for yourself, choose Neutral, leave Pitch at zero and move Formants up by one or two steps. The color of the vowel can change while the sung note stays in place. Compare that sound against the plus-two pitch experiment. If you like the original melody but want a different vocal color, the [formant shifter guide](/formant-shifter/) takes you through a test for that purpose.\n\nThe editor starts with Velvet selected. Its Pitch value is zero and its Formants value is minus two. That matters when you use the vocal pitch shifter for a clean transposition. Start on Neutral, then adjust only Pitch. If you have moved a control by hand, read the numbers. The effect label can still show the preset you chose earlier.\n\nBoth controls use whole steps from minus twelve to plus twelve. Twelve semitones of pitch shift move a note by an octave. Try a small change first and listen closely to the high and low ends of the phrase. A big shift can help you sketch an idea for another part. For a main vocal, you may prefer to sing a new take in the target key after checking the direction with the vocal pitch shifter.",
       "items": [
         {
-          "title": "Plain transpose workflow",
-          "body": "Choose the interval in Pitch, leave Formants untouched, and listen for melody against harmony. This setup is useful when you want to answer a simple musical question: does this line work a semitone lower, or does that chorus hook sit better a whole tone higher? Because Formants did not move, you are not intentionally asking for a second change in vowel tone while judging the new notes."
+          "title": "Neutral",
+          "body": "Start here to hear the take with Pitch and Formants both at zero. The level and offset settings still apply when a backing is present."
         },
         {
-          "title": "Tone-only check",
-          "body": "Return Pitch to 0 semitones, then adjust Formants and render. The notes should stay on their original pitches and the syllables should keep their positions; what changes is the resonant color of the vocal. A brighter or darker result is not automatically better, so judge it on the words you will actually deliver. Restore Formants to its starting value when you want to return to the plain transpose."
+          "title": "Velvet",
+          "body": "The starting sound lowers Formants by two and keeps Pitch at zero. Use it for a first comparison with a darker vowel."
         },
         {
-          "title": "Change one control between renders",
-          "body": "Changing both controls at once makes the comparison harder to interpret. If the result sounds unnatural, you cannot tell whether the interval, the formant setting or their combination caused it. Make a small sequence of single-variable tests instead: transpose alone, formant change alone, then a compensated combination only if you still need one. Name each downloaded take with its settings so later versions do not get mixed up."
+          "title": "Lift",
+          "body": "This preset raises Pitch by two and Formants by one. Set Formants back to zero for a pitch-only comparison."
         }
       ],
       "table": {
@@ -151,20 +151,20 @@
     },
     {
       "id": "compare-backing",
-      "title": "Compare with the unchanged backing",
-      "body": "Switch between Original and Processed from the same playback position while listening. The processed branch contains your edited vocal; Original lets you hear the supplied vocal again. A separate backing track continues at its original pitch, with level available for balancing rather than transposition. Starting both branches at the same syllable prevents an early consonant or delayed entrance from being mistaken for a pitch problem.",
+      "title": "Put the changed voice against the accompaniment",
+      "body": "A vocal pitch shifter is particularly useful when you know the interval between a recording and a separate backing. Suppose the singer recorded a guide over one version of an arrangement. The band has since moved the whole accompaniment down a semitone. Set the singer's Pitch to minus one, keep Formants at zero and add the new backing. Listen at the start, in the busiest part and at the final held note. A consistent shift can bring the voice into the new key when the arrangement has otherwise stayed the same.\n\nIf the old and new versions already share a key, moving only the singer can create a clash. The vocal pitch shifter leaves the separate backing at its original pitch. Play Original in the result, then Processed, without moving the accompaniment. A chord that supports the first version can disagree with the second. Return Pitch to zero as a check. If the goal is to make the entire song easier to sing, find or prepare an accompaniment in the desired key before recording.\n\nCheck alignment separately. The word that enters on the first beat is a good starting point. For a voice that comes in early, a positive Vocal offset delays the voice against the music. A negative value places the backing later. In a test with two three-second signals, either direction at 250 milliseconds produced a mix lasting 3.25 seconds. With the backing removed, the solo vocal returned to three seconds.\n\nA timing issue that grows over the song needs a different check. Compare the tempo of the two original recordings and make sure neither has an extra beat or a missing section. An offset in the vocal pitch shifter moves the entire take by one amount. It cannot pull different words into place independently.",
       "items": [
         {
-          "title": "Set mix levels before judging tone",
-          "body": "Adjust the vocal and backing levels so the quietest sung line remains audible. A voice that disappears under the instrumental cannot be assessed for vowel quality or pitch fit. Avoid turning the processed vocal up merely to make it seem more impressive; first find a level where both versions can be heard clearly, then compare them at consistent monitoring volume."
+          "title": "For a steady reference",
+          "body": "Turn the vocal level down temporarily and listen to the backing alone. Bring the voice back and focus on one word at a time."
         },
         {
-          "title": "Check musically useful points",
-          "body": "Do not judge only the loudest chorus note. Listen to the first word of a phrase, a note that leans against a chord tone, and a line that crosses an important backing change. Those moments expose interval and harmony problems that a solo preview hides. If the transposed vocal fits when soloed but clashes with the instrumental, the issue may be the chosen key rather than the processing."
+          "title": "For an entry that feels early",
+          "body": "Try a small positive offset and compare against the original. Keep a note of the old value in case you need it again."
         },
         {
-          "title": "Use Original as a reference, not a target to out-shout",
-          "body": "Original preserves your starting performance, including its breaths and consonants. Return to it whenever a processed version begins to sound unfamiliar simply because you have heard it repeatedly. Then switch back on the same word and ask a narrower question: is the pitch right for the song, and is the vocal still intelligible with the backing playing?"
+          "title": "For swapped tracks",
+          "body": "Check the names beside Dry vocal and Backing track. Use Swap tracks if the accompaniment is in the first slot."
         }
       ],
       "table": {
@@ -208,20 +208,20 @@
     },
     {
       "id": "changes-boundaries",
-      "title": "What changes and what does not",
-      "body": "The vocal’s pitch changes, and its tone changes only when you also move Formants. Vocal timing stays unchanged. The separate backing track’s key stays unchanged. Anything already baked into the vocal file, including accompaniment captured with the singer, is part of that vocal audio and cannot be kept in its original key by the backing-track setting.",
+      "title": "Know what stays in the recording",
+      "body": "Use the vocal pitch shifter for a change that applies to every note in the selected file. It preserves the basic pace of the performance. That leaves your original phrasing, breaths and gaps in the take. It also leaves a rushed ending or an early entrance for you to address. Listen to the start and finish of a word as carefully as the note itself.\n\nA recording can have two very different problems that sound similar at first. If the whole line is consistently higher than the new backing, a fixed change may help. If a single long note gradually drops while the rest of the line fits, raising the whole vocal can put the good notes out of tune. Try recording that line again or adjusting the isolated note in software made for detailed pitch correction.\n\nThe vocal pitch shifter works on the signal in the first slot. If a second voice, room echo or a guide instrument is audible there, those sounds travel through the effect too. A separate backing file keeps the rest of the arrangement out of that processing. In our two-signal check, a backing at 173 Hz kept its peak there while the vocal moved. At zero vocal level, the backing-only downloads from Neutral and Lift matched exactly.\n\nThe most useful source is often a dry track you have permission to edit. If you only have a finished song, ask for the vocal stem or make your own new performance. The [main vocal editor](/) shows how to start from a recording you make in the browser.",
       "items": [
         {
-          "title": "An imported song is not a dry vocal",
-          "body": "An imported whole song is never treated as a separated dry vocal. There is no automatic vocal isolation here. If you load a stereo master and raise Pitch, the music contained in that file is affected along with the singer. To keep backing unchanged, start from an independently supplied singing take and provide the instrumental separately."
+          "title": "Timing",
+          "body": "A solo pitch change keeps the take length. A mix can be longer when the backing lasts longer or one of the tracks starts later."
         },
         {
-          "title": "Performance details are not newly sung",
-          "body": "This is signal processing, not a replacement performance or a voice model. It does not correct every shaky note, invent phrasing, write harmonies or turn speech into singing. A breathy consonant or noisy room remains part of the source. The result is best judged as an edited version of the take you supplied, with its original delivery still recognizable."
+          "title": "Tuning",
+          "body": "Pitch changes the whole file in equal steps. It cannot select a scale, find individual mistakes or follow a chord progression for you."
         },
         {
-          "title": "Permission belongs to your source",
-          "body": "Use your own recordings or material you have permission to edit and use. Keeping processing on the device addresses how the files are handled; it does not grant rights to someone else’s master recording, composition or performance. Choose inputs you are entitled to work with before treating an export as a deliverable."
+          "title": "Source",
+          "body": "An accompaniment recorded into the voice file will move with it. A second track added in the backing slot stays separate during processing."
         }
       ],
       "table": {
@@ -266,20 +266,20 @@
     },
     {
       "id": "pitch-formant-conflicts",
-      "title": "When pitch and formant shifts clash",
-      "body": "Sometimes a semitone shift and the Formants setting disagree in the sound you hear: the notes may be at the interval you wanted while the vowel feels strained, hollow, overly bright or disconnected from the rest of the phrase. Treat that as a listening problem to solve by adjustment, not as a setting to force and hope for the best.",
+      "title": "Troubleshoot a high or thin sound",
+      "body": "Take the phrase back to Neutral and listen once in isolation. Is the sharp edge already there? If it is, check the source recording before changing settings. A strong consonant close to a microphone can sound harsh in both versions. The vocal pitch shifter will also carry any clipping or background sound into the new file.\n\nKeep the pitch change you actually need and move Formants a single step toward zero. If the voice still sounds too light, compare a small negative formant move against zero. Use a similar listening level and the same point in the phrase. The highest sustained note is useful for judging strain. The next quieter word tells you whether a change that helped the loud note has made the rest of the line harder to recognize.\n\nTry a second recording of the same line with a different delivery. A small change in how you shape the vowel can be more effective than a larger shift. If the two versions of the vocal pitch shifter test sound equally good, keep the one that needs less adjustment. You can always make a more pronounced version later for an effect or a supporting layer.\n\nIf the result seems to change after every attempt, write down the actual numbers you used. A preset can change Pitch and Formants together. Switching between the two listening modes changes which mix you hear. A new render is needed after moving a slider. Move one control, press Apply shifts and check the same few seconds before deciding what to change next.",
       "items": [
         {
-          "title": "Reduce or compensate, then listen again",
-          "body": "First reduce the size of the Pitch shift and see whether the tone settles at a smaller interval. If you need to keep the new key, try a modest Formants adjustment toward a more natural vowel balance and render again. Make one change per pass. Excessive compensation can create a different problem from the one you started with, so compare against Formants at its starting value before keeping it."
+          "title": "Thin after a shift",
+          "body": "Compare Pitch alone against the same pitch with Formants reduced by one step. Listen to the highest word and the one that follows it."
         },
         {
-          "title": "Re-check breath and word transitions",
-          "body": "After a sustained note, listen specifically to the breath that follows and the first word of the next phrase. A setting that sounds acceptable on a long vowel can feel awkward where breath, consonants and a new onset bunch together. Also replay the last syllable before the sustained note to check whether its transition still feels connected."
+          "title": "Muffled in the mix",
+          "body": "Lower the backing temporarily and check whether the word is intelligible in isolation. Bring the accompaniment back gradually."
         },
         {
-          "title": "Troubleshoot from the symptom",
-          "body": "If the whole vocal sounds thinner after a downward experiment, check Formants rather than repeatedly moving Pitch. If the notes are right but sibilance or consonants draw too much attention, reduce the total amount you are changing and audition at a lower monitoring volume. If everything sounds detached from the instrumental, return to Original at the same position and verify that you are not comparing two different sections. No setting removes the need to listen to the exported file."
+          "title": "Harsh breath",
+          "body": "Try a clean source with less room sound. Compare the breath on Neutral before making a large change to the vowel color."
         }
       ],
       "table": {
@@ -318,20 +318,20 @@
     },
     {
       "id": "export-next-steps",
-      "title": "Export and next steps",
-      "body": "When the comparison is right, render the result and download the WAV on your device. Open the downloaded file in a system player rather than relying only on the browser preview. Confirm that the whole file is present, the audio is not silent, and its length matches the version you intended to export. Keep the download before closing the tab so the file is where you expect it. Starting from a generated song instead? [AI music generator from text with vocals](/ai-music-generator-from-text-with-vocals/) explains what a text-to-music generator actually makes and how this editor finishes that track.",
+      "title": "Save the processed take and the settings",
+      "body": "Select Processed and play through the final phrase before using Export WAV. The vocal pitch shifter always saves the processed mix. Original gives you a listening reference. Switching to it does not turn the download into the source file. Keep the source separately if you want an unaltered copy.\n\nFor a solo file to bring back into a recording session, save the complete mix first. Remove the backing and apply the settings again. Export the vocal and add a useful name that includes the pitch and formant amounts. The browser suggests vocal-mix.wav for each download, which makes different takes easy to confuse. If you adjusted the offset with two tracks loaded, note that value so you can reproduce the placement in your session.\n\nOpen the saved file outside the vocal pitch shifter and check its beginning, duration and ending. The editor writes a 16-bit WAV at 44.1 kHz. With a mono vocal alone, the file can be mono. Play a few seconds from the new import in your own software with any earlier versions muted. Two slightly different takes playing together can make an otherwise clear result sound hollow.\n\nIf the browser rejects a recording, try a short WAV you can play locally. Confirm that the voice has audible sound and the level is above zero. A third file cannot be added to this two-track editor. For several layers, export one pass at a time and bring the files together in your mixing software. Save the chosen values beside the project so you can return to the vocal pitch shifter with a new take and compare the same change.",
       "items": [
         {
-          "title": "Local processing and privacy boundaries",
-          "body": "Audio decoding, processing and WAV writing happen locally in your browser, with no account and no upload of the audio for server-side rendering. Once the needed site resources have loaded, the editing and export workflow can be used offline. Downloaded WAV files are yours to open, move and share yourself; the tool does not create a public library from them. These local-processing facts concern your audio, not a promise that every device or browser performs identically."
+          "title": "Check the file",
+          "body": "Confirm that you opened the newest download. Listen for the backing only if you intended to include it."
         },
         {
-          "title": "Verify the file, not just the waveform",
-          "body": "In the system player, scrub near the beginning and the end as well as listening through the middle. Check that a quiet final word was not mistaken for silence and that the backing does not continue past the point where you expected the export to stop. Compare the played duration with your source session and confirm that the exported file opens independently of this page."
+          "title": "Keep the settings",
+          "body": "Note the preset, both semitone values, the levels and any vocal offset. Include a word or time where the effect is easiest to hear."
         },
         {
-          "title": "Carry the result into your next step",
-          "body": "Put the downloaded vocal into your arrangement or rehearsal folder using a filename that records the key or semitone interval. If you plan another pass, keep the original dry recording unchanged and use it as the starting point rather than repeatedly processing an export. To try another interval now, return to the editor above with [Shift vocals](#pitch-shifter-tool). It shifts the supplied vocal, not the backing, and performs no automatic vocal isolation."
+          "title": "Start another take",
+          "body": "Save the current result before choosing Start over. Pick the new source and check the numerical settings again."
         }
       ],
       "table": {
