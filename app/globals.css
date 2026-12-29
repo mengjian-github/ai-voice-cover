@@ -105,7 +105,7 @@ main p,main li{text-wrap:pretty}@media(max-width:640px){.wordmark{font-size:14px
 /* Body measure: the clause grid's text column (2/3 of the container) runs ~95 characters a line, past the 45-75 target, so the reading measure binds here, not the column. 50ch ≈ 600px ≈ 74 characters a line. */
 .document p{max-width:50ch;text-wrap:pretty}
 .document :is(h1,h2,h3){text-wrap:balance;margin-bottom:14px}
-.document :is(section,.indexed,.doc-links){margin-top:clamp(36px,5vw,72px)}
+.document :is(section,.indexed,.doc-links,.doc-notes){margin-top:clamp(36px,5vw,72px)}
 .document aside,.rates a,.doc-more{margin-top:24px}
 .document .doc-more a{min-height:0}
 .document a:not(.ss-primary){text-decoration:underline;font-weight:650;display:inline-block;min-height:28px}

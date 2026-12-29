@@ -18,7 +18,34 @@
           "title": "Why a dry take matters",
           "body": "The controls act on the vocal audio you supply, not on a singer hidden inside a finished mix. Reverb, effects and room sound baked into that take also receive the processing. A separate instrumental is never retuned, so you can pitch shift vocals while checking whether the new melody still belongs to the original harmony."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What the editor takes, and what it leaves alone",
+        "columns": [
+          "Part",
+          "What the editor does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Dry vocal (recorded here or imported)",
+              "Shifted by the semitones you set"
+            ]
+          },
+          {
+            "cells": [
+              "Separate backing track (optional)",
+              "Kept in its original key; only its level is adjustable"
+            ]
+          },
+          {
+            "cells": [
+              "A finished mix or whole song",
+              "Treated as one vocal file; there is no automatic vocal isolation"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "try-plus-two",
@@ -37,7 +64,40 @@
           "title": "Use your own phrase for the decision",
           "body": "The worked values are a starting point, not a universal preset for every singer. Your range, vowel placement and the key of the backing determine how comfortable the new line sounds. Once the +2 test behaves as expected, type another semitone value for the interval you actually need and render again. Keep a note of the winning setting so you can reproduce it after trying alternatives."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The +2 semitone test at a glance",
+        "columns": [
+          "Control",
+          "Setting for the first test"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pitch",
+              "+2 semitones"
+            ]
+          },
+          {
+            "cells": [
+              "Formants",
+              "Starting value, left untouched"
+            ]
+          },
+          {
+            "cells": [
+              "Vocal and backing levels",
+              "Fixed for the first comparison"
+            ]
+          },
+          {
+            "cells": [
+              "What to expect",
+              "The same phrase a whole tone higher, each syllable at the same time"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "pitch-and-formants",
@@ -56,7 +116,38 @@
           "title": "Change one control between renders",
           "body": "Changing both controls at once makes the comparison harder to interpret. If the result sounds unnatural, you cannot tell whether the interval, the formant setting or their combination caused it. Make a small sequence of single-variable tests instead: transpose alone, formant change alone, then a compensated combination only if you still need one. Name each downloaded take with its settings so later versions do not get mixed up."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Which control to move for which job",
+        "columns": [
+          "Goal",
+          "Pitch",
+          "Formants"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Plain transpose",
+              "Set the interval",
+              "Leave at the starting value"
+            ]
+          },
+          {
+            "cells": [
+              "Tone-only check",
+              "0 semitones",
+              "Adjust, then render"
+            ]
+          },
+          {
+            "cells": [
+              "Compensated move, only if still needed",
+              "Set the interval",
+              "Adjust toward a natural vowel balance"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "compare-backing",
@@ -75,7 +166,45 @@
           "title": "Use Original as a reference, not a target to out-shout",
           "body": "Original preserves your starting performance, including its breaths and consonants. Return to it whenever a processed version begins to sound unfamiliar simply because you have heard it repeatedly. Then switch back on the same word and ask a narrower question: is the pitch right for the song, and is the vocal still intelligible with the backing playing?"
         }
-      ]
+      ],
+      "table": {
+        "caption": "Original and Processed, from the same playback position",
+        "columns": [
+          "What you hear",
+          "Original",
+          "Processed"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Vocal",
+              "The vocal as supplied",
+              "Your edited vocal"
+            ]
+          },
+          {
+            "cells": [
+              "Timing",
+              "As supplied",
+              "The same syllable positions"
+            ]
+          },
+          {
+            "cells": [
+              "Backing track",
+              "Its original key",
+              "Its original key"
+            ]
+          },
+          {
+            "cells": [
+              "Levels",
+              "Vocal and backing levels",
+              "The same levels, for balancing only"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "changes-boundaries",
@@ -94,7 +223,46 @@
           "title": "Permission belongs to your source",
           "body": "Use your own recordings or material you have permission to edit and use. Keeping processing on the device addresses how the files are handled; it does not grant rights to someone else’s master recording, composition or performance. Choose inputs you are entitled to work with before treating an export as a deliverable."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What changes and what stays the same",
+        "columns": [
+          "Element",
+          "After a pitch shift"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Vocal pitch",
+              "Moved by the semitones you set"
+            ]
+          },
+          {
+            "cells": [
+              "Vocal tone",
+              "Changes only when Formants is moved as well"
+            ]
+          },
+          {
+            "cells": [
+              "Vocal timing",
+              "Unchanged"
+            ]
+          },
+          {
+            "cells": [
+              "The separate backing track’s key",
+              "Unchanged"
+            ]
+          },
+          {
+            "cells": [
+              "Accompaniment baked into the vocal file",
+              "Part of that vocal audio; it is not kept in its original key"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "pitch-formant-conflicts",
@@ -113,7 +281,40 @@
           "title": "Troubleshoot from the symptom",
           "body": "If the whole vocal sounds thinner after a downward experiment, check Formants rather than repeatedly moving Pitch. If the notes are right but sibilance or consonants draw too much attention, reduce the total amount you are changing and audition at a lower monitoring volume. If everything sounds detached from the instrumental, return to Original at the same position and verify that you are not comparing two different sections. No setting removes the need to listen to the exported file."
         }
-      ]
+      ],
+      "table": {
+        "caption": "From the symptom to the next check",
+        "columns": [
+          "What you hear",
+          "What to check next"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The vowel sounds strained, hollow or overly bright at the new interval",
+              "Reduce the Pitch shift, or compensate with a modest Formants adjustment"
+            ]
+          },
+          {
+            "cells": [
+              "The vocal sounds thinner after a downward move",
+              "Formants, rather than moving Pitch again"
+            ]
+          },
+          {
+            "cells": [
+              "The notes are right, but sibilance or consonants draw attention",
+              "Reduce the total amount you are changing and audition at a lower volume"
+            ]
+          },
+          {
+            "cells": [
+              "The vocal feels detached from the instrumental",
+              "Return to Original at the same position and confirm it is the same section"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "export-next-steps",
@@ -132,7 +333,40 @@
           "title": "Carry the result into your next step",
           "body": "Put the downloaded vocal into your arrangement or rehearsal folder using a filename that records the key or semitone interval. If you plan another pass, keep the original dry recording unchanged and use it as the starting point rather than repeatedly processing an export. To try another interval now, return to the editor above with [Shift vocals](#pitch-shifter-tool). It shifts the supplied vocal, not the backing, and performs no automatic vocal isolation."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Checks on the downloaded WAV",
+        "columns": [
+          "Check",
+          "What confirms it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "It opens in a system player",
+              "The file opens independently of this page"
+            ]
+          },
+          {
+            "cells": [
+              "The audio is not silent",
+              "A quiet final word was not mistaken for silence"
+            ]
+          },
+          {
+            "cells": [
+              "The length matches your session",
+              "The backing does not run past where the export should stop"
+            ]
+          },
+          {
+            "cells": [
+              "The filename records the setting",
+              "The key or semitone interval is written on the take"
+            ]
+          }
+        ]
+      }
     }
   ],
   "dateModified": "2026-12-21"

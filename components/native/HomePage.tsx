@@ -11,11 +11,12 @@ function GuideSection({section}:{section:PageSection}){
  const items=section.items||[];
  const steps=items.filter(i=>/^Step \d/.test(i.title));
  const rest=items.filter(i=>!/^Step \d/.test(i.title));
- return <Section id={section.id} title={section.title} aside={<Faq items={rest.map(i=>({question:i.title,answer:i.body}))}/>}>
+ return <Section id={section.id} title={section.title}>
  {section.body&&<p>{rich(section.body)}</p>}
  <ol className="ss-steps">
  {steps.map(step=>{const parts=sentences(step.body);return <li key={step.title}><h3>{step.title}</h3><p>{rich(parts[0])}</p>{parts.length>1&&<ul className="ss-scan">{parts.slice(1).map(x=><li key={x.slice(0,20)}>{rich(x)}</li>)}</ul>}</li>;})}
  </ol>
+ {rest.length>0&&<Faq items={rest.map(i=>({question:i.title,answer:i.body}))}/>}
  </Section>;
 }
 
