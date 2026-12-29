@@ -123,12 +123,26 @@ export function salesState(env) {
 
 // ---- events ----------------------------------------------------------------
 
+/** The build's version id, in the same shape the events route accepts (owner-accounts.md). */
+const VERSION_ID = /^ver_[a-zA-Z0-9_.-]{1,124}$/;
+
+/**
+ * One server-written event row. A version never comes from the request: whatever the caller (or a
+ * browser claim that reached it) put in props.site_version_id is dropped, and the Worker's own
+ * validated env.SHIPSITE_EVENT_VERSION is the only source. The plan records it on
+ * server-created checkout_started rows; when the Worker has no such var the field is omitted.
+ */
 export async function recordEvent(env, name, path, props, sid) {
   if (!env?.DB) return;
+  const fields = { ...(props && typeof props === 'object' ? props : {}) };
+  delete fields.site_version_id;
+  const version = env.SHIPSITE_EVENT_VERSION;
+  if (name === 'checkout_started' && typeof version === 'string' && VERSION_ID.test(version)) fields.site_version_id = version;
+  const stored = Object.keys(fields).length ? JSON.stringify(fields) : null;
   try {
     await env.DB.prepare(
       'INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)',
-    ).bind(random(), name, path ?? null, props ? JSON.stringify(props) : null, new Date().toISOString(), sid ?? null).run();
+    ).bind(random(), name, path ?? null, stored, new Date().toISOString(), sid ?? null).run();
   } catch { /* analytics never blocks payment */ }
 }
 
