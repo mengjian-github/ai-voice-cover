@@ -1,6 +1,6 @@
 'use client';
 import {track as trackEvent} from '../../lib/shipsite-events';
-import {useState,useRef,useEffect} from 'react';
+import {useState,useRef,useEffect,type MouseEvent as ReactMouseEvent} from 'react';
 import {ToolFrame,Dropzone,PrimaryAction} from '../Layout';
 import type {uiStringsFor} from '../../lib/ui-strings';
 import {rate,time,decode,mixResult,release,type Mix} from './sound';
@@ -29,13 +29,28 @@ function Listen({mix,u}:{mix:Mix;u:UiStrings}){
  <p>How did the same note sound? <a href="/contact/" target="_blank" rel="noopener">Send optional feedback (new tab)</a>. Your message does not grant permission to publish it.</p>
  </div>
 }
-export default function Editor({u}:{u:UiStrings}){
+export default function Editor({u,editVocal}:{u:UiStrings;editVocal?:string}){
  const [voice,setVoice]=useState<File>(),[back,setBack]=useState<File>(),[over,drag]=useState(false);
  const [settings,set]=useState(defaults),[effect,preset]=useState<keyof typeof presets>('velvet');
  const [busy,progress]=useState<number|null>(null),[mix,result]=useState<Mix>(),[error,fail]=useState('');
  const [mic,record]=useState<number|null>(null),rec=useRef<MediaRecorder|null>(null);
  const worker=useRef<Worker|null>(null),runId=useRef(0),options=useRef<HTMLDetailsElement>(null);
+ const fileInput=useRef<HTMLInputElement>(null);
  const working=busy!==null,locked=working||mic!==null;
+ // A click anywhere on the empty upload area opens the vocal picker; the area's own controls keep their own clicks.
+ const openArea=(e:ReactMouseEvent<HTMLDivElement>)=>{
+  if(voice||locked)return;
+  if((e.target as Element).closest('a,button,label,input,select,textarea'))return;
+  fileInput.current?.click();
+ };
+ // The first screen's "Edit your vocal" link: go to the editor and open the same picker, instead of only jumping.
+ useEffect(()=>{
+  const label=editVocal?.trim();if(!label)return;
+  const links=[...document.querySelectorAll<HTMLAnchorElement>('a[href="#editor"]')].filter(a=>a.textContent?.trim()===label);
+  const go=(e:Event)=>{e.preventDefault();document.getElementById('editor')?.scrollIntoView({block:'start'});if(!locked)fileInput.current?.click()};
+  links.forEach(a=>a.addEventListener('click',go));
+  return ()=>links.forEach(a=>a.removeEventListener('click',go));
+ },[editVocal,locked]);
  const state=working?'working':error?'error':mix?'result':'idle';
  useEffect(()=>()=>release(mix),[mix]);
  useEffect(()=>()=>{runId.current++;worker.current?.terminate();rec.current?.stream.getTracks().forEach(t=>t.stop())},[]);
@@ -80,12 +95,12 @@ export default function Editor({u}:{u:UiStrings}){
    w.postMessage({voice:a,back:b,rate,...settings},[...a,...b].map(x=>x.buffer));
   }catch{abort(track?`${track}: ${u.badFile}`:u.badRender)}
  }
- const picker=(bed=false)=><input type="file" accept="audio/*,.wav,.mp3" multiple={!bed} id={bed?'back':'file'} data-tool-input={bed?'back':'file'} aria-label={bed?u.back:u.file} disabled={locked} onChange={e=>{choose(e.target.files,bed);e.target.value=''}}/>;
+ const picker=(bed=false)=><input type="file" accept="audio/*,.wav,.mp3" multiple={!bed} id={bed?'back':'file'} data-tool-input={bed?'back':'file'} ref={bed?undefined:fileInput} aria-label={bed?u.back:u.file} disabled={locked} onChange={e=>{choose(e.target.files,bed);e.target.value=''}}/>;
  function slider(key:keyof typeof defaults,min:number,max:number,unit:string){return <label className="fader" key={key}>{u[key]} <output>{settings[key]>0&&min<0?'+':''}{settings[key]} {unit}</output><input id={key} data-tool-input={key} type="range" min={min} max={max} step={1} value={settings[key]} onChange={e=>{clear();set({...settings,[key]:+e.target.value})}}/></label>}
  const stage=busy===0?u.decode:busy!<89?u.shift:busy!<98?u.mixing:u.encoding;
  return <div data-shipsite-manual-tasks="" data-capability="vocal-edit" data-operation="vocal-edit" data-state={state} data-error={error?'audio_error':undefined}>
  <ToolFrame id="editor" label={u.editor} className={voice?'loaded':'empty'} state={state} error={error?'audio_error':undefined}>
- <div onDragOver={e=>{e.preventDefault();if(!locked)drag(true)}} onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))drag(false)}} onDrop={e=>{e.preventDefault();drag(false);choose(e.dataTransfer.files)}}>
+ <div onClick={openArea} onDragOver={e=>{e.preventDefault();if(!locked)drag(true)}} onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))drag(false)}} onDrop={e=>{e.preventDefault();drag(false);choose(e.dataTransfer.files)}}>
  {!voice?<Dropzone className={over?'drag-over':''} over={over}>
  <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" aria-hidden="true"><path d="M24 31V6m-10 10L24 6l10 10M6 30v7q0 5 5 5h26q5 0 5-5v-7"/></svg>
  <strong>{u.drop}</strong><span>{u.hint}</span>
