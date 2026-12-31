@@ -229,3 +229,19 @@ main .ss-faq-item>summary::after{font-size:24px;color:inherit}
 main .doc-updated+.ss-section{padding-block-start:0}
 .ss-steps .ss-scan{margin:6px 0 0;padding:0;padding-inline-start:18px;list-style:disc}
 .ss-steps .ss-scan li{font-size:16px;margin:6px 0}
+
+/* aivoicecover.net. The plans now arrive in a wrap instead of a rates grid. */
+@media (min-width: 980px) {
+  main .document.pricing > #plans > .ss-plans-wrap:has(> .ss-plans) {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+}
+
+main .document.clauses > article:has(> #what-it-makes):has(> #generated-to-cover) > section > div > p {
+  white-space: pre-line;
+}
+
+main .document.pricing > #plans .ss-plan-action > a {
+  scroll-margin-block: 8px;
+}
