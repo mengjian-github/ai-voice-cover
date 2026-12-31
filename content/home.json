@@ -32,7 +32,7 @@
     {
       "id": "shape-the-vocal",
       "title": "Separate a higher note from a brighter vowel",
-      "body": "AI Voice Cover starts on Velvet, with Pitch at zero and Formants at minus two. Choose Neutral for a clean reference with both controls at zero. Apply shifts and listen to a sustained sound over the same section of the backing. Open More options and move only Formants up one step if you want a brighter vowel without moving the note. To test a higher melody, return to Neutral and raise only Pitch. Lift changes both controls at once, so use the individual sliders when you want to understand which change suits the line.",
+      "body": "AI Voice Cover starts on Velvet, with Pitch at zero and Formants at minus two. These voice effects change the vowel color and the note; the words, phrasing and rhythm stay yours. Choose Neutral for a clean reference with both controls at zero. Apply shifts and listen to a sustained sound over the same section of the backing. Open More options and move only Formants up one step if you want a brighter vowel without moving the note. To test a higher melody, return to Neutral and raise only Pitch. Lift changes both controls at once, so use the individual sliders when you want to understand which change suits the line.",
       "steps": [
         {
           "title": "Pick a phrase",
@@ -55,7 +55,7 @@
     {
       "id": "mix-levels",
       "title": "Keep the words clear against the backing",
-      "body": "With two files loaded, AI Voice Cover starts Vocal level at 100 percent and Backing level at 60 percent. Those numbers describe the controls. Your recordings may have very different starting levels. Set a comfortable listening volume and play the passage with the most active accompaniment. Reduce Backing level first if it masks the ends of words. Check the quietest verse and the loudest line with the same settings. One practical test is to listen from a few seconds before the backing changes. Ask yourself whether you can follow the same words as easily once the extra instruments come in. Some of the best changes to an AI voice cover involve leaving the singing alone and reducing the accompaniment. If sections need very different balances, export the vocal separately and draw individual level changes in an editor that can adjust the mix over time.",
+      "body": "With two files loaded, AI Voice Cover starts Vocal level at 100 percent and Backing level at 60 percent. Those numbers describe the controls, not the mix levels of your own recordings. Your recordings may have very different starting levels. Set a comfortable listening volume and play the passage with the most active accompaniment. Reduce Backing level first if it masks the ends of words. Check the quietest verse and the loudest line with the same settings. One practical test is to listen from a few seconds before the backing changes. Ask yourself whether you can follow the same words as easily once the extra instruments come in. Some of the best changes to an AI voice cover involve leaving the singing alone and reducing the accompaniment. If sections need very different balances, export the vocal separately and draw individual level changes in an editor that can adjust the mix over time.",
       "steps": [
         {
           "title": "Listen for one detail",
@@ -74,7 +74,7 @@
     {
       "id": "listen-and-export",
       "title": "Hear the comparison and save the right file",
-      "body": "The player in AI Voice Cover lets you select Original or Processed. Pause on a vowel, choose the other side and compare from the same point. Original is a listening reference with the current mix balance and timing. Switching between Original and Processed keeps your playback position, so a paired listen never drifts. Return to Processed and check the section once more before downloading. You can also check the timing with a simple pause. Set Playback position to one second and change the listening mode. Both versions should point at the same place. Play them in turn from the start of the syllable. If you want just the changed vocal, remove the backing and apply the settings again. Save the mix with the backing first so you keep both versions.",
+      "body": "The player in AI Voice Cover lets you select Original or Processed. Pause on a vowel, choose the other side and compare from the same point. Original plays your original vocal with the current mix balance and timing, before any shift. Switching between Original and Processed keeps your playback position, so a paired listen never drifts. Return to Processed and check the section once more before downloading. You can also check the timing with a simple pause. Set Playback position to one second and change the listening mode. Both versions should point at the same place. Play them in turn from the start of the syllable. If you want just the changed vocal, remove the backing and apply the settings again. Save the mix with the backing first so you keep both versions.",
       "steps": [
         {
           "title": "Compare fairly",
@@ -177,7 +177,7 @@
     {
       "id": "site-owner",
       "title": "How this independent editor handles the work",
-      "body": "AI Voice Cover runs the audio processing in your browser. The editor reads your local file, prepares two versions to compare and makes a WAV from the processed version. Keep the tab open until you have downloaded what you want. A long or detailed recording can take more memory to handle than its compressed file size suggests. If it fails, make a short test copy from the source before trying the full take again. Read [how the editor works](/about/) and the [privacy policy](/privacy/) for more about the site and its operator."
+      "body": "AI Voice Cover runs the audio processing in your browser. The editor reads your local file, prepares two versions to compare and makes a WAV from the processed version. There is no upload to a server, so the audio stays on your device. Once the page has loaded, offline editing keeps working while the tab stays open and your source files are on the device. Keep the tab open until you have downloaded what you want. A long or detailed recording can take more memory to handle than its compressed file size suggests. If it fails, make a short test copy from the source before trying the full take again. Read [how the editor works](/about/) and the [privacy policy](/privacy/) for more about the site and its operator."
     },
     {
       "id": "return-to-editor",

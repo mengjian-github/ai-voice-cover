@@ -57,7 +57,7 @@ export default function PricingPage({config, content: c, route}: NativeRouteProp
                   period={<>/mo <span className="ss-plan-save">Save 17%</span></>}
                   billing="year"
                   terms="$7.49 a month equivalent, billed $89.90 yearly."
-                  features={['30 uses per month', '30 enhanced 24-bit WAV exports per month', '10 local project slots']}
+                  features={['Same monthly limits as Creator monthly']}
                   action={checkout('creator-year', 'Get Creator yearly')}
                 />
                 <PlanCard
@@ -75,7 +75,7 @@ export default function PricingPage({config, content: c, route}: NativeRouteProp
                   period="/year"
                   billing="year"
                   terms="$20.83 a month equivalent, billed $249.90 yearly."
-                  features={['120 uses per month', '120 enhanced 24-bit WAV exports per month', 'Save 40 projects locally', 'Batch up to 8 exports at once']}
+                  features={['Same monthly limits as Studio monthly']}
                   action={checkout('studio-year', 'Get Studio yearly')}
                 />
               </Plans>

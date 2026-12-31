@@ -7,7 +7,10 @@ export default function FormantShifterPage({config,content:c,route}:NativeRouteP
  const u=uiStringsFor(config.language);
  const section=(id:string)=>c.sections.find(s=>s.id===id)!;
  type Guide=ReturnType<typeof section>;
- const guide=['setup','test','compare','listen-for','export','worked-example','settings','decide','troubleshooting','stacking','chain','ab-discipline','gain-staging','run-it'].map(section);
+ // The content sections come first, in the order a visitor meets them; the three
+  // question sections (test, decide, troubleshooting) follow, so the questions sit
+  // late and the page still ends back at the editor.
+  const guide=['setup','compare','listen-for','export','worked-example','settings','stacking','chain','ab-discipline','gain-staging','run-it','test','decide','troubleshooting'].map(section);
  // A body is prose: one paragraph per blank-line block, so a long block reads as short ones.
  const paragraphs=(text:string)=>text.split(/\n{2,}/).filter(t=>t.trim()).map((t,i)=><p key={i}>{inline(t)}</p>);
  const table=(s:Guide)=>s.table&&<div className="ss-scroll"><table className="compare"><caption>{s.table.caption}</caption>
